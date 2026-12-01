@@ -2,8 +2,9 @@
 # Renders one recipe, displaying up to three ingredients
 ##############################################################################*/
 UI.COMPONENTS.Recipe = {};
-UI.COMPONENTS.Recipe.new = function(recipe){
+UI.COMPONENTS.Recipe.new = function(parent, recipe){
     let r = {
+        parent: parent,
         recipe: recipe,
         size: VECTOR2.new(100,20)
 
@@ -19,6 +20,7 @@ UI.COMPONENTS.Recipe.new = function(recipe){
     r.craft = function(){
         let player = SCENE.getPlayerOne();
         player.craft(r.recipe);
+        r.parent.refreshRecipes();
     };
     r.draw = function(position){
         if(r.recipe == null){

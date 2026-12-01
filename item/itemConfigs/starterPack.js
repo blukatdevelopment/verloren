@@ -80,6 +80,20 @@ ITEMS.Config.starterPack = function(){
                 GEAR.slots.offHand
             ]
     });
+    ITEMS.Names.Cultivator = "Cultivator";
+    config.push({
+            type: ITEMS.Types.Gear,
+            name: ITEMS.Names.Cultivator,
+            description: "Used to move the ",
+            sprite: SPRITES.static.items.Cultivator,
+            stackSize: 1,
+            effects: [],
+            slots: [
+                GEAR.slots.hand,
+                GEAR.slots.offHand
+            ],
+            primaryUse: ITEMS.Uses.Cultivate
+    });
 
     return config;
 };

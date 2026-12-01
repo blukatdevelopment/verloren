@@ -70,6 +70,9 @@ ITEMS.loadGear = function(config){
             ITEMS.Gear.loadWeapon(config, item);
         }
     }
+    if(Object.hasOwn(config, "primaryUse") && config.primaryUse != null){
+        item.primaryUse = config.primaryUse;
+    }
     return item;
 };
 

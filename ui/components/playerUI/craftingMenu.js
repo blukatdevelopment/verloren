@@ -4,33 +4,35 @@
 UI.COMPONENTS.CraftingMenu = {}; 
 UI.COMPONENTS.CraftingMenu.new = function(manager){
     let cm = {};
-    cm.rect = SHAPES.RECT.new(
-        VECTOR2.new(123,128),
-        VECTOR2.new(155,200)
-    );
-    cm.closed = false;
-    cm.pageSize = 10;
-    cm.page = UTILITY.PagedArray.new(UI.COMPONENTS.CraftingMenu.getRecipeComponents(), cm.pageSize);
-    cm.panel = UI.COMPONENTS.Panel.new(cm.rect);
-    cm.nextButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
-            VECTOR2.new(278, 288),
-            VECTOR2.new(41,20)
-        ),
-        "Next",
-        () => { cm.page.nextPage(); }
-    );
-    cm.prevButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
-            VECTOR2.new(278, 308),
-            VECTOR2.new(41,20)
-        ),
-        "Previous",
-        () => { cm.page.previousPage(); }
-    );
+    cm.init = function(){
+        cm.rect = SHAPES.RECT.new(
+            VECTOR2.new(123,128),
+            VECTOR2.new(155,200)
+        );
+        cm.pageSize = 10;
+        cm.refreshRecipes();
+        cm.panel = UI.COMPONENTS.Panel.new(cm.rect);
+        cm.nextButton = UI.COMPONENTS.TextButton.new(
+            SHAPES.RECT.new(
+                VECTOR2.new(278, 288),
+                VECTOR2.new(41,20)
+            ),
+            "Next",
+            () => { cm.page.nextPage(); }
+        );
+        cm.prevButton = UI.COMPONENTS.TextButton.new(
+            SHAPES.RECT.new(
+                VECTOR2.new(278, 308),
+                VECTOR2.new(41,20)
+            ),
+            "Previous",
+            () => { cm.page.previousPage(); }
+        );
+        cm.closed = true;
+    };
     cm.update = function(){
         if(cm.closed){
-            cm.page = UTILITY.PagedArray.new(UI.COMPONENTS.CraftingMenu.getRecipeComponents(), cm.pageSize);
+            cm.refreshRecipes();
             cm.closed = false;
         }
         for(let recipe of cm.page.getPageElements()){
@@ -54,16 +56,19 @@ UI.COMPONENTS.CraftingMenu.new = function(manager){
             }
         }
     };
-    return cm;
-};
-
-UI.COMPONENTS.CraftingMenu.getRecipeComponents = function(){
-    let player = SCENE.getPlayerOne();
-    let components = [];
-    for(let recipe of CRAFTING.Recipes){
-        if(actor == null || player.canCraft(recipe)){
-            components.push(UI.COMPONENTS.Recipe.new(recipe));
+    cm.getRecipeComponents = function(){
+        let player = SCENE.getPlayerOne();
+        let components = [];
+        for(let recipe of CRAFTING.Recipes){
+            if(actor == null || player.canCraft(recipe)){
+                components.push(UI.COMPONENTS.Recipe.new(cm, recipe));
+            }
         }
-    }
-    return components;
+        return components;
+    };
+    cm.refreshRecipes = function(){
+        cm.page = UTILITY.PagedArray.new(cm.getRecipeComponents(), cm.pageSize);
+    };
+    cm.init();
+    return cm;
 };

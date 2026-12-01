@@ -7,7 +7,7 @@ ITEMS.Gear.Types.Weapon = "Weapon";
 
 ITEMS.Gear.Properties = ["effects", "slots", "attacks", "primaryUse", "secondaryUse",
         "healthCost", "energyCost", "magicCost", "durabilityMax", "stackSize",
-        "gearType", "sprite", "type", "gearType", "name", "description", "quantity", "durability", "inventory"];
+        "gearType", "sprite", "type", "gearType", "name", "description", "quantity", "durability", "inventory", "primaryUse", "secondaryUse"];
 
 ITEMS.Gear.new = function(){
     let g = ITEMS.BaseItem.new();
@@ -69,9 +69,6 @@ ITEMS.loadGear = function(config){
         if(config.gearType == ITEMS.Gear.Types.Weapon){
             ITEMS.Gear.loadWeapon(config, item);
         }
-    }
-    if(Object.hasOwn(config, "primaryUse") && config.primaryUse != null){
-        item.primaryUse = config.primaryUse;
     }
     return item;
 };

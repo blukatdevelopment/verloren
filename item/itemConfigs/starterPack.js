@@ -84,7 +84,7 @@ ITEMS.Config.starterPack = function(){
     config.push({
             type: ITEMS.Types.Gear,
             name: ITEMS.Names.Cultivator,
-            description: "Used to move the ",
+            description: "Tills the earth.",
             sprite: SPRITES.static.items.Cultivator,
             stackSize: 1,
             effects: [],
@@ -92,7 +92,8 @@ ITEMS.Config.starterPack = function(){
                 GEAR.slots.hand,
                 GEAR.slots.offHand
             ],
-            primaryUse: ITEMS.Uses.Cultivate
+            primaryUse: ITEMS.Uses.Cultivate,
+            energyCost: 3
     });
 
     return config;

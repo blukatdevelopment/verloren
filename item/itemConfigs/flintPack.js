@@ -10,7 +10,7 @@ ITEMS.Config.flintPack = function(){
             name: ITEMS.Names.Flint,
             description: "An upgrade from bone and wood",
             sprite: SPRITES.static.items.Flint,
-            stackSize: 1
+            stackSize: 8
     });
 
     ITEMS.Names.FlintKnife = "FlintKnife";

@@ -78,6 +78,9 @@ TIME.TimeController.new = function(){
         darknessMap[23] = 100;
 
         return darknessMap[hour];
-    }
+    };
+    tc.getCurrentTime = function(){
+        return tc.time.clone();
+    };
     return tc;
 };

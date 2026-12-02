@@ -36,5 +36,8 @@ TIME.Duration.new = function(days, hours, minutes){
         ret.addDays(dur.days);
         return ret;
     };
+    d.daysSince = function(previous){
+        return d.days - previous.days;
+    };
     return d;
 };

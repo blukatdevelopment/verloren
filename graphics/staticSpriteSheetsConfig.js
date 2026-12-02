@@ -151,3 +151,12 @@ SETTINGS.staticSheetList.push({
     cells: 1,
     sprites: ["paperdoll"]
 });
+
+SETTINGS.staticSheetList.push({
+    name: "oatcrop",
+    sheet: "crop_oats.png",
+    resolutionX: 32,
+    resolutionY: 32,
+    cells: 5,
+    sprites: ["1", "2", "3", "4", "5"]
+});

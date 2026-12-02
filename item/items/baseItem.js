@@ -2,14 +2,18 @@
 # Base Item object
 ##############################################################################*/
 ITEMS.BaseItem = {};
+ITEMS.BaseItem.Properties = [
+    "name", "sprite", "quantity", "stackSize", "durability",
+    "description", "durabilityMax", "getCrop"
+];
 ITEMS.BaseItem.new = function(){
     let item = {
         type: ITEMS.Types.Base,
         name: "",
         description: "",
         sprite: null,
-        quantity: 0,
-        stackSize: 0, // Leave 0 to disable stacking
+        quantity: 1,
+        stackSize: 1, // Leave 1 to disable stacking
         durability: 0,
         durabilityMax: 0, // Leave 0 for infinite durability
         inventory: null // The inventory this item is inside
@@ -36,13 +40,9 @@ ITEMS.BaseItem.new = function(){
     item.use = function(actor){};
     item.clone = function(){
         let clone = ITEMS.BaseItem.new();
-        clone.name = item.name;
-        clone.sprite = item.sprite;
-        clone.quantity = item.quantity;
-        clone.stackSize = item.stackSize;
-        clone.durability = item.durability;
-        clone.description = item.description;
-        clone.durabilityMax = item.durabilityMax;
+        for(let property of ITEMS.BaseItem.Properties){
+            clone[property] = item[property];
+        }
         return clone;
     };
     item.toString = function(){
@@ -70,6 +70,9 @@ ITEMS.loadBaseItem = function(config){
     if(Object.hasOwn(config, "durabilityMax") && config.durability > 0){
         item.durability = config.durabilityMax;
         item.durability = config.durabilityMax;
+    }
+    for(let property of ITEMS.BaseItem.Properties){
+        UTILITY.copyProperty(config, item, property);
     }
     return item;
 };

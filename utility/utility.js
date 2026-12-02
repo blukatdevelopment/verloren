@@ -9,7 +9,10 @@ UTILITY.restartGame = function(){
 };
 
 UTILITY.copyProperty = function(sourceObj, destObj, property){
-    if(Object.hasOwn(sourceObj, property)){
+    //if(Object.hasOwn(sourceObj, property) || typeof sourceObj[property] != "function"){
+    //    destObj[property] = sourceObj[property];
+    //}
+    if(sourceObj[property]){
         destObj[property] = sourceObj[property];
     }
 };

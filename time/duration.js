@@ -26,8 +26,11 @@ TIME.Duration.new = function(days, hours, minutes){
             d.hours = d.hours % TIME.HoursInDay;
         }
     };
+    d.setHours = function(hours){
+        d.hours = Math.trunc(hours);
+    };
     d.addDays = function(days){
-        d.days += days;
+        d.days += Math.trunc(days);
     };
     d.addDuration = function(dur){
         let ret = d.clone();

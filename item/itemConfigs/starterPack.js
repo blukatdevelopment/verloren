@@ -4,13 +4,14 @@
 ITEMS.Config.starterPack = function(){
     let config = [];
 
-    ITEMS.Names.Seeds = "Seeds";
+    ITEMS.Names.MixedSeeds = "MixedSeeds";
     config.push({
             type: ITEMS.Types.Base,
-            name: ITEMS.Names.Seeds,
-            description: "Should I eat these, or plant them?",
+            name: ITEMS.Names.MixedSeeds,
+            description: "Plant them to see what they grow.",
             sprite: SPRITES.static.items.Seeds,
-            stackSize: 8
+            stackSize: 64,
+            getCrop: () => { return ENTITYFACTORY.OatCrop(); }
     });
 
     ITEMS.Names.Talon = "Talon";
@@ -93,7 +94,7 @@ ITEMS.Config.starterPack = function(){
                 GEAR.slots.offHand
             ],
             primaryUse: ITEMS.Uses.Cultivate,
-            energyCost: 3
+            energyCost: 1
     });
 
     return config;

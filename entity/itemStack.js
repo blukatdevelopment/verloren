@@ -34,3 +34,10 @@ ENTITY.ItemStack.new = function(item){
     pue.onAttacked = function(attack){};
     return pue;
 };
+
+ENTITY.ItemStack.new2 = function(itemName, quantity, position){
+    let item = ITEMS.create(itemName, quantity, null);
+    let stack = ENTITY.ItemStack.new(item);
+    stack.position = position;
+    return stack;
+};

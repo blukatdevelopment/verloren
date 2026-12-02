@@ -7,9 +7,7 @@ ITEMS.create = function(name, quantity, durability){
         UTILITY.log("ITEMS.create", "Could not find item: " + name, { name: name, quantity: quantity });
     }
     item = item.clone();
-    if(quantity && quantity > 0 && item.stackSize > 0){
-        item.quantity = quantity;
-    }
+    item.quantity = quantity;
     if(durability && durability > 0 && item.durabilityMax > 0){
         item.durability = durability;
     }

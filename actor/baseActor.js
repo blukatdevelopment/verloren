@@ -432,5 +432,20 @@ ACTOR.new = function(){
     quantityLeft = atr.inventory.removeItemQuantity(itemName, quantityLeft);
     quantityLeft = atr.hotbar.removeItemQuantity(itemName, quantityLeft);
   };
+  atr.removeSelected = function(quantity){
+    if(atr.activeItem() == null){
+      return;
+    }
+    let item = atr.activeItem();
+    item.quantity -= quantity;
+    if(item.quantity > 0){
+      return;
+    }
+    let slot = atr.hotbar.activeSlot;
+    atr.hotbar.setItem(slot, null);
+  };
+  atr.activeItem = function(){
+    return atr.hotbar.getActiveItem();
+  };
   return atr;
 };

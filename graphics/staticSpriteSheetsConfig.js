@@ -56,7 +56,7 @@ SETTINGS.staticSheetList.push({
         "Flower4", "Flower5", "Flower6", "SeedPouch",
         "Grass", "Shrub1", "Shrub2", "Shrub3",
         "Resin", "Torch", "Wood", "Cultivator",
-        "Plot"
+        "Plot", "Oats"
     ]
 });
 

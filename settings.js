@@ -48,7 +48,7 @@ SETTINGS.viewportMin = 0;
 SETTINGS.viewportMax = 400;
 // The viewport is upscaled to the screen resolution
 SETTINGS.canvasMin = 0;
-SETTINGS.canvasMax = 700;
+SETTINGS.canvasMax = 800;
 SETTINGS.drawScale = SETTINGS.canvasMax / SETTINGS.viewportMax;
 SETTINGS.foodPrefix = "Food: ";
 

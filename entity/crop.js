@@ -6,8 +6,12 @@ ENTITY.Crop = {};
 ENTITY.Crop.new = function(){
     let c = ENTITY.baseEntity.new();
     c.plot = null;
+    c.parent = null;
     c.birthDate = null;
     c.growthStages = [];
+    c.lootTable = null;
+    c.requiresTool = false;
+    c.tool = null;
     c.update = function(){
         let stage = c.getActiveGrowthStage();
         if(stage && stage.sprite){
@@ -34,6 +38,37 @@ ENTITY.Crop.new = function(){
         position.x -= 8;
         position.y -= 16;
         c.position = position;
+    };
+    c.onInteract = function(interaction){
+        if(interaction == null || interaction.initiator == null){
+            return;
+        }
+        if(!c.getActiveGrowthStage().harvestable){
+            return;
+        }
+        let actor = interaction.initiator;
+        let items = actor.drawnItems();
+        items.push(actor.activeItem());
+
+        let cost = c.getHarvestEnergyCost(items);
+        if(actor.stats == null || !actor.stats.consumeEnergy(cost)){
+            return;
+        }
+        // Break link so this can be garbage-collected
+        c.parent.crop = null;
+        c.destroy();
+    };
+    c.getHarvestEnergyCost = function(items){
+        let cost = 1;
+        if(c.requiresTool){
+            cost = 3;
+            for(let item of items){
+                if(item && item.tags && item.tags.includes(c.tool)){
+                    cost = 1;
+                }
+            }
+        }
+        return cost;
     };
     c.collider.rigid = false;
     return c;

@@ -447,5 +447,17 @@ ACTOR.new = function(){
   atr.activeItem = function(){
     return atr.hotbar.getActiveItem();
   };
+  atr.drawnItems = function(){
+    let items = [];
+    let handItem = atr.paperdoll.getItem(GEAR.slotIndices.hand);
+    if(handItem){
+      items.push(handItem);
+    }
+    let offHandItem = atr.paperdoll.getItem(GEAR.slotIndices.offHand);
+    if(offHandItem){
+      items.push(offHanditem);
+    }
+    return items;
+  };
   return atr;
 };

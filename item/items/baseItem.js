@@ -4,7 +4,7 @@
 ITEMS.BaseItem = {};
 ITEMS.BaseItem.Properties = [
     "name", "sprite", "quantity", "stackSize", "durability",
-    "description", "durabilityMax", "getCrop"
+    "description", "durabilityMax", "getCrop", "tags"
 ];
 ITEMS.BaseItem.new = function(){
     let item = {
@@ -16,7 +16,8 @@ ITEMS.BaseItem.new = function(){
         stackSize: 1, // Leave 1 to disable stacking
         durability: 0,
         durabilityMax: 0, // Leave 0 for infinite durability
-        inventory: null // The inventory this item is inside
+        inventory: null, // The inventory this item is inside
+        tags: null
     };
     // quantity left in this stack
     item.stackSpace = function(){

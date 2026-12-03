@@ -28,7 +28,8 @@ ITEMS.Config.flintPack = function(){
             attacks: [
                 STATS.AttackFactory.Knife()
             ],
-            gearType: ITEMS.Gear.Types.Weapon
+            gearType: ITEMS.Gear.Types.Weapon,
+            tags: ["sharp"]
 
     });
 
@@ -47,7 +48,8 @@ ITEMS.Config.flintPack = function(){
             attacks: [
                 STATS.AttackFactory.Axe()
             ],
-            gearType: ITEMS.Gear.Types.Weapon
+            gearType: ITEMS.Gear.Types.Weapon,
+            tags: ["sharp"]
     });
 
     ITEMS.Names.FlintSpear = "FlintSpear";
@@ -65,7 +67,8 @@ ITEMS.Config.flintPack = function(){
             attacks: [
                 STATS.AttackFactory.Spear()
             ],
-            gearType: ITEMS.Gear.Types.Weapon
+            gearType: ITEMS.Gear.Types.Weapon,
+            tags: ["sharp"]
     });
 
     ITEMS.Names.FlintSword = "FlintSword";
@@ -83,7 +86,8 @@ ITEMS.Config.flintPack = function(){
             attacks: [
                 STATS.AttackFactory.Sword()
             ],
-            gearType: ITEMS.Gear.Types.Weapon
+            gearType: ITEMS.Gear.Types.Weapon,
+            tags: ["sharp"]
     });
 
     return config;

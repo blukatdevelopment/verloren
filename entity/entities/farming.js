@@ -35,5 +35,13 @@ ENTITYFACTORY.OatCrop = function(){
         ENTITY.Crop.GrowthStage.new(3, SPRITES.static.oatcrop["4"], false),
         ENTITY.Crop.GrowthStage.new(4, SPRITES.static.oatcrop["5"], true)
     ];
+    let lootTable = ITEMS.LootTable.new();
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Oats), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Oats), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Oats), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Oats), 1, 2);
+    ent.lootTable = lootTable;
+    ent.requiresTool = true;
+    ent.tool = "sharp";
     return ent;
 };

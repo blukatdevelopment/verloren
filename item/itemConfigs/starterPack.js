@@ -97,5 +97,15 @@ ITEMS.Config.starterPack = function(){
             energyCost: 1
     });
 
+    ITEMS.Names.Oats = "Oats";
+    config.push({
+            type: ITEMS.Types.Base,
+            name: ITEMS.Names.Oats,
+            description: "Good for pottage",
+            sprite: SPRITES.static.items.Oats,
+            stackSize: 64,
+            getCrop: () => { return ENTITYFACTORY.OatCrop(); }
+    });
+
     return config;
 };

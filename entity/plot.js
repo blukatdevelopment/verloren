@@ -16,17 +16,20 @@ ENTITY.Plot.new = function(){
 			return; 
 		}
 		let actor = interaction.initiator;
-		if(actor.stats == null || !actor.stats.consumeEnergy(1)){
-			// Planting seeds is hard work and requires energy
-			return;
-		}
 		let item = actor.activeItem();
 		if(item == null || item.getCrop == null){
+			// No seed to plant
+			return;
+		}
+
+		if(actor.stats == null || !actor.stats.consumeEnergy(1)){
+			// Planting seeds is hard work and requires energy
 			return;
 		}
 		let crop = item.getCrop();
 		crop.placeOnPlot(p.position.clone());
 		crop.plot = p;
+		crop.parent = p;
 		p.crop = crop;
 		crop.birthDate = TIME.now();
 		SCENE.createEntity(crop);

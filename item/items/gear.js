@@ -7,7 +7,8 @@ ITEMS.Gear.Types.Weapon = "Weapon";
 
 ITEMS.Gear.Properties = ["effects", "slots", "attacks", "primaryUse", "secondaryUse",
         "healthCost", "energyCost", "magicCost", "durabilityMax", "stackSize",
-        "gearType", "sprite", "type", "gearType", "name", "description", "quantity", "durability", "inventory", "primaryUse", "secondaryUse"];
+        "gearType", "sprite", "type", "gearType", "name", "description", "quantity",
+        "durability", "inventory", "primaryUse", "secondaryUse", "tags"];
 
 ITEMS.Gear.new = function(){
     let g = ITEMS.BaseItem.new();

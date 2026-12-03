@@ -97,4 +97,5 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(240,256))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CultivatorStack", VECTOR2.new(432,496))));
     data.entities.push(ENTITY.ItemStack.new2(ITEMS.Names.MixedSeeds, 64, VECTOR2.new(512,544)));
+    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("FlintKnifeStack", VECTOR2.new(496,560))));
 };

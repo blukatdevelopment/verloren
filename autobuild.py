@@ -18,8 +18,8 @@ class Handler(FileSystemEventHandler):
             return
 
         if event.event_type == "created" or event.event_type == "modified":
-            if event.src_path == "./walker.build.html":
-                print("Skipping change to walker.build.html")
+            if event.src_path == "./build.html":
+                print("Skipping change to build.html")
             else:
                 print("Run build.py")
                 main()

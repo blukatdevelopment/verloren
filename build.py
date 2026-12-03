@@ -1,9 +1,9 @@
 #!/usr/bin/python3
 from pathlib import Path
 
-EXPORT_FILE = "walker.build.html"
+EXPORT_FILE = "build.html"
 INJECT_PATTERN = "REPLACETHIS"
-HTML_FILE = "./walker.html"
+HTML_FILE = "./template.html"
 FIRST_FILE = "namespaces.js"
 LAST_FILE = "main.js"
 

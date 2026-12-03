@@ -7,7 +7,7 @@ SETTINGS.devUrl = "file:///home/blukat/localdev/verloren/";
 SETTINGS.prodUrl = "https://blukat.neocities.org/games/walker/";
 SETTINGS.assetsDirectory = "assets/";
 SETTINGS.defaultPlayerActor = "wrath";
-SETTINGS.versionLabel = "Snapshot_Week_49";
+SETTINGS.versionLabel = "Snapshot_2026W49";
 
 SETTINGS.fps = 30;
 SETTINGS.frameDuration = 1000 / SETTINGS.fps;

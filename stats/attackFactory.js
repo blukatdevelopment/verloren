@@ -13,6 +13,7 @@ STATS.AttackFactory.Unarmed = function(){
   atk.frames = 3;
   atk.damageFrames = [1];
   atk.energyCost = 1;
+  atk.tags = [STATS.AttackTags.Bludgeoning];
   return atk;
 };
 
@@ -30,6 +31,7 @@ STATS.AttackFactory.Knife = function(){
   atk.frames = 3;
   atk.damageFrames = [1];
   atk.energyCost = 1;
+  atk.tags = [STATS.AttackTags.Slashing];
   return atk;
 };
 
@@ -60,7 +62,10 @@ STATS.AttackFactory.Pickaxe = function(){
   atk.frames = 3;
   atk.damageFrames = [1];
   atk.energyCost = 3;
-  atk.tags = [STATS.AttackTags.Pickaxe];
+  atk.tags = [
+    STATS.AttackTags.Pickaxe,
+    STATS.AttackTags.Piercing
+  ];
   return atk;
 };
 
@@ -77,6 +82,7 @@ STATS.AttackFactory.Spear = function(){
   atk.frames = 3;
   atk.damageFrames = [1];
   atk.energyCost = 2;
+  atk.tags = [STATS.AttackTags.Piercing];
   return atk;
 };
 
@@ -93,5 +99,6 @@ STATS.AttackFactory.Sword = function(){
   atk.frames = 3;
   atk.damageFrames = [1];
   atk.energyCost = 2;
+  atk.tags = [STATS.AttackTags.Slashing];
   return atk;
 };

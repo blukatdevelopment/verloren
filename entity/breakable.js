@@ -1,13 +1,14 @@
 /*##############################################################################
-# can be chopped down with an axe, producing wood
+# Can be broken with a tool, creating a resource.
 ##############################################################################*/
-ENTITY.Tree = {};
-ENTITY.Tree.new = function(_health, _lootTable){
+ENTITY.Breakable = {};
+ENTITY.Breakable.new = function(_health, _lootTable, _tags){
     let d = ENTITY.baseEntity.new();
     d.health = _health;
     d.lootTable = _lootTable;
+    d.tags = _tags;
     d.onAttacked = function(attackData){
-        if(attackData.tags == null || !attackData.tags.includes(STATS.AttackTags.Axe)){
+        if(attackData.tags == null || !d.tags.some(tag => attackData.tags.includes(tag))){
             return;
         }
         d.health += attackData.damage;

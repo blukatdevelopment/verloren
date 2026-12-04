@@ -40,6 +40,9 @@ STATS.Effect.Sources.Body = "Body";
 STATS.AttackTags = {};
 STATS.AttackTags.Axe = "Axe"; // Can chop wood
 STATS.AttackTags.Pickaxe = "Pickaxe"; // Can mine
+STATS.AttackTags.Slashing = "Slashing"; // Damage type
+STATS.AttackTags.Piercing = "Piercing"; // Damage type
+STATS.AttackTags.Bludgeoning = "Bludgeoning"; // Damage type
 
 STATS.getDefaultAttributes = function(){
   let attributes = {};

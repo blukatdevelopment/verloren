@@ -27,6 +27,9 @@ UI.COMPONENTS.TextLabel.new = function(rect, text, tooltip, onClick){
     };
     tl.isHovered = function(){
         let mPos = INPUT.getDownScaledMousePosition();
+        if(mPos == null){
+            return false;
+        }
         return tl.rect.contains(mPos);
     };
     tl.draw = function(){

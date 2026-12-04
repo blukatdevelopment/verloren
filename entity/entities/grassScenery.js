@@ -43,7 +43,7 @@ ENTITYFACTORY.BirchTree = function(){
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     let health = 480;
-    let ent = ENTITY.Tree.new(health, lootTable);
+    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Axe]);
     ent.name = ENTITY.ENTITIES.BirchTree;
     ent.renderer.sprite = sprite;
     ent.collider.rect = SHAPES.RECT.new(
@@ -68,12 +68,41 @@ ENTITYFACTORY.SlimePit = function(){
 
 ENTITY.ENTITIES.Boulder = "Boulder";
 ENTITYFACTORY.Boulder = function(){
-    let sprite = SPRITES.static.scenery64.boulder;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.Boulder, sprite, VECTOR2.new(0,0));
+    let lootTable = ITEMS.LootTable.new();
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    let health = 480;
+    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Pickaxe]);
+    ent.sprite = SPRITES.static.scenery64.boulder;
     ent.collider.rect = SHAPES.RECT.new(
         VECTOR2.new(0,0),
         VECTOR2.new(64,64)
     );
+    ent.name = ENTITY.ENTITIES.Boulder
     ent.entityName = ENTITY.ENTITIES.Boulder;
+    return ent;
+};
+
+ENTITY.ENTITIES.Grass = "Grass";
+ENTITYFACTORY.Grass = function(){
+    let lootTable = ITEMS.LootTable.new();
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);
+    let health = 1;
+    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Slashing]);
+    ent.renderer.sprite = SPRITES.static.items.Grass;
+    ent.collider.rect = SHAPES.RECT.new(
+        VECTOR2.new(0,0),
+        VECTOR2.new(16,16)
+    );
+    ent.collider.rigid = false;
+    ent.name = ENTITY.ENTITIES.Grass
+    ent.entityName = ENTITY.ENTITIES.Grass;
     return ent;
 };

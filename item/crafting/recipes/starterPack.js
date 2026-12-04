@@ -48,7 +48,7 @@ CRAFTING.Config.starterPack = function(){
         CRAFTING.Ingredient.new(ITEMS.Names.Cultivator, 1)
     ));
 
-    CRAFTING.RecipeNames.Cultivator = "StonePickaxe";
+    CRAFTING.RecipeNames.StonePickaxe = "StonePickaxe";
     recipes.push(CRAFTING.Recipe.new(
         CRAFTING.RecipeNames.Cultivator,
         [
@@ -56,6 +56,16 @@ CRAFTING.Config.starterPack = function(){
             CRAFTING.Ingredient.new(ITEMS.Names.Stick, 1)
         ],
         CRAFTING.Ingredient.new(ITEMS.Names.StonePickaxe, 1)
+    ));
+
+    CRAFTING.RecipeNames.FlintKnife = "FlintKnife";
+    recipes.push(CRAFTING.Recipe.new(
+        CRAFTING.RecipeNames.Cultivator,
+        [
+            CRAFTING.Ingredient.new(ITEMS.Names.Flint, 1),
+            CRAFTING.Ingredient.new(ITEMS.Names.Leather, 1)
+        ],
+        CRAFTING.Ingredient.new(ITEMS.Names.FlintKnife, 1)
     ));
     
     return recipes;

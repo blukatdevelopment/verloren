@@ -95,8 +95,6 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(480,848))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(176,432))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(240,256))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CultivatorStack", VECTOR2.new(432,496))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("FlintKnifeStack", VECTOR2.new(496,560))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(464,544))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(480,384))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(416,416))));

@@ -73,14 +73,14 @@ ENTITYFACTORY.Boulder = function(){
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stone), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
     let health = 480;
     let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Pickaxe]);
-    ent.sprite = SPRITES.static.scenery64.boulder;
+    ent.renderer.sprite = SPRITES.static.scenery64.boulder;
     ent.collider.rect = SHAPES.RECT.new(
         VECTOR2.new(0,0),
         VECTOR2.new(64,64)

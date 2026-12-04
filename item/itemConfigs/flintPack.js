@@ -52,12 +52,12 @@ ITEMS.Config.flintPack = function(){
             tags: ["sharp"]
     });
 
-    ITEMS.Names.FlintSpear = "FlintSpear";
+    ITEMS.Names.FlintAxe = "FlintAxe";
     config.push({
             type: ITEMS.Types.Gear,
-            name: ITEMS.Names.FlintSpear,
-            description: "A tool of the hunt",
-            sprite: SPRITES.static.items.FlintSpear,
+            name: ITEMS.Names.FlintAxe,
+            description: "Good for felling trees.",
+            sprite: SPRITES.static.items.FlintAxe,
             stackSize: 1,
             effects: [],
             slots: [
@@ -65,10 +65,29 @@ ITEMS.Config.flintPack = function(){
                 GEAR.slots.offHand
             ],
             attacks: [
-                STATS.AttackFactory.Spear()
+                STATS.AttackFactory.Axe()
             ],
             gearType: ITEMS.Gear.Types.Weapon,
             tags: ["sharp"]
+    });
+
+    ITEMS.Names.StonePickaxe = "StonePickaxe";
+    config.push({
+            type: ITEMS.Types.Gear,
+            name: ITEMS.Names.StonePickaxe,
+            description: "Fight rock with rock",
+            sprite: SPRITES.static.items.StonePickaxe,
+            stackSize: 1,
+            effects: [],
+            slots: [
+                GEAR.slots.hand,
+                GEAR.slots.offHand
+            ],
+            attacks: [
+                STATS.AttackFactory.Pickaxe()
+            ],
+            gearType: ITEMS.Gear.Types.Weapon,
+            tags: []
     });
 
     ITEMS.Names.FlintSword = "FlintSword";

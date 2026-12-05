@@ -30,8 +30,21 @@ SESSION.DebugSession = function(){
     return s;
 };
 
+SESSION.GrassySession = function(){
+    let s = SESSION.Session.new();
+
+    s.addExterior(LEVEL.Generate.GrassyLevel());
+    s.activeLevel = s.exteriors[0];
+    s.linkDoors();
+    s.playerData.player = ACTORFACTORY.PlayerOne();
+    s.time = TIME.TimeController.new();
+    s.time.time.hours = 6;
+    return s;
+};
+
+
 SESSION.NewGame = function(){
-    SESSION.INSTANCE = SESSION.DebugSession();
+    SESSION.INSTANCE = SESSION.GrassySession();
 };
 
 SESSION.GetPlayer = function(){

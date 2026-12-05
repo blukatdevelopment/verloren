@@ -17,7 +17,7 @@ SETTINGS.damageCooldown = 500; // Time between hits registering
 SETTINGS.defaultFontSize = 10;
 SETTINGS.defaultColor = "black";
 SETTINGS.DefaultLevelTileSize = 1024;
-SETTINGS.DefaultLevelSize = 9;
+SETTINGS.DefaultLevelSize = 5;
 
 SETTINGS.CursorSize = 8;
 SETTINGS.NotificationDuration = 3000;

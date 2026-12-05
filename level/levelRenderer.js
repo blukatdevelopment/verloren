@@ -37,6 +37,12 @@ LEVEL.Renderer.new = function(){
             console.log("Tried to load null level data");
             return;
         }
+        // Save player's position on current level
+        if(lr.data && lr.player){
+            console.log("Saving player position");
+            lr.data.playerPosition = lr.player.position;
+        }
+
         console.log("Loading level " + data.name);
         lr.data = data;
         lr.scenery = [];
@@ -62,8 +68,9 @@ LEVEL.Renderer.new = function(){
         for(let entity of data.entities){
             lr.addEntity(entity);
         }
-        if(data.playerPosition && lr.player){
+        if(data.playerPosition){
             lr.player.setPosition(data.playerPosition);
+            GRAPHICS.centerCamera(lr.player.collider.absoluteRect().center(), true);
         }
     };
     lr.getData = function(){

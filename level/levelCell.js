@@ -19,6 +19,16 @@ LEVEL.Generate.Cell.new = function(data, rect){
             UTILITY.randRange(minY, maxY)
         );
     };
+    cg.placeItemsRandomly = function(itemName, count){
+        for(let i = 0; i < count; i++){
+            cg.placeEntityRandomly(ENTITY.ItemStack.new(ITEMS.create(itemName, 1, 0)));
+        }
+    }
+    cg.placeEntitiesRandomly = function(constructor, count){
+        for(let i = 0; i < count; i++){
+            cg.placeEntityRandomly(constructor());
+        }
+    };
     cg.placeEntityRandomly = function(entity){
         let iterations = 0;
 
@@ -37,6 +47,9 @@ LEVEL.Generate.Cell.new = function(data, rect){
             if(_entity.collider.overlaps(entity.collider)){
                 return false;
             }
+        }
+        if(!_entity.collider.absoluteRect().isInside(cg.rect)){
+            return false; 
         }
         return true;
     };

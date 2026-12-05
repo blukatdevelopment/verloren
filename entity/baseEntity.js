@@ -136,6 +136,5 @@ ENTITY.baseEntity.new = function(){
         }
         SCENE.destroyEntity(be);
     };
-
     return be;
 };

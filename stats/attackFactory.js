@@ -42,7 +42,7 @@ STATS.AttackFactory.Axe = function(){
   atk.downAnimation = ACTOR_ANIMATIONS.meleeDown;
   atk.rightAnimation = ACTOR_ANIMATIONS.meleeRight;
   atk.leftAnimation = ACTOR_ANIMATIONS.meleeLeft;
-  atk.damage = 24;
+  atk.damage = 6;
   atk.damageDice = [];
   atk.frames = 3;
   atk.damageFrames = [1];
@@ -57,7 +57,7 @@ STATS.AttackFactory.Pickaxe = function(){
   atk.downAnimation = ACTOR_ANIMATIONS.meleeDown;
   atk.rightAnimation = ACTOR_ANIMATIONS.meleeRight;
   atk.leftAnimation = ACTOR_ANIMATIONS.meleeLeft;
-  atk.damage = 24;
+  atk.damage = 6;
   atk.damageDice = [];
   atk.frames = 3;
   atk.damageFrames = [1];
@@ -75,7 +75,7 @@ STATS.AttackFactory.Spear = function(){
   atk.downAnimation = ACTOR_ANIMATIONS.meleeDown;
   atk.rightAnimation = ACTOR_ANIMATIONS.meleeRight;
   atk.leftAnimation = ACTOR_ANIMATIONS.meleeLeft;
-  atk.damage = 12;
+  atk.damage = 3;
   atk.damageDice = [
     RANDOM.D3()
   ];
@@ -92,7 +92,7 @@ STATS.AttackFactory.Sword = function(){
   atk.downAnimation = ACTOR_ANIMATIONS.meleeDown;
   atk.rightAnimation = ACTOR_ANIMATIONS.meleeRight;
   atk.leftAnimation = ACTOR_ANIMATIONS.meleeLeft;
-  atk.damage = 12;
+  atk.damage = 3;
   atk.damageDice = [
     RANDOM.D3()
   ];

@@ -32,24 +32,23 @@ ENTITYFACTORY.BerryBush = function(){
 
 ENTITY.ENTITIES.BirchTree = "BirchTree";
 ENTITYFACTORY.BirchTree = function(){
-    let sprite = SPRITES.static.scenery64.tree;
-    let lootTable = ITEMS.LootTable.new();
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Apple), 20, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Resin), 1, 5);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
-    let health = 480;
-    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Axe]);
-    ent.name = ENTITY.ENTITIES.BirchTree;
-    ent.renderer.sprite = sprite;
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(24,56),
-        VECTOR2.new(8,8)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.BirchTree,
+        SPRITES.static.scenery64.tree,
+        SHAPES.RECT.new(VECTOR2.new(24,56), VECTOR2.new(8,8)) 
     );
-    ent.entityName = ENTITY.ENTITIES.BirchTree;
+    
+    ent.breakable = true;
+    ent.durability = 120;
+    ent.breakableTags = [STATS.AttackTags.Axe];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Apple), 20, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Resin), 1, 5);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     return ent;
 };
 
@@ -65,43 +64,47 @@ ENTITYFACTORY.SlimePit = function(){
 
 ENTITY.ENTITIES.Boulder = "Boulder";
 ENTITYFACTORY.Boulder = function(){
-    let lootTable = ITEMS.LootTable.new();
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    let health = 480;
-    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Pickaxe]);
-    ent.renderer.sprite = SPRITES.static.scenery64.boulder;
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0,0),
-        VECTOR2.new(64,64)
+    // Configure base entity
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.Boulder,
+        SPRITES.static.scenery64.boulder,
+        SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(64,64)) 
     );
-    ent.name = ENTITY.ENTITIES.Boulder
-    ent.entityName = ENTITY.ENTITIES.Boulder;
+
+    // Make breakable
+    ent.breakable = true;
+    ent.durability = 120;
+    ent.breakableTags = [STATS.AttackTags.Pickaxe];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    
     return ent;
 };
 
 ENTITY.ENTITIES.Grass = "Grass";
 ENTITYFACTORY.Grass = function(){
-    let lootTable = ITEMS.LootTable.new();
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
-    let health = 1;
-    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Slashing]);
-    ent.renderer.sprite = SPRITES.static.items.Grass;
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0,0),
-        VECTOR2.new(16,16)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.Grass,
+        SPRITES.static.items.Grass,
+        SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(16,16)) 
     );
     ent.collider.rigid = false;
-    ent.name = ENTITY.ENTITIES.Grass
-    ent.entityName = ENTITY.ENTITIES.Grass;
+
+
+    ent.breakable = true;
+    ent.durability = 1;
+    ent.breakableTags = [STATS.AttackTags.Slashing];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
     return ent;
 };
 

@@ -16,7 +16,11 @@ ENTITY.baseEntity.new = function(){
         renderLayer: GRAPHICS.RenderLayers.Default,
         tags: [],
         damageLabel: null,
-        damageLabelFrames: 0
+        damageLabelFrames: 0,
+        breakable: false,
+        durability: 0,
+        lootTable: null,
+        breakableTags: null
     };
     be.renderer.parent = be;
     be.collider.parent = be;
@@ -61,7 +65,22 @@ ENTITY.baseEntity.new = function(){
     };
     be.onCollide = function(collision){};
     be.onInteract = function(interaction){};
-    be.onAttacked = function(attackData){};
+    be.onAttacked = function(attackData){
+        if(be.breakable){
+            be.break(attackData);
+        }
+    };
+    be.break = function(attackData){
+        if(attackData.tags == null || !be.breakableTags.some(tag => attackData.tags.includes(tag))){
+            return;
+        }
+        be.durability += attackData.damage;
+        if(be.durability < 1){
+            be.destroy();
+        }
+        be.damageLabel = UTILITY.formatDamage(attackData.damage);
+        be.damageLabelFrames = 12;
+    };
     be.onKnockback = function(direction, magnitude){
         if(be.collider){
             let dest = be.position.move(direction, magnitude);

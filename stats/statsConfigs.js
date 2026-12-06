@@ -36,6 +36,7 @@ STATS.Effect.Names.MagicGain = "MagicGain";
 
 STATS.Effect.Sources = {};
 STATS.Effect.Sources.Body = "Body";
+STATS.Effect.Sources.Rest = "Rest";
 
 STATS.AttackTags = {};
 STATS.AttackTags.Axe = "Axe"; // Can chop wood

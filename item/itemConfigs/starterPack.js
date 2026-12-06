@@ -117,5 +117,15 @@ ITEMS.Config.starterPack = function(){
             getCrop: () => { return ENTITYFACTORY.OatCrop(); }
     });
 
+    ITEMS.Names.GrassBed = "GrassBed";
+    config.push({
+            type: ITEMS.Types.Base,
+            name: ITEMS.Names.GrassBed,
+            description: "A warm and soft place to lay",
+            sprite: SPRITES.static.items.GrassBed,
+            stackSize: 1,
+            use: ITEMS.Uses.placeGrassBed
+    });
+
     return config;
 };

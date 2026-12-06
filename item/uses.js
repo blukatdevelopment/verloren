@@ -3,6 +3,7 @@
 ##############################################################################*/
 ITEMS.Uses = {};
 
+// item.primaryUse or item.secondaryUse
 ITEMS.Uses.Cultivate = function(item, actor){
 	if(actor == null || !actor.cursorInRange()){
 		return;
@@ -18,7 +19,6 @@ ITEMS.Uses.Cultivate = function(item, actor){
 	let colliders = actor.collider.controller.rectHitScan([actor.getEntityId()], rect);
 	for(let collider of colliders){
 		if(collider.parent && collider.parent.entityName == ENTITY.ENTITIES.Plot){
-			let pos = collider.absoluteRect().position;
 			return;
 		}
 	}
@@ -35,4 +35,39 @@ ITEMS.Uses.Cultivate = function(item, actor){
 	plot.position = cursor;
 	SCENE.createEntity(plot);
 
+};
+
+ITEMS.Uses.placeGrassBed = function(actor){
+	let bed = ENTITYFACTORY.GrassBed();
+	if(ITEMS.Uses.placeEntity(actor, bed)){
+		actor.removeSelected(1);
+	}
+}
+
+// item.use
+ITEMS.Uses.placeEntity = function(actor, entity){
+	if(actor == null || !actor.cursorInRange()){
+		return false;
+	}
+	let cursor = GRAPHICS.getWorldCursor();
+	if(cursor == null){
+		return false;
+	}
+	cursor = cursor.snapToGrid(entity.collider.rect.size.x);
+	
+	// Do a hitscan for placement
+	let rect = SHAPES.RECT.new(
+		cursor,
+		entity.collider.rect.size
+	);
+	let colliders = actor.collider.controller.rectHitScan([actor.getEntityId()], rect);
+	for(let collider of colliders){
+		if(collider.rigid){
+			return false;
+		}
+	}
+
+	entity.position = cursor;
+	SCENE.createEntity(entity);
+	return true;
 };

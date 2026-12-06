@@ -61,10 +61,6 @@ MAIN.handleGlobalInputs = function(){
   if(INPUT.keyPress(INPUT.KEYS.K_ENTER)){
     GRAPHICS.toggleFullScreen();
   }
-  if(INPUT.keyPress(INPUT.KEYS.K_N)){
-    TIME.advanceToDawn();
-    UTILITY.notification("Advanced to day " + TIME.now().days);
-  }
 };
 
 MAIN.updateDelayedExecutions = function(){

@@ -56,7 +56,8 @@ SETTINGS.staticSheetList.push({
         "Flower4", "Flower5", "Flower6", "SeedPouch",
         "Grass", "Shrub1", "Shrub2", "Shrub3",
         "Resin", "Torch", "Wood", "Cultivator",
-        "Plot", "Oats", "StonePickaxe", "Fiber"
+        "Plot", "Oats", "StonePickaxe", "Fiber",
+        "GrassBed"
     ]
 });
 
@@ -70,6 +71,17 @@ SETTINGS.staticSheetList.push({
     sprites: [
         "Floor", "NWall", "SWall",
         "EWall", "WWall"
+    ]
+});
+
+SETTINGS.staticSheetList.push({
+    name: "assets32",
+    sheet: "assets32.png",
+    resolutionX: 32,
+    resolutionY: 32,
+    cells: 1,
+    sprites: [
+        "GrassBed"
     ]
 });
 

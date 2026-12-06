@@ -4,7 +4,7 @@
 ITEMS.BaseItem = {};
 ITEMS.BaseItem.Properties = [
     "name", "sprite", "quantity", "stackSize", "durability",
-    "description", "durabilityMax", "getCrop", "tags"
+    "description", "durabilityMax", "getCrop", "tags", "use"
 ];
 ITEMS.BaseItem.new = function(){
     let item = {
@@ -74,6 +74,9 @@ ITEMS.loadBaseItem = function(config){
     }
     for(let property of ITEMS.BaseItem.Properties){
         UTILITY.copyProperty(config, item, property);
+    }
+    if(item.use == null){
+        item.use = function(){};
     }
     return item;
 };

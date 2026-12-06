@@ -132,4 +132,5 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(656,800))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(448,928))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(704,944))));
+    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("GrassBedStack", VECTOR2.new(480,480))));
 };

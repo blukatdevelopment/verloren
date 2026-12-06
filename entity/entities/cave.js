@@ -3,14 +3,14 @@
 ##############################################################################*/
 ENTITY.ENTITIES.CaveExit = "CaveExit";
 ENTITYFACTORY.CaveExit = function(){
-    let sprite = SPRITES.static.cave64.caveExit;
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.north);
     ent.entityName = ENTITY.ENTITIES.CaveExit;
-    ent.renderer.sprite = sprite;
+    ent.renderer.sprite = SPRITES.static.cave64.caveExit;
     ent.collider.rect = SHAPES.RECT.new(
         VECTOR2.new(0, 48),
         VECTOR2.new(64, 16)
     );
+    ent.name = ENTITY.ENTITIES.CaveExit;
     ent.entityName = ENTITY.ENTITIES.CaveExit;
     ent.renderLayer = GRAPHICS.RenderLayers.Top;
     ent.collider.rigid = true;
@@ -20,29 +20,25 @@ ENTITYFACTORY.CaveExit = function(){
 ENTITY.ENTITIES.CaveEntrance = "CaveEntrance";
 ENTITYFACTORY.CaveEntrance = function(){
     let sprite = SPRITES.static.scenery64.caveEntrance;
-    let ent = ENTITY.Door.new("Cave", true, DIRECTIONS.south);
-    ent.entityName = ENTITY.ENTITIES.CaveEntrance;
-    ent.renderer.sprite = sprite;
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 48),
-        VECTOR2.new(64, 16)
-    );
-    ent.entityName = ENTITY.ENTITIES.CaveEntrance;
-    ent.renderLayer = GRAPHICS.RenderLayers.Top;
-    ent.collider.rigid = true;
-    return ent;
+     let ent = ENTITY.Door.new("Cave", true, DIRECTIONS.south);
+     ent.renderer.sprite = sprite;
+     ent.collider.rect = SHAPES.RECT.new(
+         VECTOR2.new(0, 48),
+         VECTOR2.new(64, 16)
+     );
+     ent.name = ENTITY.ENTITIES.CaveEntrance;
+     ent.entityName = ENTITY.ENTITIES.CaveEntrance;
+     ent.renderLayer = GRAPHICS.RenderLayers.Top;
+     ent.collider.rigid = true;
+     return ent;
 };
-
-
 ENTITY.ENTITIES.CaveFloor = "CaveFloor";
 ENTITYFACTORY.CaveFloor = function(){
-    let sprite = SPRITES.static.cave.Floor;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.CaveFloor, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(256, 256)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveFloor,
+        SPRITES.static.cave.Floor,
+        SHAPES.RECT.new(VECTOR2.new(0, 0), VECTOR2.new(256, 256))
     );
-    ent.entityName = ENTITY.ENTITIES.CaveFloor;
     ent.renderLayer = GRAPHICS.RenderLayers.Bottom;
     ent.collider.rigid = false;
     return ent;
@@ -50,103 +46,82 @@ ENTITYFACTORY.CaveFloor = function(){
 
 ENTITY.ENTITIES.CaveWallNorth = "CaveWallNorth";
 ENTITYFACTORY.CaveWallNorth = function(){
-    let sprite = SPRITES.static.cave.NWall;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.CaveWallNorth, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(256, 16)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveWallNorth,
+        SPRITES.static.cave.NWall,
+        SHAPES.RECT.new(VECTOR2.new(0, 0), VECTOR2.new(256, 16))
     );
-    ent.entityName = ENTITY.ENTITIES.CaveWallNorth;
     return ent;
 };
 
 ENTITY.ENTITIES.CaveWallSouth = "CaveWallSouth";
 ENTITYFACTORY.CaveWallSouth = function(){
-    let sprite = SPRITES.static.cave.SWall;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.CaveWallSouth, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 240),
-        VECTOR2.new(256, 16)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveWallSouth,
+        SPRITES.static.cave.SWall,
+        SHAPES.RECT.new( VECTOR2.new(0, 240), VECTOR2.new(256, 16))
     );
-    ent.entityName = ENTITY.ENTITIES.CaveWallSouth;
     return ent;
 };
 
 ENTITY.ENTITIES.CaveWallEast = "CaveWallEast";
 ENTITYFACTORY.CaveWallEast = function(){
-    let sprite = SPRITES.static.cave.EWall;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.CaveWallEast, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(240, 0),
-        VECTOR2.new(16, 256)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveWallEast,
+        SPRITES.static.cave.EWall,
+        SHAPES.RECT.new( VECTOR2.new(240, 0), VECTOR2.new(16, 256))
     );
-    ent.entityName = ENTITY.ENTITIES.CaveWallEast;
     return ent;
 };
 
 ENTITY.ENTITIES.CaveWallWest = "CaveWallWest";
 ENTITYFACTORY.CaveWallWest = function(){
-    let sprite = SPRITES.static.cave.WWall;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.CaveWallWest, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(16, 256)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveWallWest,
+        SPRITES.static.cave.WWall,
+        SHAPES.RECT.new( VECTOR2.new(0, 0), VECTOR2.new(16, 256))
     );
-    ent.entityName = ENTITY.ENTITIES.CaveWallWest;
     return ent;
 };
 
 
 ENTITY.ENTITIES.RockPile = "RockPile";
 ENTITYFACTORY.RockPile = function(){
-    let sprite = SPRITES.static.cave64.rockPile;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.RockPile, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(64, 64)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.RockPile,
+        SPRITES.static.cave64.rockPile,
+        SHAPES.RECT.new( VECTOR2.new(0, 0), VECTOR2.new(64, 64))
     );
-    ent.entityName = ENTITY.ENTITIES.RockPile;
     return ent;
 };
 
 ENTITY.ENTITIES.SpiderWeb = "SpiderWeb";
 ENTITYFACTORY.SpiderWeb = function(){
-    let sprite = SPRITES.static.cave64.spiderWeb;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.SpiderWeb, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(64, 64)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.SpiderWeb,
+        SPRITES.static.cave64.spiderWeb,
+        SHAPES.RECT.new( VECTOR2.new(0, 0), VECTOR2.new(64, 64))
     );
-    ent.entityName = ENTITY.ENTITIES.SpiderWeb;
     return ent;
 };
 
 ENTITY.ENTITIES.Crystals = "Crystals";
 ENTITYFACTORY.Crystals = function(){
-    let sprite = SPRITES.static.cave64.crystals;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.Crystals, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(64, 64)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.Crystals,
+        SPRITES.static.cave64.crystals,
+        SHAPES.RECT.new( VECTOR2.new(0, 0), VECTOR2.new(64, 64))
     );
-    let color = GRAPHICS.Colors.Purple15;
-    ent.light = GRAPHICS.LightSource.new(ent.getColRect(), 32, color);
-    ent.update = function(){
-        SCENE.emitLight(ent.light);
-    };
-    ent.entityName = ENTITY.ENTITIES.Crystals;
     return ent;
 };
 
 ENTITY.ENTITIES.Stalactites = "Stalactites";
 ENTITYFACTORY.Stalactites = function(){
-    let sprite = SPRITES.static.cave64.stalactites;
-    let ent = ENTITY.Scenery.new(ENTITY.ENTITIES.Stalactites, sprite, VECTOR2.new(0,0));
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(64, 64)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.Stalactites,
+        SPRITES.static.cave64.stalactites,
+        SHAPES.RECT.new( VECTOR2.new(0, 0), VECTOR2.new(64, 64))
     );
-    ent.entityName = ENTITY.ENTITIES.Stalactites;
     return ent;
 };
 

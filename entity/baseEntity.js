@@ -138,3 +138,13 @@ ENTITY.baseEntity.new = function(){
     };
     return be;
 };
+
+// Second constructor
+ENTITY.baseEntity.new2 = function(name, sprite, rect){
+    let be = ENTITY.baseEntity.new();
+    be.name = name;
+    be.entityName = name;
+    be.collider.rect = rect;
+    be.renderer.sprite = sprite;
+    return be;
+};

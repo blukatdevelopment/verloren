@@ -3,7 +3,8 @@ PHYSICS.Controller.new = function(){
     let ctl = {
         colliders: [],
         rigidColliders: [],
-        collisionGrid: null
+        collisionGrid: null,
+        levelData: null
     };
     ctl.registerCollider = function(collider){
         ctl.colliders.push(collider);
@@ -68,6 +69,10 @@ PHYSICS.Controller.new = function(){
     };
     // Call this each frame before collision checks are made
     ctl.update = function(){
+        if(ctl.levelData == null || ctl.levelData.levelRect == null){
+            console.log("No level rect for physics calculations");
+            return;
+        }
         ctl.refreshRigidCollidersList();
         ctl.refreshCollisionGrid();
     };
@@ -80,7 +85,8 @@ PHYSICS.Controller.new = function(){
         }
     };
     ctl.refreshCollisionGrid = function(){
-        let size = Math.ceil((SETTINGS.DefaultLevelTileSize * SETTINGS.DefaultLevelSize) / PHYSICS.CollisionCellSize);
+        let levelSize = ctl.levelData.levelRect.size.x;
+        let size = Math.ceil(levelSize / PHYSICS.CollisionCellSize);
         ctl.collisionGrid = PHYSICS.CellGrid.new(ctl.rigidColliders, size);
     };
     return ctl;

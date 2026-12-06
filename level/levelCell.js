@@ -60,27 +60,3 @@ LEVEL.Generate.Cell.new = function(data, rect){
     cg.generateEntities = function(){};
     return cg;
 };
-
-LEVEL.Generate.Cell.addScenery = function(cg, sprite){
-    let scenery = ENTITY.Scenery.new(sprite, VECTOR2.new(0,0));
-    cg.placeEntityRandomly(scenery);
-};
-LEVEL.Generate.Cell.addRandomScenery = function(cg, sceneryConstructors, numberToAdd){
-    for(let i = 0; i < numberToAdd; i++){
-        let constructor = RANDOM.choice(sceneryConstructors);
-        let scenery = constructor();
-        cg.placeEntityRandomly(scenery);
-    }
-};
-
-LEVEL.Generate.Cell.addItem = function(cg, itemName){
-    let item = ITEMS.create(itemName, 1, 0);
-    let itemStack = ENTITY.ItemStack.new(item);
-    cg.placeEntityRandomly(itemStack);
-};
-
-LEVEL.Generate.Cell.addRandomItems = function(cg, items, numberToAdd){
-    for(let i = 0; i < numberToAdd; i++){
-        LEVEL.Generate.Cell.addItem(RANDOM.choice(items));
-    }
-};

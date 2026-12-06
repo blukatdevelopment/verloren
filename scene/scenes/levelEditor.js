@@ -18,7 +18,8 @@ SCENE.SCENES.LevelEditor = function(){
     le.levelRenderer = LEVEL.Renderer.new();
     le.levelRenderer.init();
     // Toggle debug level
-    let data =  LEVEL.Generate.DebugLevel();// LEVEL.Static.Cave();//LEVEL.Generate.DebugLevel();//
+    //let data =  LEVEL.Generate.DebugLevel();// LEVEL.Static.Cave();//LEVEL.Generate.DebugLevel();//
+    let data = LEVEL.Static.Cave();
     le.levelRenderer.loadData(data);
     if(data.playerPosition){
       GRAPHICS.centerCamera(data.playerPosition);

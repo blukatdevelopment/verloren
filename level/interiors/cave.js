@@ -8,12 +8,17 @@ LEVEL.Static.Cave = function(){
     data.exterior = false;
     data.darkness = 100;
     data.playerPosition = VECTOR2.new(2352, 8928);
+    let size = SETTINGS.DefaultLevelTileSize * 9;
+    data.levelRect = SHAPES.RECT.new(
+        VECTOR2.new(0,0),
+        VECTOR2.new(size, size)
+    );
     
     let caveExit = ENTITYFACTORY.Load(ENTITY.Data.new("CaveExit", VECTOR2.new(2336,8960)));
     data.entranceDoor = caveExit;
     data.entities.push(caveExit);
 
-        data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(2240,8512))));
+    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(2240,8512))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(2240,8768))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(2496,8512))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(2752,8512))));

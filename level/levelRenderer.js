@@ -45,6 +45,7 @@ LEVEL.Renderer.new = function(){
 
         console.log("Loading level " + data.name);
         lr.data = data;
+        lr.physics.levelData = data;
         lr.scenery = [];
         lr.unlinkEntities();
         lr.linkPlayer(SESSION.GetPlayer());
@@ -61,7 +62,13 @@ LEVEL.Renderer.new = function(){
             for(let i = 0; i < tileMap.tiles.length; i++){
                 let sprite = tileMap.getSpriteByIndex(i);
                 let pos = tileMap.getPositionByIndex(i);
-                let tile = ENTITY.Scenery.new("Tile", sprite, pos);
+                let tile = ENTITY.baseEntity.new2(
+                    "Tile",
+                    sprite,
+                    SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(0,0))
+                );
+                tile.collider.rigid = false;
+                tile.position = pos;
                 lr.scenery.push(tile);
             }
         }

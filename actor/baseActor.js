@@ -202,7 +202,7 @@ ACTOR.new = function(){
   atr.sprint = function(){
     if(atr.stats == null
       || atr.stats.getEffect(STATS.Effect.Names.SprintBuff, STATS.Effect.Sources.Body)
-      || !atr.stats.consumeEnergy(1)){
+      || !atr.stats.consumeEnergy(2)){
       // Stats don't exist, you're alreadys printing, or you can't afford to continue
       return;
     }

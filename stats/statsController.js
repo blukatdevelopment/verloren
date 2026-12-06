@@ -25,7 +25,7 @@ STATS.StatsController.new = function(){
   stc.changeResource = function(resource, delta){
     if(stc.resources[resource]){
       stc.resources[resource].change(delta);
-    }    
+    }
   };
   // Returns true upon success
   stc.consumeResource = function(resource, amount){

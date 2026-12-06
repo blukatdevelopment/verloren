@@ -33,7 +33,7 @@ STATS.Resource.new = function(name, value, maxAttribute, color, transparentColor
       return;
     }
     st.value += delta;
-    st.value = UTILITY.clamp(st.value);
+    st.value = UTILITY.clamp(st.value, st.min, st.max());
     st.lastChangeDelta = delta;
     st.lastChangeTime = Date.now();
   };

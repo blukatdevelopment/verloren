@@ -191,6 +191,19 @@ STATS.Effect.Regen = function(interval, resource, source){
   return regen;
 };
 
+STATS.Effect.WellRested = function(delta, duration){
+  let regen = STATS.Effect.ResourceEffect.new(
+      "Well-Rested", // Name
+      STATS.Effect.Sources.Rest, // Source
+      STATS.Resources.energy, // Resource
+      delta, // Delta
+      3 * TIME.second, // Interval
+      duration // Duration
+  );
+  regen.blockedByEffect = STATS.Effect.Names.SprintCost;
+  return regen;
+};
+
 STATS.Effect.Torch = function(amount, duration, source){
   return STATS.Effect.AttributeEffect.new(
     STATS.Effect.Names.Torch, // name

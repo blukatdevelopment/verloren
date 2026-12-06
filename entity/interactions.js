@@ -11,10 +11,8 @@ ENTITY.Interactions.sleep = function(interaction){
     let actor = interaction.initiator;
     if(actor.stats){
     	let duration = TIME.minute * 5;
-    	let amount = 10;
-    	let source = STATS.Effect.Sources.Rest;
-    	actor.stats.addEffect(STATS.Effect.MaxEnergyBuff(amount, duration, source));
-    	actor.stats.addEffect(STATS.Effect.EnergyGain(amount, duration, source));
+    	let amount = 1;
+    	actor.stats.addEffect(STATS.Effect.WellRested(amount, duration));
     }
     TIME.advanceToDawn();
     UTILITY.notification("You wake at dawn feeling well-rested.");

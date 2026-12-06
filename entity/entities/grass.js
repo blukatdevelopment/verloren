@@ -107,12 +107,13 @@ ENTITYFACTORY.Grass = function(){
 
 ENTITY.ENTITIES.GrassBed = "GrassBed";
 ENTITYFACTORY.GrassBed = function(){
-    let ent = ENTITY.Bed.new();
+    let ent = ENTITY.baseEntity.new();
     ent.renderer.sprite = SPRITES.static.assets32.GrassBed;
     ent.collider.rect = SHAPES.RECT.new(
         VECTOR2.new(0,0),
         VECTOR2.new(32,32)
     );
+    ent.onInteract = ENTITY.Interactions.sleep;
     ent.collider.rigid = false;
     ent.name = ENTITY.ENTITIES.GrassBed
     ent.entityName = ENTITY.ENTITIES.GrassBed;

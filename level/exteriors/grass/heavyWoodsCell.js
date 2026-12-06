@@ -26,5 +26,8 @@ LEVEL.Generate.Cell.HeavyWoods = function(data, rect){
         ITEMS.Names.Stick,
         UTILITY.randRange(25, 30)
     );
-
+    cg.placeEntitiesRandomly(
+        ENTITYFACTORY.Deer,
+        UTILITY.randRange(1, 3)
+    );
 };

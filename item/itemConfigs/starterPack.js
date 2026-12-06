@@ -1,5 +1,5 @@
 /*##############################################################################
-# First batch of items.
+# Misc items go here until they're given a better home
 ##############################################################################*/
 ITEMS.Config.starterPack = function(){
     let config = [];
@@ -58,6 +58,16 @@ ITEMS.Config.starterPack = function(){
             sprite: SPRITES.static.items.Resin,
             stackSize: 8,
     });
+
+    ITEMS.Names.Fiber = "Fiber";
+    config.push({
+            type: ITEMS.Types.Base,
+            name: ITEMS.Names.Fiber,
+            description: "Twist together to make cordage",
+            sprite: SPRITES.static.items.Fiber,
+            stackSize: 64,
+    });
+
     ITEMS.Names.Wood = "Wood";
     config.push({
             type: ITEMS.Types.Base,

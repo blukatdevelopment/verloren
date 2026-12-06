@@ -67,6 +67,15 @@ CRAFTING.Config.starterPack = function(){
         ],
         CRAFTING.Ingredient.new(ITEMS.Names.FlintKnife, 1)
     ));
+
+    CRAFTING.RecipeNames.Rope = "Rope";
+    recipes.push(CRAFTING.Recipe.new(
+        CRAFTING.RecipeNames.Cultivator,
+        [
+            CRAFTING.Ingredient.new(ITEMS.Names.Fiber, 10)
+        ],
+        CRAFTING.Ingredient.new(ITEMS.Names.Rope, 1)
+    ));
     
     return recipes;
 };

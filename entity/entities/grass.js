@@ -95,6 +95,7 @@ ENTITY.ENTITIES.Grass = "Grass";
 ENTITYFACTORY.Grass = function(){
     let lootTable = ITEMS.LootTable.new();
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
     let health = 1;
     let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Slashing]);
     ent.renderer.sprite = SPRITES.static.items.Grass;

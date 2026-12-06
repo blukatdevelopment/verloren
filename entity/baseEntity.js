@@ -17,10 +17,19 @@ ENTITY.baseEntity.new = function(){
         tags: [],
         damageLabel: null,
         damageLabelFrames: 0,
+        
+        // Breakable vars
         breakable: false,
         durability: 0,
         lootTable: null,
-        breakableTags: null
+        breakableTags: null,
+        
+        // Harvestable Vars
+        harvestable: false,
+        fullSprite: null,
+        emptySprite: null,
+        harvested: false,
+        harvestItems: null
     };
     be.renderer.parent = be;
     be.collider.parent = be;
@@ -34,9 +43,13 @@ ENTITY.baseEntity.new = function(){
             // Don't render if the entity is offscreen.
             return;
         }
-        if(be.renderer){
-            be.renderer.draw();
+        if(be.renderer == null){
+            return;
         }
+        if(be.harvestable){
+            be.renderer.sprite = be.harvested ? be.emptySprite : be.fullSprite;
+        }
+        be.renderer.draw();
         if(be.getLabel() != ""){
             GRAPHICS.drawTextRelative(be.getLabel(), be.position.x, be.position.y);
         }
@@ -64,11 +77,45 @@ ENTITY.baseEntity.new = function(){
         return be.collider.absoluteRect().center();
     };
     be.onCollide = function(collision){};
-    be.onInteract = function(interaction){};
+    be.onInteract = function(interaction){
+        if(be.harvestable){
+            be.harvest(interaction);
+        }
+    };
     be.onAttacked = function(attackData){
         if(be.breakable){
             be.break(attackData);
         }
+    };
+    be.harvest = function(interaction){
+        if(interaction.initiator == null
+            || be.harvested
+            || be.harvestItems == null
+            || be.harvestItems.length == 0
+        ){
+
+            return;
+        }
+        let actor = interaction.initiator;
+        let canHarvest = true;
+        for(let item of be.harvestItems){
+            if(!actor.canStoreItem(item)){
+                canHarvest = false;
+            }
+        }
+        if(!canHarvest){
+            UTILITY.notification("You have no space for this item.");
+            return;
+        }
+        for(let item of be.harvestItems){
+            actor.pickUp(item.clone());
+            let message = "Harvested " + item.name;
+            if(item.quantity > 1){
+                message += "(" + item.quantity + ")";
+            }
+            UTILITY.notification(message);
+        }
+        be.harvested = true;
     };
     be.break = function(attackData){
         if(attackData.tags == null || !be.breakableTags.some(tag => attackData.tags.includes(tag))){

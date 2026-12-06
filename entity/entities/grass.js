@@ -15,18 +15,17 @@ ENTITYFACTORY.Bush = function(){
 
 ENTITY.ENTITIES.BerryBush = "BerryBush";
 ENTITYFACTORY.BerryBush = function(){
-    let items = [
-        ITEMS.create(ITEMS.Names.RedBerry, 1, null)
-    ];
-    let emptySprite = SPRITES.static.scenery64.bush;
-    let fullSprite = SPRITES.static.scenery64.berryBush;
-    let rigid = true;
-    let rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 56),
-        VECTOR2.new(64, 8)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.BerryBush,
+        SPRITES.static.scenery64.berryBush,
+        SHAPES.RECT.new(VECTOR2.new(0, 56), VECTOR2.new(64, 8))
     );
-    let ent = ENTITY.Harvestable.new(ENTITY.ENTITIES.BerryBush, items, emptySprite, fullSprite, rect, rigid);
-    ent.entityName = ENTITY.ENTITIES.BerryBush;
+    
+    ent.harvestable = true;
+    ent.harvested = false;
+    ent.harvestItems = [ITEMS.create(ITEMS.Names.RedBerry, 1, null)];
+    ent.fullSprite = SPRITES.static.scenery64.berryBush;
+    ent.emptySprite = SPRITES.static.scenery64.bush;
     return ent;
 };
 

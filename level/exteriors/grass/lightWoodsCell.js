@@ -22,4 +22,9 @@ LEVEL.Generate.Cell.LightWoods = function(data, rect){
         UTILITY.randRange(100, 150)
     );
 
+    cg.placeItemsRandomly(
+        ITEMS.Names.Stick,
+        UTILITY.randRange(25, 30)
+    );
+
 };

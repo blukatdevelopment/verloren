@@ -22,4 +22,9 @@ LEVEL.Generate.Cell.HeavyWoods = function(data, rect){
         UTILITY.randRange(250, 300)
     );
 
+    cg.placeItemsRandomly(
+        ITEMS.Names.Stick,
+        UTILITY.randRange(25, 30)
+    );
+
 };

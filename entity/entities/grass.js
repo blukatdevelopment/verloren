@@ -37,6 +37,7 @@ ENTITYFACTORY.BirchTree = function(){
     let sprite = SPRITES.static.scenery64.tree;
     let lootTable = ITEMS.LootTable.new();
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Apple), 20, 1);
+    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Resin), 1, 5);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);

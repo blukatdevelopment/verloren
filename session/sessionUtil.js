@@ -44,7 +44,7 @@ SESSION.GrassySession = function(){
 
 
 SESSION.NewGame = function(){
-    SESSION.INSTANCE = SESSION.DebugSession();
+    SESSION.INSTANCE = SESSION.GrassySession();
 };
 
 SESSION.GetPlayer = function(){

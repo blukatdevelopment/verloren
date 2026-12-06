@@ -55,6 +55,18 @@ VECTOR2.new = function(x, y){
     v2.toJs = function(){
         return "VECTOR2.new(" + v2.x + "," + v2.y + ")";
     };
+    v2.isNorthOf = function(other){
+        return v2.y < other.y;
+    };
+    v2.isSouthOf = function(other){
+        return v2.y > other.y;
+    };
+    v2.isEastOf = function(other){
+        return v2.x > other.x;
+    };
+    v2.isWestOf = function(other){
+        return v2.x < other.x;
+    };
     return v2;
 };
 VECTOR2.vectorFromDirection = function(direction){

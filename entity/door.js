@@ -13,6 +13,10 @@ ENTITY.Door.new = function(destinationName, interiorFacing, direction){
     d.direction = direction;
     d.tags.push("door");
     d.onInteract = function(interaction){
+        if(!d.isFacing(interaction.initiator)){
+            console.log("Not facing the right way.");
+            return;
+        }
         SESSION.EnterLevel(d.destinationLevelId, d.destinationDoorId);
     };
     d.getExitPosition = function(){
@@ -26,8 +30,28 @@ ENTITY.Door.new = function(destinationName, interiorFacing, direction){
             return;
         }
         if(target.hasTag("player")){
-            d.onInteract();
+            d.onInteract({ initiator: target });
         }
+    };
+    d.isFacing = function(actor){
+        let aPos = actor.centeredPosition();
+        let dPos = d.centeredPosition();
+        console.log(aPos.toString() + ", " + dPos.toString());
+        switch(d.direction){
+          case DIRECTIONS.north:
+            return aPos.isNorthOf(dPos);
+          break;
+          case DIRECTIONS.south:            
+            return aPos.isSouthOf(dPos);
+          break;
+          case DIRECTIONS.east:
+            return aPos.isEastOf(dPos);
+          break;
+          case DIRECTIONS.west:
+            return aPos.isWestOf(dPos);
+          break;
+        }
+        return false;
     };
 
     return d;

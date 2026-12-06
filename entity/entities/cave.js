@@ -127,24 +127,25 @@ ENTITYFACTORY.Stalactites = function(){
 
 ENTITY.ENTITIES.CaveBoulder = "CaveBoulder";
 ENTITYFACTORY.CaveBoulder = function(){
-    let lootTable = ITEMS.LootTable.new();
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    let health = 480;
-    let ent = ENTITY.Breakable.new(health, lootTable, [STATS.AttackTags.Pickaxe]);
-    ent.renderer.sprite = SPRITES.static.cave64.boulder;
-    ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0,0),
-        VECTOR2.new(64,64)
+    let ent = ENTITY.baseEntity.new2(
+        ENTITY.ENTITIES.CaveBoulder,
+        SPRITES.static.cave64.boulder,
+        SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(64,64)) 
     );
-    ent.name = ENTITY.ENTITIES.CaveBoulder
-    ent.entityName = ENTITY.ENTITIES.CaveBoulder;
+
+    ent.breakable = true;
+    ent.durability = 120;
+    ent.breakableTags = [STATS.AttackTags.Pickaxe];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
+
     return ent;
 };

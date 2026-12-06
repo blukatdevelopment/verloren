@@ -21,7 +21,9 @@ LEVEL.Generate.Cell.new = function(data, rect){
     };
     cg.placeItemsRandomly = function(itemName, count){
         for(let i = 0; i < count; i++){
-            cg.placeEntityRandomly(ENTITY.ItemStack.new(ITEMS.create(itemName, 1, 0)));
+            let stack = ENTITY.ItemStack.new(ITEMS.create(itemName, 1, 0));
+            stack.canPassivePickup = false;
+            cg.placeEntityRandomly(stack);
         }
     }
     cg.placeEntitiesRandomly = function(constructor, count){

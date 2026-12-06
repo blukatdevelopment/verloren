@@ -167,7 +167,7 @@ ENTITY.baseEntity.new = function(){
         return be.tags.includes(tag);
     };
     be.isPlayer = function(){ return false; };
-    be.dropItem = function(item){
+    be.dropItem = function(item, canPassivePickup){
         // Create an item stack within short range of body
         let itemStack = ENTITY.ItemStack.new(item);
         let position = be.position.clone();
@@ -191,13 +191,14 @@ ENTITY.baseEntity.new = function(){
         }
 
         itemStack.collider.rigid = false;
+        itemStack.canPassivePickup = canPassivePickup;
 
     };
     be.destroy = function(){
         if(be.lootTable){
           let loot = be.lootTable.getLoot();
           for(let item of loot){
-            be.dropItem(item);
+            be.dropItem(item, true);
           }
         }
         SCENE.destroyEntity(be);

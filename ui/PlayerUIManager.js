@@ -103,7 +103,7 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
     cm.dropItem = function(){
         let player = SCENE.getPlayerOne();
         let draggedItem = cm.dragged.component.getItem(cm.dragged.slot);
-        player.dropItem(draggedItem);
+        player.dropItem(draggedItem, false);
         cm.dragged.component.setItem(cm.dragged.slot, null);
         cm.dragged = null;
     };

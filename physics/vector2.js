@@ -49,6 +49,46 @@ VECTOR2.new = function(x, y){
         }
         return ret;
     };
+    v2.moveToward = function(other, increment){
+        let ret = v2.clone();
+        let delta = 0;
+        let dist = 0;
+        if(ret.x < other.x){
+            delta = Math.abs(ret.x-other.x);
+            dist =  delta < increment ? delta : increment;
+            ret.x += dist;
+        }
+        else if(ret.x > other.x){
+            delta = Math.abs(ret.x-other.x);
+            dist =  delta < increment ? delta : increment;
+            ret.x -= dist;
+        }
+        if(ret.y < other.y){
+            delta = Math.abs(ret.y-other.y);
+            dist =  delta < increment ? delta : increment;
+            ret.y += dist;
+        }
+        else if(ret.y > other.y){
+            delta = Math.abs(ret.y-other.y);
+            dist =  delta < increment ? delta : increment;
+            ret.y -= dist;
+        }
+
+        ret = v2.clone();
+        if(ret.x < other.x){
+            ret.x += increment;
+        }
+        else if(ret.x > other.x){
+            ret.x -= increment;
+        }
+        if(ret.y < other.y){
+            ret.y += increment;
+        }
+        else if(ret.y > other.y){
+            ret.y -= increment;
+        }
+        return ret;
+    };
     v2.clone = function(){
         return VECTOR2.new(v2.x, v2.y);
     };

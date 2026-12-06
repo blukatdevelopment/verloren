@@ -25,6 +25,9 @@ ACTOR.new = function(){
   atr.lootTable = false;
   atr.update = function(){
     atr.stateMachine.update();
+    if(atr.hasTag("player")){
+      atr.passivePickup();
+    }
     atr.agent.update();
     if(atr.lockCamera && GRAPHICS.getDisplayMode() == DISPLAY_MODES.camera){
       GRAPHICS.centerCamera(VECTOR2.new(atr.position.x, atr.position.y));
@@ -458,6 +461,36 @@ ACTOR.new = function(){
       items.push(offHanditem);
     }
     return items;
+  };
+  atr.passivePickup = function(){
+    let itemStacks = atr.getPassivePickupStacks();
+    let aPos = atr.centeredPosition();
+    for(let stack of itemStacks){
+      if(aPos.distance(stack.position) < 10){
+        stack.onInteract({ initiator: atr });
+      }
+      else{
+        stack.position = stack.position.moveToward(aPos, 4);
+      }
+    }
+  };
+  atr.getPassivePickupStacks = function(){
+    let pickupRange = 32;
+    let rect = SHAPES.RECT.new(
+      atr.centeredPosition(), 
+      VECTOR2.new(pickupRange, pickupRange)
+    );
+    rect.position.x -= pickupRange/2;
+    rect.position.y -= pickupRange/2;
+    let itemStacks = [];
+    let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
+    for(let cl of colliders){
+      if(cl.parent && cl.parent.hasTag("itemStack") && cl.parent.canPassivePickup){
+        itemStacks.push(cl.parent);
+        console.log(cl.parent);
+      }
+    }
+    return itemStacks;
   };
   return atr;
 };

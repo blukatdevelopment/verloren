@@ -7,7 +7,9 @@ ENTITY.ItemStack.new = function(item){
     pue.entityType = ENTITY.TYPES.ItemStack;
     pue.setCollider(PHYSICS.BoxCollider.new());
     pue.collider.rigid = false;
+    pue.canPassivePickup = true;
     pue.item = item;
+    pue.tags.push("itemStack");
     pue.name = item.name;
     pue.sprite = item.sprite;
     pue.renderer.setSprite(item.sprite);

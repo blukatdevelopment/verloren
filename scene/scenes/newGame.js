@@ -4,7 +4,7 @@
 SCENE.SCENES.NewGame = function(){
     let ng = SCENE.SCENES.BaseScene();
     ng.name = SCENES.newGame;
-    ng.setup = false;
+    ng.builder = WORLD.Builder.new();
     ng.loadingLabel = UI.COMPONENTS.TextLabel.new(
         SHAPES.RECT.new(VECTOR2.new(200,200), VECTOR2.new(200,200)),
         "Generating World",
@@ -13,12 +13,22 @@ SCENE.SCENES.NewGame = function(){
     );
     ng.update = function(){
         GRAPHICS.clearCanvas();
+        if(ng.loading){
+            ng.loadingLabel.text = ng.builder.loadingLabel();
+            if(!ng.builder.isDone){
+                ng.builder.buildStep();    
+            }
+            else{
+                SCENE.setActiveScene(SCENE.SCENES.Game());
+            }
+        }
+        else{
+            ng.newGame();
+        };
         ng.loadingLabel.draw();
-        ng.newGame();
     };
     ng.newGame = function(){
-        SESSION.NewGame();
-        SCENE.setActiveScene(SCENE.SCENES.Game());
+        ng.loading = true;
     };
     return ng;
 };

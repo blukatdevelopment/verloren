@@ -197,7 +197,6 @@ ACTOR.new = function(){
     UTILITY.delayExecute(atk.frames, () => {
       atr.cooldown = true;
     });
-    
   };
   atr.sprint = function(){
     if(atr.stats == null

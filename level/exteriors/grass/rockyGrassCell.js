@@ -1,8 +1,9 @@
 /*##############################################################################
 # Cell with a bunch of rocks
 ##############################################################################*/
-LEVEL.Generate.Cell.RockyGrass = function(data, rect){
-    let cg = LEVEL.Generate.Cell.new(data, rect);
+LEVEL.Generate.Cell.RockyGrass = function(){
+    let data = LEVEL.Generate.GrassyLevel();
+    let cg = LEVEL.Generate.Cell.new(data, data.levelRect);
     cg.placeEntitiesRandomly(
         ENTITYFACTORY.Boulder,
         UTILITY.randRange(10, 20)
@@ -31,4 +32,5 @@ LEVEL.Generate.Cell.RockyGrass = function(data, rect){
     if(RANDOM.roll(20) == 1){
         cg.placeEntityRandomly(ENTITYFACTORY.BirchTree());
     }
+    return data;
 };

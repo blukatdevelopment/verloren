@@ -1,8 +1,9 @@
 /*##############################################################################
 # Cell with tons of bushes
 ##############################################################################*/
-LEVEL.Generate.Cell.Brushy = function(data, rect){
-    let cg = LEVEL.Generate.Cell.new(data, rect);
+LEVEL.Generate.Cell.Brushy = function(){
+    let data = LEVEL.Generate.GrassyLevel();
+    let cg = LEVEL.Generate.Cell.new(data, data.levelRect);
     cg.placeEntitiesRandomly(
         ENTITYFACTORY.Grass,
         UTILITY.randRange(100, 150)
@@ -20,4 +21,5 @@ LEVEL.Generate.Cell.Brushy = function(data, rect){
     if(RANDOM.roll(20) == 1){
         cg.placeEntityRandomly(ENTITYFACTORY.BirchTree());
     }
+    return data;
 };

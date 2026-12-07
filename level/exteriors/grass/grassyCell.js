@@ -1,8 +1,9 @@
 /*##############################################################################
 # Cell with mostly grass in it
 ##############################################################################*/
-LEVEL.Generate.Cell.Grassy = function(data, rect){
-    let cg = LEVEL.Generate.Cell.new(data, rect);
+LEVEL.Generate.Cell.Grassy = function(){
+    let data = LEVEL.Generate.GrassyLevel();
+    let cg = LEVEL.Generate.Cell.new(data, data.levelRect);
     cg.placeEntitiesRandomly(
         ENTITYFACTORY.Grass,
         UTILITY.randRange(200, 300)
@@ -16,4 +17,5 @@ LEVEL.Generate.Cell.Grassy = function(data, rect){
     if(RANDOM.roll(20) == 1){
         cg.placeEntityRandomly(ENTITYFACTORY.BirchTree());
     }
+    return data;
 };

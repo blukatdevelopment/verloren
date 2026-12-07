@@ -1,9 +1,9 @@
 /*##############################################################################
 # Cell with a bunch of rocks
 ##############################################################################*/
-LEVEL.Generate.Cell.GrassyCave = function(data, rect){
-    let cg = LEVEL.Generate.Cell.new(data, rect);
-    
+LEVEL.Generate.Cell.GrassyCave = function(){
+    let data = LEVEL.Generate.GrassyLevel();
+    let cg = LEVEL.Generate.Cell.new(data, data.levelRect);
 
     cg.placeEntityRandomly(ENTITYFACTORY.CaveEntrance());
     for(let i = 0; i < 5; i++){
@@ -43,5 +43,5 @@ LEVEL.Generate.Cell.GrassyCave = function(data, rect){
         ENTITYFACTORY.BirchTree, 
         UTILITY.randRange(1, 5)
     );
-    
+    return data;
 };

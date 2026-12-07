@@ -48,6 +48,9 @@ SESSION.NewGame = function(){
 };
 
 SESSION.GetPlayer = function(){
+    if(SESSION.INSTANCE == null){
+        return null;
+    }
     return SESSION.INSTANCE.playerData.player;
 }
 
@@ -67,11 +70,13 @@ SESSION.ClearSession = function(){
 };
 
 SESSION.Update = function(){
-    SESSION.INSTANCE.update();
+    if(SESSION.INSTANCE){
+        SESSION.INSTANCE.update();
+    }
 }
 
 SESSION.GetDarkness = function(){
-    if(SESSION.INSTANCE.time){
+    if(SESSION.INSTANCE && SESSION.INSTANCE.time){
         return SESSION.INSTANCE.time.getCurrentDarkness();
     }
     return 0;

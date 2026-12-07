@@ -31,7 +31,6 @@ SESSION.Session.new = function(){
         return id;
     };
     s.linkDoors = function(){
-
         // Link exterior doors, adding interior levels
         for(let key of Object.keys(s.exteriors)){
             let exterior = s.exteriors[key];

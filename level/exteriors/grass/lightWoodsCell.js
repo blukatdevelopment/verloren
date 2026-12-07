@@ -1,8 +1,9 @@
 /*##############################################################################
 # Cell with a moderate amount of trees
 ##############################################################################*/
-LEVEL.Generate.Cell.LightWoods = function(data, rect){
-    let cg = LEVEL.Generate.Cell.new(data, rect);
+LEVEL.Generate.Cell.LightWoods = function(){
+    let data = LEVEL.Generate.GrassyLevel();
+    let cg = LEVEL.Generate.Cell.new(data, data.levelRect);
     cg.placeEntitiesRandomly(
         ENTITYFACTORY.Grass,
         UTILITY.randRange(100, 150)
@@ -30,5 +31,5 @@ LEVEL.Generate.Cell.LightWoods = function(data, rect){
         ENTITYFACTORY.Deer,
         UTILITY.randRange(1, 3)
     );
-
+    return data;
 };

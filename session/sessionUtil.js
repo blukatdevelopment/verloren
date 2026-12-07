@@ -12,7 +12,7 @@ SESSION.ActiveLevel = function(){
 
 SESSION.EditorSession = function(){
     let s = SESSION.Session.new();
-    s.addExterior(LEVEL.Generate.DebugLevel());
+    s.addCell(LEVEL.Generate.DebugLevel());
     s.activeLevel = s.exteriors[0];
     s.playerData.player = ACTORFACTORY.PlayerOne();
     SESSION.INSTANCE = s;
@@ -21,7 +21,7 @@ SESSION.EditorSession = function(){
 SESSION.DebugSession = function(){
     let s = SESSION.Session.new();
 
-    s.addExterior(LEVEL.Generate.DebugLevel());
+    s.addCell(LEVEL.Generate.DebugLevel());
     s.activeLevel = s.exteriors[0];
     s.linkDoors();
     s.playerData.player = ACTORFACTORY.PlayerOne();
@@ -33,7 +33,7 @@ SESSION.DebugSession = function(){
 SESSION.GrassySession = function(){
     let s = SESSION.Session.new();
 
-    s.addExterior(LEVEL.Generate.GrassyLevel());
+    s.addCell(LEVEL.Generate.GrassyLevel());
     s.activeLevel = s.exteriors[0];
     s.linkDoors();
     s.playerData.player = ACTORFACTORY.PlayerOne();

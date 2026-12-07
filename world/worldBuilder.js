@@ -82,13 +82,13 @@ WORLD.Builder.Cells = function(parent){
 			}
 		}
 		else{
-			ec.session.activeLevel = ec.session.exteriors[0];
+			ec.session.activeLevel = ec.session.cells[0];
 		    ec.parent.process = WORLD.Builder.Processes.Finish;	
 		}
 	};
 	ec.generateInterior = function(){
 		let door = ec.doors.shift();
-		ec.session.linkExteriorDoor(door, ec.exterior);
+		ec.session.linkDoor(door, ec.exterior);
 	};
 	ec.generateExterior = function(){
 		ec.i++;
@@ -102,7 +102,7 @@ WORLD.Builder.Cells = function(parent){
 	    ];
 		let generator = RANDOM.choice(gens);
 		ec.exterior = generator();
-		ec.session.addExterior(ec.exterior);
+		ec.session.addCell(ec.exterior);
 		ec.doors = ec.exterior.getDoors();
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};

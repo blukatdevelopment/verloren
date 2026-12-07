@@ -6,8 +6,7 @@
 SESSION.Session = {};
 SESSION.Session.new = function(){
     let s = {
-        exteriors: {},
-        interiors: {},
+        cells: {},
         playerData: {},
         nextLevelId: 0,
         activeLevel: null,
@@ -16,35 +15,28 @@ SESSION.Session.new = function(){
         time: null
     };
 
-    s.addExterior = function(ext){
+    s.addCell = function(ext){
         let id = s.nextLevelId;
         s.nextLevelId++;
-        s.exteriors[id] = ext;
-        ext.levelId = ext;
-        return id;
-    };
-    s.addInterior = function(interior){
-        let id = s.nextLevelId;
-        s.nextLevelId++;
-        s.interiors[id] = interior;
-        interior.levelId = id;
+        s.cells[id] = ext;
+        ext.levelId = id;
         return id;
     };
     s.linkDoors = function(){
-        // Link exterior doors, adding interior levels
-        for(let key of Object.keys(s.exteriors)){
-            let exterior = s.exteriors[key];
-            for(let door of exterior.getDoors()){
-                s.linkExteriorDoor(door, exterior);
+        // Link doors, adding attached cells
+        for(let key of Object.keys(s.cells)){
+            let cell = s.cells[key];
+            for(let door of cell.getDoors()){
+                s.linkDoor(door, cell);
             }
         }
     };
-    s.linkExteriorDoor = function(door, exterior){
-        door.levelId = exterior.levelId;
+    s.linkDoor = function(door, cell){
+        door.levelId = cell.levelId;
         door.doorId = s.nextDoorId;
         s.nextDoorId++;
-        let destId = s.addInterior(LEVEL.Static[door.destinationName]());
-        let dest = s.interiors[destId];
+        let destId = s.addCell(LEVEL.Static[door.destinationName]());
+        let dest = s.cells[destId];
         door.destinationLevelId = destId;
         for(let destDoor of dest.getDoors()){
             destDoor.levelid = destId;
@@ -72,19 +64,19 @@ SESSION.Session.new = function(){
             return;
         }
         if(renderer.data.exterior){
-            s.exteriors[s.activeLevel] = renderer.getData();
+            s.cells[s.activeLevel] = renderer.getData();
         }
         else{
-            s.interiors[s.activeLevel] = renderer.getData();
+            s.cells[s.activeLevel] = renderer.getData();
         }
     };
     s.enterLevel = function(levelId, doorId){
         s.saveActiveLevel();
         let renderer = SCENE.getLevelRenderer();
         s.activeLevel = levelId;
-        let level = s.exteriors[levelId];
+        let level = s.cells[levelId];
         if(level == null){
-            level = s.interiors[levelId];
+            level = s.cells[levelId];
         }
         renderer.loadData(level);
         let door = s.doors[doorId];

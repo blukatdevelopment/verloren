@@ -7,8 +7,8 @@ WORLD.Builder = {};
 WORLD.Builder.Processes = {};
 WORLD.Builder.Processes.NotStarted = "Not started";
 WORLD.Builder.Processes.WorldGrid = "Generating world grid";
-WORLD.Builder.Processes.Exteriors = "Generating exterior cells";
-WORLD.Builder.Processes.Interiors = "Generating interior cells";
+WORLD.Builder.Processes.Cells = "Generating cells";
+WORLD.Builder.Processes.Finish = "Finishing up world";
 WORLD.Builder.Processes.Finished = "Finished!";
 
 WORLD.Builder.new = function(){
@@ -19,8 +19,8 @@ WORLD.Builder.new = function(){
 	};
 	b.isDone = false;
 	b.grid = WORLD.Builder.WorldGrid(b);
-	b.exteriors = WORLD.Builder.ExteriorCells(b);
-	b.interiors = WORLD.Builder.InteriorCells(b);
+	b.cells = WORLD.Builder.Cells(b);
+	b.finish = WORLD.Builder.Finish(b);
 	b.buildStep = function(){
 		switch(b.process){
 			case WORLD.Builder.Processes.NotStarted:
@@ -29,11 +29,11 @@ WORLD.Builder.new = function(){
 			case WORLD.Builder.Processes.WorldGrid:
 				b.grid.buildStep();
 			break;
-			case WORLD.Builder.Processes.Exteriors:
-				b.exteriors.buildStep();
+			case WORLD.Builder.Processes.Cells:
+				b.cells.buildStep();
 			break;
-			case WORLD.Builder.Processes.Interiors:
-				b.interiors.buildStep();
+			case WORLD.Builder.Processes.Finish:
+				b.finish.buildStep();
 			break;
 			case WORLD.Builder.Processes.Finished:
 				b.isDone = true;
@@ -52,17 +52,20 @@ WORLD.Builder.WorldGrid = function(parent){
 		session: parent.session
 	};
 	wg.buildStep = function(){
-		wg.parent.process = WORLD.Builder.Processes.Exteriors;
+		wg.parent.process = WORLD.Builder.Processes.Cells;
 	};
 	return wg;
 };
 
-WORLD.Builder.ExteriorCells = function(parent){
+
+WORLD.Builder.Cells = function(parent){
 	let ec = {
 		parent: parent,
 		session: parent.session,
 		i: 0,
-		worldSize: 0
+		worldSize: 0,
+		doors: [],
+		exterior: null
 	};
 	ec.isSetup = false;
 	ec.buildStep = function(){
@@ -71,23 +74,37 @@ WORLD.Builder.ExteriorCells = function(parent){
 			return;
 		}
 		if(ec.i < ec.worldSize){
-			ec.i++;
-			let gens = [
-		        LEVEL.Generate.Cell.Brushy,
-		        LEVEL.Generate.Cell.GrassyCave,
-		        LEVEL.Generate.Cell.Grassy,
-		        LEVEL.Generate.Cell.HeavyWoods,
-		        LEVEL.Generate.Cell.LightWoods,
-		        LEVEL.Generate.Cell.RockyGrass
-		    ];
-			let generator = RANDOM.choice(gens);
-			ec.session.addExterior(generator());
-			ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
+			if(ec.doors.length > 0){
+				ec.generateInterior();
+			}
+			else{
+				ec.generateExterior();
+			}
 		}
 		else{
 			ec.session.activeLevel = ec.session.exteriors[0];
-		    ec.parent.process = WORLD.Builder.Processes.Interiors;	
+		    ec.parent.process = WORLD.Builder.Processes.Finish;	
 		}
+	};
+	ec.generateInterior = function(){
+		let door = ec.doors.shift();
+		ec.session.linkExteriorDoor(door, ec.exterior);
+	};
+	ec.generateExterior = function(){
+		ec.i++;
+		let gens = [
+	        LEVEL.Generate.Cell.Brushy,
+	        LEVEL.Generate.Cell.GrassyCave,
+	        LEVEL.Generate.Cell.Grassy,
+	        LEVEL.Generate.Cell.HeavyWoods,
+	        LEVEL.Generate.Cell.LightWoods,
+	        LEVEL.Generate.Cell.RockyGrass
+	    ];
+		let generator = RANDOM.choice(gens);
+		ec.exterior = generator();
+		ec.session.addExterior(ec.exterior);
+		ec.doors = ec.exterior.getDoors();
+		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};
 	ec.setup = function(){
 		ec.worldSize = 81;
@@ -97,45 +114,17 @@ WORLD.Builder.ExteriorCells = function(parent){
 	return ec;
 };
 
-WORLD.Builder.InteriorCells = function(parent){
+WORLD.Builder.Finish = function(parent){
 	let ic = {
 		parent: parent,
-		session: parent.session,
-		size: 0,
-		doors: [],
-		exterior: null
+		session: parent.session
 	};
-	ic.isSetup = false;
 	ic.buildStep = function(){
-		if(!ic.isSetup){
-			ic.setup();
-			return;
-		}
-		if(ic.i < ic.size){
-			if(ic.doors.length > 0){
-				let door = ic.doors.shift();
-				ic.session.linkExteriorDoor(door, ic.exterior);
-				return;
-			}
-			else{
-				ic.exterior = ic.session.exteriors[ic.i];
-				ic.doors = ic.exterior.getDoors();
-				ic.i++;
-				ic.parent.progress = Math.trunc(ic.i/ic.size * 100);
-			}
-		}
-		else{
-			ic.session.playerData.player = ACTORFACTORY.PlayerOne();
-		    ic.session.time = TIME.TimeController.new();
-		    ic.session.time.time.hours = 6;
-		    SESSION.INSTANCE = ic.session;
-			ic.parent.process = WORLD.Builder.Processes.Finished;	
-		}
+		ic.session.playerData.player = ACTORFACTORY.PlayerOne();
+	    ic.session.time = TIME.TimeController.new();
+	    ic.session.time.time.hours = 6;
+	    SESSION.INSTANCE = ic.session;
+		ic.parent.process = WORLD.Builder.Processes.Finished;
 	};
-	ic.setup = function(){
-		ic.i = 0;
-		ic.size = Object.keys(ic.session.exteriors).length;
-		ic.isSetup = true;
-	}
 	return ic;
 };

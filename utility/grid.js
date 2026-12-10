@@ -35,6 +35,12 @@ UTILITY.Grid.new = function(size, cellSize){
         }
         return [];
     };
+    grid.setCellByCoords = function(coords, cell){
+        let index = grid.coordsToIndex(coords);
+        if(index > -1 && index < grid.cells.length){
+            grid.cells[index] = cell;
+        }
+    };
     grid.coordsToIndex = function(coords){
         let gridX = coords.x;
         let gridY = coords.y;
@@ -44,7 +50,7 @@ UTILITY.Grid.new = function(size, cellSize){
         let coords = [];
         for(let i = 0; i< grid.size; i++){
             for(let j = 0; j<grid.size; j++){
-                coords.push({ x: i, y: i});
+                coords.push({ x: i, y: j});
             }
         }
         return coords;

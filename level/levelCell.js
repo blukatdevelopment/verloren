@@ -62,3 +62,31 @@ LEVEL.Generate.Cell.new = function(data, rect){
     cg.generateEntities = function(){};
     return cg;
 };
+
+LEVEL.Generate.Cell.placeNorthDoor = function(data){
+    let door = ENTITYFACTORY.CellBoundaryNorth();
+    door.position = VECTOR2.new(0, 0);
+    data.entities.push(door);
+    data.northDoor = door;
+};
+
+LEVEL.Generate.Cell.placeSouthDoor = function(data){
+    let door = ENTITYFACTORY.CellBoundarySouth();
+    door.position = VECTOR2.new(0, SETTINGS.DefaultLevelTileSize-16);
+    data.entities.push(door);
+    data.southDoor = door;
+};
+
+LEVEL.Generate.Cell.placeEastDoor = function(data){
+    let door = ENTITYFACTORY.CellBoundaryEast();
+    door.position = VECTOR2.new(SETTINGS.DefaultLevelTileSize-16, 0);
+    data.entities.push(door);
+    data.eastDoor = door;
+};
+
+LEVEL.Generate.Cell.placeWestDoor = function(data){
+    let door = ENTITYFACTORY.CellBoundaryWest();
+    door.position = VECTOR2.new(0, 0);
+    data.entities.push(door);
+    data.westDoor = door;
+};

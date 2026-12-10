@@ -14,7 +14,12 @@ ENTITY.Door.new = function(destinationName, interiorFacing, direction){
     d.tags.push("door");
     d.onInteract = function(interaction){
         if(!d.isFacing(interaction.initiator)){
-            console.log("Not facing the right way.");
+            //console.log("Not facing the right way.");
+            return;
+        }
+        let level = SESSION.INSTANCE.getCell(d.destinationLevelId);
+        if(level == null){
+            console.log("Invalid level id: " +  d.destinationLevelId);
             return;
         }
         SESSION.EnterLevel(d.destinationLevelId, d.destinationDoorId);

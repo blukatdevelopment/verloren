@@ -42,7 +42,6 @@ LEVEL.Static.Cave = function(){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Slime", VECTOR2.new(2944,8112))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Slime", VECTOR2.new(2864,8112))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Slime", VECTOR2.new(2832,8032))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveExit", VECTOR2.new(2336,8960))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(1984,8512))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(1984,8256))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("CaveFloor", VECTOR2.new(1984,8000))));

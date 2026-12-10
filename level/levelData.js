@@ -2,13 +2,20 @@ LEVEL.Data = {};
 LEVEL.Data.new = function(){
     let ld = {
         name: "",
+        levelId: null,
         tileMap: null,
         entities: [],
         playerPosition: null,
         exterior: true,
         darkness: 0,
         entranceDoor: null,
-        levelRect: null
+        levelRect: null,
+        coords: null,
+        terrain: null,
+        northDoor: null,
+        southDoor: null,
+        eastDoor: null,
+        westDoor: null
     };
     ld.getDoors = function(){
         let doors = [];

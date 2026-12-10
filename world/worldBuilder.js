@@ -53,13 +53,16 @@ WORLD.Builder.WorldGrid = function(parent){
 		session: parent.session
 	};
 	wg.buildStep = function(){
-		let grid = UTILITY.Grid.new(5, 1024);
+		let worldSize = 5;
+		let cellSize = 1024;
+		let grid = UTILITY.Grid.new(worldSize, cellSize);
 		let terrain = WORLD.Terrain.new();
 		for(let i = 0; i < grid.cells.length; i++){
 			grid.cells[i] = terrain;
 		}
 		wg.parent.terrainGrid = grid;
 		wg.parent.process = WORLD.Builder.Processes.Cells;
+		wg.parent.session.overworld = UTILITY.Grid.new(worldSize, cellSize);
 	};
 	return wg;
 };
@@ -71,6 +74,7 @@ WORLD.Builder.Cells = function(parent){
 		session: parent.session,
 		i: 0,
 		worldSize: 0,
+		coordsList: [],
 		doors: [],
 		exterior: null
 	};
@@ -89,32 +93,44 @@ WORLD.Builder.Cells = function(parent){
 			}
 		}
 		else{
-			ec.session.activeLevel = ec.session.cells[0];
+			ec.session.activeLevel = ec.session.getOverworldCell(VECTOR2.new(0,0));
 		    ec.parent.process = WORLD.Builder.Processes.Finish;	
 		}
 	};
 	ec.generateInterior = function(){
 		let door = ec.doors.shift();
-		ec.session.linkDoor(door, ec.exterior);
+		ec.session.linkDoorToCell(door, ec.exterior);
 	};
 	ec.generateExterior = function(){
 		ec.i++;
-		let gens = [
-	        LEVEL.Generate.Cell.Brushy,
-	        LEVEL.Generate.Cell.GrassyCave,
-	        LEVEL.Generate.Cell.Grassy,
-	        LEVEL.Generate.Cell.HeavyWoods,
-	        LEVEL.Generate.Cell.LightWoods,
-	        LEVEL.Generate.Cell.RockyGrass
-	    ];
-		let generator = RANDOM.choice(gens);
+		let coords = ec.coordsList.shift();
+		let terrain = ec.parent.terrainGrid.getCellByCoords(coords);
+		let generator = ec.getGenByTerrain(terrain);
 		ec.exterior = generator();
-		ec.session.addCell(ec.exterior);
+		ec.exterior.terrain = terrain;
+		ec.exterior.coords = coords;
+		ec.session.addOverworldCell(ec.exterior);
 		ec.doors = ec.exterior.getDoors();
+		console.log("Placing cell at " + coords.x + "," + coords.y);
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};
+	ec.getGenByTerrain = function(terrain){
+		if(terrain.biome == WORLD.Terrain.Biomes.Grass){
+			return RANDOM.choice([
+		        LEVEL.Generate.Cell.Brushy,
+		        LEVEL.Generate.Cell.GrassyCave,
+		        LEVEL.Generate.Cell.Grassy,
+		        LEVEL.Generate.Cell.HeavyWoods,
+		        LEVEL.Generate.Cell.LightWoods,
+		        LEVEL.Generate.Cell.RockyGrass
+	    	]);
+		}
+		return null;
+	};
 	ec.setup = function(){
-		ec.worldSize = 81;
+		ec.coordsList = ec.parent.terrainGrid.getCoordsList();
+		ec.worldSize = ec.coordsList.length;
+		console.log("Generating an overworld with " + ec.worldSize + " cells.");
 		ec.i = 0;
 		ec.isSetup = true;
 	};
@@ -124,14 +140,61 @@ WORLD.Builder.Cells = function(parent){
 WORLD.Builder.Finish = function(parent){
 	let ic = {
 		parent: parent,
-		session: parent.session
+		session: parent.session,
+		coordsList: null,
+		isSetup: false,
+		adjacencyDoorsAdded: false,
+		cellsConnected: false
 	};
 	ic.buildStep = function(){
+		if(ic.isSetup == false){
+			ic.setup();
+			return;
+		}
+		if(!ic.adjacencyDoorsAdded){
+			// Work in batches, because this is light work
+			for(let i = 0; i < 50; i++){
+				if(ic.coordsList.length > 0){
+					let coords = ic.coordsList.shift();
+					let ext = ic.session.getOverworldCell(coords);
+					ic.session.addAdjacencyDoors(ext);
+					return;
+				}
+			}
+			if(ic.coordsList.length == 0){
+				ic.adjacencyDoorsAdded = true;
+				ic.coordsList = ic.session.overworld.getCoordsList();
+				return;
+			}
+		}
+
+		if(!ic.cellsConnected){
+			for(let i = 0; i < 50; i++){
+				if(ic.coordsList.length > 0){
+					let coords = ic.coordsList.shift();
+					let ext = ic.session.getOverworldCell(coords);
+					ic.session.connectAdjacentCells(ext);
+					return;
+				}
+			}
+			if(ic.coordsList.length == 0){
+				ic.cellsConnected = true;
+				return;
+			}
+		}
 		ic.session.playerData.player = ACTORFACTORY.PlayerOne();
 	    ic.session.time = TIME.TimeController.new();
 	    ic.session.time.time.hours = 6;
 	    SESSION.INSTANCE = ic.session;
 		ic.parent.process = WORLD.Builder.Processes.Finished;
+	};
+	ic.connectAdjacencies = function(coords){
+		let ext = ic.session.getOverworldCell(coords);
+		s.session.connectAdjacentCells(ext)
+	}
+	ic.setup = function(){
+		ic.isSetup = true;
+		ic.coordsList = ic.session.overworld.getCoordsList();
 	};
 	return ic;
 };

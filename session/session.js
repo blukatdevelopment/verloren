@@ -205,8 +205,7 @@ SESSION.Session.new = function(){
         let door = s.doors[doorId];
         if(door){
            let player = SCENE.getPlayerOne();
-           player.position = door.getExitPosition();
-           GRAPHICS.centerCamera(player.getColRect().center());
+           renderer.placeEntityNear(door.getExitPosition(), player);
         }
         else{
             console.log("Door not found: " + doorId);

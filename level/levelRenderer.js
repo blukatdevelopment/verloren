@@ -76,8 +76,7 @@ LEVEL.Renderer.new = function(){
             lr.addEntity(entity);
         }
         if(data.playerPosition){
-            lr.player.setPosition(data.playerPosition);
-            GRAPHICS.centerCamera(lr.player.collider.absoluteRect().center(), true);
+            lr.placeEntityNear(data.playerPosition, lr.player);
         }
     };
     lr.getData = function(){
@@ -203,5 +202,75 @@ LEVEL.Renderer.new = function(){
         }
         return true;
     };
+    lr.placeEntityNear = function(position, entity){
+        // Step 1: move in bounds
+        entity.position = position;
+        entity.position = lr.moveInBounds(entity.collider.absoluteRect());
+
+        // Step 2: Prevent overlap with other colliders
+        lr.fixOverlap(entity);
+
+        // step 3: fix camera position
+        lr.fixCameraPos();
+        
+    };
+    lr.moveInBounds = function(rect){
+        let position = rect.position;
+        let rTopLeft = rect.topLeft();
+        let rBottomRight = rect.bottomRight();
+        let lrTopLeft = lr.levelRect.topLeft();
+        let lrBottomRight = lr.levelRect.bottomRight();
+        if(rTopLeft.x < lrTopLeft.x){
+            position.x = lrTopLeft.x +1;
+        }
+        if(rBottomRight.x > lrBottomRight.x){
+            position.x = lrBottomRight.x - rect.size.x -1;
+        }
+        if(rTopLeft.y < lrTopLeft.y){
+            position.y = lrTopLeft.y +1;
+        }
+        if(rBottomRight.y > lrBottomRight.y){
+            position.y = lrBottomRight.y - rect.size.y -1;
+        }
+        return position;
+    };
+    lr.fixOverlap = function(entity){
+        let i = 0;
+        let collision = lr.physics.checkForCollision([entity.entityId], entity.collider);
+        while(collision && i < 5000){
+            let other = collision.first;
+            if(other == entity){
+                other = collision.second;
+            }
+            let otherRect = other.absoluteRect();
+            let entRect = entity.collider.absoluteRect();
+
+            let delta = entRect.position.subtract(otherRect.position);
+            delta = delta.normalize();
+            entity.position.x += 32 * delta.x;
+            entity.position.y += 32 * delta.y;
+            if(!entity.collider.absoluteRect().isInside(lr.levelRect)){
+                // Whoops, wrong direction!
+                entity.position.x += 64;
+                entity.position.y += 64;
+            }
+            collision = lr.physics.checkForCollision([entity.entityId], entity.collider);
+            i++;
+        }
+    };
+    lr.fixCameraPos = function(){
+        let cam = GRAPHICS.getCamera();
+        GRAPHICS.centerCamera(VECTOR2.new(lr.player.position.x, lr.player.position.y), true);
+        cam.rect.position = lr.moveInBounds(cam.rect);
+    };
     return lr;
 };
+
+/*
+rect1 [(10, 10), (32, 32)]
+rect2 [(1, 1), (32, 32)]
+
+delta = (9, 9)
+
+
+*/

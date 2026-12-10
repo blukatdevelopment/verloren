@@ -116,6 +116,7 @@ WORLD.Builder.Cells = function(parent){
 	};
 	ec.getGenByTerrain = function(terrain){
 		if(terrain.biome == WORLD.Terrain.Biomes.Grass){
+			return LEVEL.Generate.Cell.Grassy;
 			return RANDOM.choice([
 		        LEVEL.Generate.Cell.Brushy,
 		        LEVEL.Generate.Cell.GrassyCave,

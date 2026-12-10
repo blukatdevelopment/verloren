@@ -107,6 +107,48 @@ VECTOR2.new = function(x, y){
     v2.isWestOf = function(other){
         return v2.x < other.x;
     };
+    v2.normalize = function(){
+        let ret = VECTOR2.new(0,0);
+        if(v2.x > 0){
+            ret.x = 1;
+        }
+        if(v2.x < 0){
+            ret.x = -1;
+        }
+        if(v2.y > 0){
+            ret.y = 1;
+        }
+        if(v2.y < 0){
+            ret.y = -1;
+        }
+        return ret;
+    };
+    // Treats V2 as distance from 0,0
+    v2.getDirections = function(){
+        let ret = [];
+        if(v2.x > 0){
+            ret.push(DIRECTIONS.east);
+        }
+        if(v2.x < 0){
+            ret.push(DIRECTIONS.west);
+        }
+        if(v2.y < 0){
+            ret.push(DIRECTIONS.south);
+        }
+        if(v2.y < 0){
+            ret.push(DIRECTIONS.north);
+        }
+
+        return ret;
+    };
+    v2.getOppositeDirections = function(){
+        let dirs = v2.getDirections();
+        let ret = [];
+        for(let dir of dirs){
+            ret.push(DIRECTIONS.opposite(direction));
+        }
+        return dirs;
+    };
     return v2;
 };
 VECTOR2.vectorFromDirection = function(direction){

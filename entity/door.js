@@ -41,7 +41,7 @@ ENTITY.Door.new = function(destinationName, interiorFacing, direction){
     d.isFacing = function(actor){
         let aPos = actor.centeredPosition();
         let dPos = d.centeredPosition();
-        console.log(aPos.toString() + ", " + dPos.toString());
+        console.log(d.name + "," + dPos.toString() + " direction " + d.direction + " " + aPos.toString());
         switch(d.direction){
           case DIRECTIONS.north:
             return aPos.isNorthOf(dPos);

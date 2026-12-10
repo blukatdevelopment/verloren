@@ -111,7 +111,6 @@ WORLD.Builder.Cells = function(parent){
 		ec.exterior.coords = coords;
 		ec.session.addOverworldCell(ec.exterior);
 		ec.doors = ec.exterior.getDoors();
-		//console.log("Placing cell at " + coords.x + "," + coords.y);
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};
 	ec.getGenByTerrain = function(terrain){

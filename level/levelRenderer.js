@@ -262,7 +262,6 @@ LEVEL.Renderer.new = function(){
             collision = lr.physics.checkForCollision([entity.entityId], entity.collider);
             i++;
         }
-        console.log("No collision detected. Placing entity");
         if(i > 4999){
             console.log("Maximum scooches exceeded");
         }

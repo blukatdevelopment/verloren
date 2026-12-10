@@ -120,7 +120,7 @@ LEVEL.Generate.Cell.placeWestDoors = function(data){
         steps++;
     }
     for(let i = 0; i < steps; i++){
-        let door = ENTITYFACTORY.CellBoundaryEast();
+        let door = ENTITYFACTORY.CellBoundaryWest();
         door.position = VECTOR2.new(0, i * step);
         data.entities.push(door);
         data.westDoors.push(door);

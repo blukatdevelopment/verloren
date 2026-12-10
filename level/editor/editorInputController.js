@@ -79,7 +79,7 @@ LEVEL.Editor.EditorInputController.new = function(parent){
         let size = 10;
         let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(size, size));
         rect.recenter(worldPoint);
-        //console.log(rect.toString());
+        
         let colliders = ic.parent.physics.rectHitScan([], rect);
         if(colliders == null || colliders.length == 0){
             return null;

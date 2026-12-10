@@ -111,6 +111,9 @@ LEVEL.Renderer.new = function(){
         lr.drawLevel();
     };
     lr.cursorInRange = function(){
+        if(lr.player == null){
+            return false;
+        }
         let pos = GRAPHICS.getWorldCursor();
         let walkerPos = lr.player.centeredPosition();
         let distance = pos.distance(walkerPos);
@@ -203,6 +206,10 @@ LEVEL.Renderer.new = function(){
         return true;
     };
     lr.placeEntityNear = function(position, entity){
+        // Step 0: Refresh collision grid, as this
+        // function is often called right after level load
+        lr.physics.refreshCollisionGrid();
+
         // Step 1: move in bounds
         entity.position = position;
         entity.position = lr.moveInBounds(entity.collider.absoluteRect());
@@ -237,25 +244,26 @@ LEVEL.Renderer.new = function(){
     lr.fixOverlap = function(entity){
         let i = 0;
         let collision = lr.physics.checkForCollision([entity.entityId], entity.collider);
+        let sides = lr.levelRect.whatSidesIsPointOn(entity.position);
+        if(sides.length == 0){
+            sides.push(DIRECTIONS.randomCardinal());
+        }
+        // Ope! I'm just gonna scooch on over (away from level edge)
+        let directionToScooch = DIRECTIONS.opposite(sides[0]);
         while(collision && i < 5000){
-            let other = collision.first;
-            if(other == entity){
-                other = collision.second;
-            }
+            let other = collision.first.parent.entityid == entity.entityId ? collision.second : collision.first;
             let otherRect = other.absoluteRect();
             let entRect = entity.collider.absoluteRect();
 
-            let delta = entRect.position.subtract(otherRect.position);
-            delta = delta.normalize();
-            entity.position.x += 32 * delta.x;
-            entity.position.y += 32 * delta.y;
-            if(!entity.collider.absoluteRect().isInside(lr.levelRect)){
-                // Whoops, wrong direction!
-                entity.position.x += 64;
-                entity.position.y += 64;
-            }
+            entRect.moveToSide(otherRect, directionToScooch);
+            entity.position = entRect.position;
+
             collision = lr.physics.checkForCollision([entity.entityId], entity.collider);
             i++;
+        }
+        console.log("No collision detected. Placing entity");
+        if(i > 4999){
+            console.log("Maximum scooches exceeded");
         }
     };
     lr.fixCameraPos = function(){

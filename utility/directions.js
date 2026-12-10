@@ -8,6 +8,14 @@ DIRECTIONS.east = 3;
 DIRECTIONS.up = 4;
 DIRECTIONS.down = 5;
 
+DIRECTIONS.randomCardinal = function(){
+	return RANDOM.choice([
+		DIRECTIONS.north,
+		DIRECTIONS.south,
+		DIRECTIONS.west,
+		DIRECTIONS.east
+	]);
+}
 
 DIRECTIONS.opposite = function(direction){
 	if(direction == DIRECTIONS.north){

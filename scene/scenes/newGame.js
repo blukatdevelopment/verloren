@@ -28,6 +28,8 @@ SCENE.SCENES.NewGame = function(){
         ng.loadingLabel.draw();
     };
     ng.newGame = function(){
+        SESSION.NewGame();
+        return;
         ng.loading = true;
     };
     return ng;

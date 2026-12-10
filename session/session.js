@@ -56,10 +56,10 @@ SESSION.Session.new = function(){
     };
     s.linkDoors = function(){
         // Link doors, adding attached cells
-        for(let key of Object.keys(s.cells)){
-            let cell = s.cells[key];
+        for(let coords of s.overworld.getCoordsList()){
+            let cell = s.getOverworldCell(coords);
             for(let door of cell.getDoors()){
-                s.linkDoor(door, cell);
+                s.linkDoorToCell(door, cell);
             }
         }
     };

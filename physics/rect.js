@@ -99,6 +99,40 @@ SHAPES.RECT.new = function(position, size){
         let halfSize = VECTOR2.new(rect.size.x/2, rect.size.y/2);
         rect.position = VECTOR2.new(point.x-halfSize.x, point.y-halfSize.y);
     };
+    rect.whatSidesIsPointOn = function(point){
+        let center = rect.center();
+        let ret = [];
+        if(point.x > center.x){
+            ret.push(DIRECTIONS.east);
+        }
+        if(point.x < center.x){
+            ret.push(DIRECTIONS.west);
+        }
+        if(point.y > center.y){
+            ret.push(DIRECTIONS.east);
+        }
+        if(point.y < center.y){
+            ret.push(DIRECTIONS.west);
+        }
+        return ret;
+    };
+    rect.moveToSide = function(otherRect, direction){
+      let orTopLeft = otherRect.topLeft();
+      let orBottomRight = otherRect.bottomRight();
+
+      if(direction == DIRECTIONS.north){
+        rect.position.y = orTopLeft.y - (rect.size.y + 1);
+      }
+      if(direction == DIRECTIONS.south){
+        rect.position.y = orTopLeft.y + 1;
+      }
+      if(direction == DIRECTIONS.east){
+        rect.position.x = orBottomRight.x + 1;
+      }
+      if(direction == DIRECTIONS.west){
+        rect.position.x = orTopLeft.x - (rect.size.x + 1);
+      }
+    };
     rect.toString = function(){
         let ret = "Rect[";
         ret += rect.position.toString();

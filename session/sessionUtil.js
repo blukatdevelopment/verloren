@@ -20,21 +20,9 @@ SESSION.EditorSession = function(){
 
 SESSION.DebugSession = function(){
     let s = SESSION.Session.new();
-
-    s.addCell(LEVEL.Generate.DebugLevel());
-    s.activeLevel = s.exteriors[0];
-    s.linkDoors();
-    s.playerData.player = ACTORFACTORY.PlayerOne();
-    s.time = TIME.TimeController.new();
-    s.time.time.hours = 6;
-    return s;
-};
-
-SESSION.GrassySession = function(){
-    let s = SESSION.Session.new();
-
-    s.addCell(LEVEL.Generate.GrassyLevel());
-    s.activeLevel = s.exteriors[0];
+    s.overworld = UTILITY.Grid.new(1, 1024);
+    s.addOverworldCell(LEVEL.Generate.DebugLevel());
+    s.activeLevel = s.getOverworldCell(VECTOR2.new(0, 0));
     s.linkDoors();
     s.playerData.player = ACTORFACTORY.PlayerOne();
     s.time = TIME.TimeController.new();
@@ -45,6 +33,7 @@ SESSION.GrassySession = function(){
 
 SESSION.NewGame = function(){
     SESSION.INSTANCE = SESSION.DebugSession();
+    SCENE.setActiveScene(SCENE.SCENES.Game());
 };
 
 SESSION.GetPlayer = function(){

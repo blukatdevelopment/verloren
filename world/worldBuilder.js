@@ -15,7 +15,8 @@ WORLD.Builder.new = function(){
 	let b = {
 		session: SESSION.Session.new(),
 		progress: 0,
-		process: WORLD.Builder.Processes.NotStarted
+		process: WORLD.Builder.Processes.NotStarted,
+		terrainGrid: null
 	};
 	b.isDone = false;
 	b.grid = WORLD.Builder.WorldGrid(b);
@@ -52,6 +53,12 @@ WORLD.Builder.WorldGrid = function(parent){
 		session: parent.session
 	};
 	wg.buildStep = function(){
+		let grid = UTILITY.Grid.new(5, 1024);
+		let terrain = WORLD.Terrain.new();
+		for(let i = 0; i < grid.cells.length; i++){
+			grid.cells[i] = terrain;
+		}
+		wg.parent.terrainGrid = grid;
 		wg.parent.process = WORLD.Builder.Processes.Cells;
 	};
 	return wg;

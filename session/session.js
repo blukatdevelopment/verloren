@@ -12,7 +12,8 @@ SESSION.Session.new = function(){
         activeLevel: null,
         nextDoorId: 0,
         doors: {},
-        time: null
+        time: null,
+        overworld: null,
     };
 
     s.addCell = function(ext){

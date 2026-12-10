@@ -3,7 +3,6 @@
 ##############################################################################*/
 
 // Record to hold terrain info
-WORLD.Terrain = {};
 WORLD.Terrain.Water = "water";
 WORLD.Terrain.Sand = "Sand";
 WORLD.Terrain.Steppe = "Steppe";

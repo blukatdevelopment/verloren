@@ -49,5 +49,6 @@ CRAFTING.Config = {};
 CRAFTING.Recipes = [];
 CRAFTING.RecipeNames = {};
 let WORLD = {};
+WORLD.Terrain = {};
 let SESSION = {};
 let DIALOGUE = {};

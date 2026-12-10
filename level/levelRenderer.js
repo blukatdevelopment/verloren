@@ -206,9 +206,10 @@ LEVEL.Renderer.new = function(){
         return true;
     };
     lr.placeEntityNear = function(position, entity){
-        // Step 0: Refresh collision grid, as this
+        // Step 0: Refresh physics controller, as this
         // function is often called right after level load
-        lr.physics.refreshCollisionGrid();
+        lr.physics.refresh();
+
 
         // Step 1: move in bounds
         entity.position = position;

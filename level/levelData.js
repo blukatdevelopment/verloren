@@ -12,10 +12,10 @@ LEVEL.Data.new = function(){
         levelRect: null,
         coords: null,
         terrain: null,
-        northDoor: null,
-        southDoor: null,
-        eastDoor: null,
-        westDoor: null
+        northDoors: [],
+        southDoors: [],
+        eastDoors: [],
+        westDoors: []
     };
     ld.getDoors = function(){
         let doors = [];
@@ -25,6 +25,14 @@ LEVEL.Data.new = function(){
             }
         }
         return doors;
+    };
+    ld.toString = function(){
+        let ret = "";
+        ret += ld.name + " " + ld.levelId;
+        if(ld.coords){
+            ret += "(" + ld.coords.x + "," + ld.coords.y + ")";
+        }
+        return ret;
     };
     ld.toJs = function(){
         let js = `

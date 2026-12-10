@@ -29,11 +29,17 @@ UTILITY.Grid.new = function(size, cellSize){
         return VECTOR2.new(x, y);
     };
     grid.getCellByCoords = function(coords){
+        if(coords.x < 0 || coords.y < 0){
+            return null;
+        }
+        if(coords.x >= grid.size || coords.y >= grid.size){
+            return null;
+        }
         let index = grid.coordsToIndex(coords);
         if(index > -1 && index < grid.cells.length){
             return grid.cells[index];
         }
-        return [];
+        return null;
     };
     grid.setCellByCoords = function(coords, cell){
         let index = grid.coordsToIndex(coords);

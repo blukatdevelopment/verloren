@@ -89,5 +89,9 @@ PHYSICS.Controller.new = function(){
         let size = Math.ceil(levelSize / PHYSICS.CollisionCellSize);
         ctl.collisionGrid = PHYSICS.CellGrid.new(ctl.rigidColliders, size);
     };
+    ctl.refresh = function(){
+        ctl.refreshRigidCollidersList();
+        ctl.refreshCollisionGrid();
+    }
     return ctl;
 };

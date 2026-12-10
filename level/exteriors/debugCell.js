@@ -90,11 +90,11 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("StickStack", VECTOR2.new(608,896))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("StickStack", VECTOR2.new(848,880))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("AppleStack", VECTOR2.new(880,720))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(736,592))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(848,816))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(480,848))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(176,432))));
-    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(240,256))));
+    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(736,592))));
+    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(848,816))));
+    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(480,848))));
+    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(176,432))));
+    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", VECTOR2.new(240,256))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(464,544))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(480,384))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(416,416))));
@@ -133,4 +133,5 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(448,928))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", VECTOR2.new(704,944))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("GrassBedStack", VECTOR2.new(480,480))));
+    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Boulder", VECTOR2.new(500,500))));
 };

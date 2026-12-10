@@ -93,37 +93,59 @@ SESSION.Session.new = function(){
         s.doors[door.doorId] = door;
     };
     s.connectAdjacentCells = function(cell){
-        console.log("Connecting adjacencies for cell " + cell.levelId);
         let adjacencies = s.getCellAdjacencies(cell);
         let adj = null;
-
         adj = adjacencies[DIRECTIONS.north];
-        if(adj && adj.southDoor && cell.northDoor){
-            cell.northDoor.destinationDoorId = adj.southDoor.doorId;
-            cell.northDoor.destinationLevelId = adj.southDoor.levelId;
-            adj.southDoor.destinationDoorId = cell.northDoor.doorId;
-            adj.southDoor.destinationLevelId = cell.northDoor.levelId;
+        if(adj && adj.southDoors.length > 0 && cell.northDoors.length > 0){
+            console.log("Connecting  North" + cell.toString() + " with South " + adj.toString());
+            for(let i = 0; i<adj.southDoors.length; i++){
+                let doorA = adj.southDoors[i];
+                let doorB = cell.northDoors[i];
+                doorA.destinationDoorId = doorB.doorId;
+                doorA.destinationLevelId = doorB.levelId;
+                doorB.destinationDoorId = doorA.doorId;
+                doorB.destinationLevelId = doorA.levelId;
+                console.log("linking door " + doorA.doorId + " to door " + doorB.doorId);               
+            }
         }
         adj = adjacencies[DIRECTIONS.south];
-        if(adj && adj.northDoor && cell.southDoor){
-            cell.southDoor.destinationDoorId = adj.northDoor.doorId;
-            cell.southDoor.destinationLevelId = adj.northDoor.levelId;
-            adj.northDoor.destinationDoorId = cell.southDoor.doorId;
-            adj.northDoor.destinationLevelId = cell.southDoor.levelId;
+        if(adj && adj.northDoors.length > 0 && cell.southDoors.length > 0){
+            console.log("Connecting South" + cell.toString() + " with North" + adj.toString());
+            for(let i = 0; i<adj.southDoors.length; i++){
+                let doorA = adj.northDoors[i];
+                let doorB = cell.southDoors[i];
+                doorA.destinationDoorId = doorB.doorId;
+                doorA.destinationLevelId = doorB.levelId;
+                doorB.destinationDoorId = doorA.doorId;
+                doorB.destinationLevelId = doorA.levelId;
+                console.log("linking door " + doorA.doorId + " to door " + doorB.doorId);
+            }
         }
         adj = adjacencies[DIRECTIONS.east];
-        if(adj && adj.westDoor && cell.eastDoor){
-            cell.eastDoor.destinationDoorId = adj.westDoor.doorId;
-            cell.eastDoor.destinationLevelId = adj.westDoor.levelId;
-            adj.westDoor.destinationDoorId = cell.eastDoor.doorId;
-            adj.westDoor.destinationLevelId = cell.eastDoor.levelId;
+        if(adj && adj.westDoors.length > 0 && cell.eastDoors.length > 0){
+            console.log("Connecting East" + cell.toString() + " with West" + adj.toString());
+            for(let i = 0; i<adj.westDoors.length; i++){
+                let doorA = adj.westDoors[i];
+                let doorB = cell.eastDoors[i];
+                doorA.destinationDoorId = doorB.doorId;
+                doorA.destinationLevelId = doorB.levelId;
+                doorB.destinationDoorId = doorA.doorId;
+                doorB.destinationLevelId = doorA.levelId;
+                console.log("linking door " + doorA.doorId + " to door " + doorB.doorId);
+            }
         }
         adj = adjacencies[DIRECTIONS.west];
-        if(adj && adj.westDoor && cell.eastDoor){
-            cell.westDoor.destinationDoorId = adj.eastDoor.doorId;
-            cell.westDoor.destinationLevelId = adj.eastDoor.levelId;
-            adj.eastDoor.destinationDoorId = cell.westDoor.doorId;
-            adj.eastDoor.destinationLevelId = cell.westDoor.levelId;
+        if(adj && adj.eastDoors.length > 0 && cell.westDoors.length > 0){
+            console.log("Connecting West" + cell.toString() + " with East " + adj.toString());
+            for(let i = 0; i<adj.westDoors.length; i++){
+                let doorA = adj.eastDoors[i];
+                let doorB = cell.westDoors[i];
+                doorA.destinationDoorId = doorB.doorId;
+                doorA.destinationLevelId = doorB.levelId;
+                doorB.destinationDoorId = doorA.doorId;
+                doorB.destinationLevelId = doorA.levelId;
+                console.log("linking door " + doorA.doorId + " to door " + doorB.doorId);
+            }
         }
     };
     s.getNextDoorId = function(){
@@ -132,33 +154,51 @@ SESSION.Session.new = function(){
         return ret;
     }
     s.addAdjacencyDoors = function(cell){
+        //console.log("Adding adjacency doors for level " + cell.levelId);
         let adjacencies = s.getCellAdjacencies(cell);
         let boundary = null;
-        console.log("Placing doors for cell " + cell.levelId);
         if(adjacencies[DIRECTIONS.north]){
-            LEVEL.Generate.Cell.placeNorthDoor(cell);
-            cell.northDoor.levelId = cell.levelId;
-            cell.northDoor.doorId = s.getNextDoorId();
-            s.doors[cell.northDoor.doorId] = cell.northDoor;
+            LEVEL.Generate.Cell.placeNorthDoors(cell);
+            for(let door of cell.northDoors){
+                door.levelId = cell.levelId;
+                door.doorId = s.getNextDoorId();
+                //console.log("Setting doorId to " + door.doorId);
+                s.doors[door.doorId] = door;
+            }
+            
         }
         if(adjacencies[DIRECTIONS.south]){
-            LEVEL.Generate.Cell.placeSouthDoor(cell);
-            cell.southDoor.levelId = cell.levelId;
-            cell.southDoor.doorId = s.getNextDoorId();
-            s.doors[cell.southDoor.doorId] = cell.southDoor;
+            LEVEL.Generate.Cell.placeSouthDoors(cell);
+            for(let door of cell.southDoors){
+                door.levelId = cell.levelId;
+                door.doorId = s.getNextDoorId();
+                //console.log("Setting doorId to " + door.doorId);
+                s.doors[door.doorId] = door;
+            }
         }
         if(adjacencies[DIRECTIONS.east]){
-            LEVEL.Generate.Cell.placeEastDoor(cell);
-            cell.eastDoor.levelId = cell.levelId;
-            cell.eastDoor.doorId = s.getNextDoorId();
-            s.doors[cell.eastDoor.doorId] = cell.eastDoor;
+            LEVEL.Generate.Cell.placeEastDoors(cell);
+            for(let door of cell.eastDoors){
+                door.levelId = cell.levelId;
+                door.doorId = s.getNextDoorId();
+                //console.log("Setting doorId to " + door.doorId);
+                s.doors[door.doorId] = door;
+            }
         }
         if(adjacencies[DIRECTIONS.west]){
-            LEVEL.Generate.Cell.placeWestDoor(cell);
-            cell.westDoor.levelId = cell.levelId;
-            cell.westDoor.doorId = s.getNextDoorId();
-            s.doors[cell.westDoor.doorId] = cell.westDoor;
+            LEVEL.Generate.Cell.placeWestDoors(cell);
+            for(let door of cell.westDoors){
+                door.levelId = cell.levelId;
+                door.doorId = s.getNextDoorId();
+                //console.log("Setting doorId to " + door.doorId);
+                s.doors[door.doorId] = door;
+            }
         }
+        console.log(cell.toString());
+        console.log(cell.northDoors);
+        console.log(cell.southDoors);
+        console.log(cell.eastDoors);
+        console.log(cell.westDoors);
     };
     s.getCellAdjacencies = function(cell){
         let adjacencies = {};

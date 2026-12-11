@@ -1,50 +1,49 @@
 // Renders a single sprite with no animations
 SPRITES.SpriteRenderer = {};
-SPRITES.SpriteRenderer.new = function(sprite, position){
-  let sr = {
-    sprite: sprite,
-    position: new Vector2(0, 0),
-    parent: null // inherent position from an object
-  };
-  if(position){
-    sr.position = position;
-  }
-  sr.update = function(){
-    sr.draw();
-  };
-  sr.draw = function(){
-    if(sr.sprite == null){
+function SpriteRenderer(sprite, position){
+  this.sprite = sprite;
+  this.position = position;
+  this.parent = null;
+};
+
+const SpriteRendererPrototype = {
+  update(){
+    this.draw();
+  },
+  draw(){
+    if(this.sprite == null){
       return;
     }
-    let pos = sr.position;
-    if(sr.parent){
-      pos = sr.parent.getPosition();
+    let pos = this.position;
+    if(this.parent){
+      pos = this.parent.getPosition();
     }
-    SPRITES.renderSprite(pos.x, pos.y, sr.sprite.index, sr.sprite.sheet);
-  };
-  sr.setSprite = function(newSprite){
-    sr.sprite = newSprite;
-  };
-  sr.getRect = function(){
-    if(sr.sprite == null){
+    SPRITES.renderSprite(pos.x, pos.y, this.sprite.index, this.sprite.sheet);
+  },
+  setSprite(newSprite){
+    this.sprite = newSprite;
+  },
+  getRect(){
+    if(this.sprite == null){
       return new Rect(new Vector2(0,0), new Vector2(0,0));
     }
     let position = new Vector2(0,0);
-    if(sr.parent){
-      position = sr.parent.position;
+    if(this.parent){
+      position = this.parent.position;
     }
     return new Rect(
       position,
-      new Vector2(sr.sprite.sheet.cellResolutionX,sr.sprite.sheet.cellResolutionY)
+      new Vector2(this.sprite.sheet.cellResolutionX,this.sprite.sheet.cellResolutionY)
     );
-  };
-  sr.toString = function(){
+  },
+  toString(){
     let ret = "Renderer[";
-    ret += "sprite: " + sr.sprite.name;
-    ret += ", position: " + sr.position.toString();
+    ret += "sprite: " + this.sprite.name;
+    ret += ", position: " + this.position.toString();
     ret += ", parent: " + parent;
     ret += "]";
     return ret;
-  };
-  return sr;
+  }
 };
+
+Object.assign(SpriteRenderer.prototype, SpriteRendererPrototype);

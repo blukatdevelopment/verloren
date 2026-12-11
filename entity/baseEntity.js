@@ -11,7 +11,7 @@ ENTITY.baseEntity.new = function(){
         entityId: UTILITY.getNextEntityId(),
         position: new Vector2(0, 0),
         collider: PHYSICS.BoxCollider.new(),
-        renderer: SPRITES.SpriteRenderer.new(),
+        renderer: new SpriteRenderer(),
         label: "",
         renderLayer: GRAPHICS.RenderLayers.Default,
         tags: [],

@@ -38,7 +38,7 @@ PHYSICS.Controller.new = function(){
         let ret = [];
         for(let i = -1; i < 2; i++){
             for(let j = -1; j < 2; j++){
-                let offset = VECTOR2.new(i, j);
+                let offset = new Vector2(i, j);
                 ret.push(...ctl.collisionGrid.getCollidersAtCell(cellCoords.add(offset)));
             }
         }

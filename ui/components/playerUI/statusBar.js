@@ -4,8 +4,8 @@
 UI.COMPONENTS.StatusBar = {};
 UI.COMPONENTS.StatusBar.new = function(manager){
     let sbRect = SHAPES.RECT.new(
-        VECTOR2.new(320, 320),
-        VECTOR2.new(80, 80)
+        new Vector2(320, 320),
+        new Vector2(80, 80)
     );
     let sprite = SPRITES.static.statusbar.statusbar;    
     let sb = UI.COMPONENTS.BaseComponent.new(sbRect, sprite);
@@ -14,16 +14,16 @@ UI.COMPONENTS.StatusBar.new = function(manager){
     sb.recentThreshold = 3;
     sb.blinkDuration = 250;
     sb.healthRect = SHAPES.RECT.new(
-        VECTOR2.new(6, 6),
-        VECTOR2.new(20, 50)
+        new Vector2(6, 6),
+        new Vector2(20, 50)
     );
     sb.energyRect = SHAPES.RECT.new(
-        VECTOR2.new(30, 6),
-        VECTOR2.new(20, 50)
+        new Vector2(30, 6),
+        new Vector2(20, 50)
     );
     sb.magicRect = SHAPES.RECT.new(
-        VECTOR2.new(53, 6),
-        VECTOR2.new(21, 50)
+        new Vector2(53, 6),
+        new Vector2(21, 50)
     );
     sb.linkActor = function(actor){
         sb.stats = actor.stats;

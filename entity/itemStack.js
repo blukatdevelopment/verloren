@@ -13,7 +13,7 @@ ENTITY.ItemStack.new = function(item){
     pue.name = item.name;
     pue.sprite = item.sprite;
     pue.renderer.setSprite(item.sprite);
-    let size = VECTOR2.new(0, 0);
+    let size = new Vector2(0, 0);
     size.x = item.sprite.sheet.cellResolutionX;
     size.y = item.sprite.sheet.cellResolutionY;
     pue.collider.rect.size = size;

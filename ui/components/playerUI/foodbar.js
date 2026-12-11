@@ -3,8 +3,8 @@
 ##############################################################################*/
 UI.COMPONENTS.FoodBar.new = function(manager){
     let nbRect = SHAPES.RECT.new(
-        VECTOR2.new(0, 336),
-        VECTOR2.new(48, 64)
+        new Vector2(0, 336),
+        new Vector2(48, 64)
     );
     let sprite = SPRITES.static.foodbar.foodbar;    
     let fb = UI.COMPONENTS.BaseComponent.new(nbRect, sprite);
@@ -41,21 +41,21 @@ UI.COMPONENTS.FoodBar.new = function(manager){
         let text = "";
         if(fb.foods[0]){
             sprite = fb.foods[0].sprite;
-            pos = VECTOR2.new(4, 340);
+            pos = new Vector2(4, 340);
             SPRITES.renderSprite(pos.x, pos.y, sprite.index, sprite.sheet, DISPLAY_MODES.static);
             text = fb.formatRemainingTime(fb.foods[0].remainingTime);
             GRAPHICS.drawText(text, 25, 348, 12, GRAPHICS.Colors.Black);
         }
         if(fb.foods[1]){
             sprite = fb.foods[1].sprite;
-            pos = VECTOR2.new(4, 359);
+            pos = new Vector2(4, 359);
             SPRITES.renderSprite(pos.x, pos.y, sprite.index, sprite.sheet, DISPLAY_MODES.static);
             text = fb.formatRemainingTime(fb.foods[1].remainingTime);
             GRAPHICS.drawText(text, 25, 367, 12, GRAPHICS.Colors.Black);
         }
         if(fb.foods[2]){
             sprite = fb.foods[2].sprite;
-            pos = VECTOR2.new(4, 378);
+            pos = new Vector2(4, 378);
             SPRITES.renderSprite(pos.x, pos.y, sprite.index, sprite.sheet, DISPLAY_MODES.static);
             text = fb.formatRemainingTime(fb.foods[2].remainingTime);
             GRAPHICS.drawText(text, 25, 386, 12, GRAPHICS.Colors.Black);

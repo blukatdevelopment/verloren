@@ -5,7 +5,7 @@ PHYSICS.BoxCollider.new = function(){
         parent: null,
         rigid: true,
         // rect is relative to parent entity
-        rect: SHAPES.RECT.new(VECTOR2.new(0, 0), VECTOR2.new(0, 0)),
+        rect: SHAPES.RECT.new(new Vector2(0, 0), new Vector2(0, 0)),
         controller: null
     };
     // Account for parent position
@@ -13,7 +13,7 @@ PHYSICS.BoxCollider.new = function(){
         let pos = bc.rect.position;
         if(bc.parent){
             let ppos = bc.parent.getPosition();
-            pos = VECTOR2.new(ppos.x+pos.x, ppos.y+pos.y);
+            pos = new Vector2(ppos.x+pos.x, ppos.y+pos.y);
         }
         let size = bc.rect.size;
         let rect = SHAPES.RECT.new(pos, size);
@@ -50,7 +50,7 @@ PHYSICS.BoxCollider.new = function(){
             return null;
         }
         let previous = bc.parent.getPosition();
-        bc.parent.setPosition(VECTOR2.new(destination.x, destination.y));
+        bc.parent.setPosition(new Vector2(destination.x, destination.y));
         let excludeList = [];
         if(_excludeList != null && _excludeList.length > 0){
             excludeList.push(..._excludeList);

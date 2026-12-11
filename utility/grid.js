@@ -26,7 +26,7 @@ UTILITY.Grid.new = function(size, cellSize){
         let index = grid.posToCellIndex(position);
         let y = Math.trunc(index / grid.size);
         let x = index % grid.size;
-        return VECTOR2.new(x, y);
+        return new Vector2(x, y);
     };
     grid.getCellByCoords = function(coords){
         if(coords.x < 0 || coords.y < 0){

@@ -9,7 +9,7 @@ ENTITY.baseEntity.new = function(){
         name: "", // Player-facing name
         entityName: "", // Refers to the constructor
         entityId: UTILITY.getNextEntityId(),
-        position: VECTOR2.new(0, 0),
+        position: new Vector2(0, 0),
         collider: PHYSICS.BoxCollider.new(),
         renderer: SPRITES.SpriteRenderer.new(),
         label: "",
@@ -182,7 +182,7 @@ ENTITY.baseEntity.new = function(){
         itemStack.collider.rigid = true;
         let iterations = 0;
         while(!placed && iterations < 1000){
-          offset = VECTOR2.new(UTILITY.randRange(-drift, drift),UTILITY.randRange(-drift, drift));
+          offset = new Vector2(UTILITY.randRange(-drift, drift),UTILITY.randRange(-drift, drift));
           let dropPos = offset.add(position);
           let collision = itemStack.collider.moveAndCollideShort(dropPos, true, [be.getEntityId()]);
           if(!collision){

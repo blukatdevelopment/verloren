@@ -77,7 +77,7 @@ LEVEL.Editor.EditorInputController.new = function(parent){
         let worldPoint = GRAPHICS.getWorldCursor();
         //ic.parent.tooltip = worldPoint.toString();
         let size = 10;
-        let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(size, size));
+        let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(size, size));
         rect.recenter(worldPoint);
         
         let colliders = ic.parent.physics.rectHitScan([], rect);
@@ -139,7 +139,7 @@ LEVEL.Editor.EditorInputController.new = function(parent){
         GRAPHICS.centerCamera(updated);
     }
     ic.handleCameraControls = function(){
-        let vector = VECTOR2.new(0,0);
+        let vector = new Vector2(0,0);
         let speed = 5;
         if(INPUT.key(INPUT.KEYS.K_LEFT_SHIFT)){
             speed *= 3;

@@ -41,7 +41,7 @@ WORLD.Grid.new = function(){
         return coords.x + (coords.y * grid.rows);
     };
     grid.indexToCoords = function(index){
-        return VECTOR2.new(index % grid.columns, Math.trunc(index / grid.rows));
+        return new Vector2(index % grid.columns, Math.trunc(index / grid.rows));
     };
     grid.coordsValid = function(coords){
         return coords.x > -1 && coords.x < grid.columns
@@ -53,7 +53,7 @@ WORLD.Grid.new = function(){
         let adjacencies = [];
         for(let i = (radius * -1); i < radius + 1; i++){
             for(let j = (radius * -1); j < radius + 1; j++){
-                let coords = VECTOR2.new(center.x + i, center.y + j);
+                let coords = new Vector2(center.x + i, center.y + j);
                 if(grid.coordsValid(coords)){
                     retList.push(coords);
                 }
@@ -69,7 +69,7 @@ WORLD.Generate.HeatMap = function(grid){
     let equator = Math.trunc(grid.rows/2);
     for(let x = 0; x < grid.columns; x++){
         for(let y = 0; y < grid.rows; y++){
-            let coords = VECTOR2.new(x, y);
+            let coords = new Vector2(x, y);
             let index = grid.coordsToIndex(coords);
             let distance = Math.abs(y - equator);
             let heat = equator - distance;
@@ -81,7 +81,7 @@ WORLD.Generate.HeatMap = function(grid){
 // 0 is sea level
 WORLD.Generate.ElevationMap = function(grid){
     for(let i = 0; i < 10; i++){
-        let peakCoords = VECTOR2.new(UTILITY.randRange(0, grid.columns-1), UTILITY.randRange(0, grid.rows-1));
+        let peakCoords = new Vector2(UTILITY.randRange(0, grid.columns-1), UTILITY.randRange(0, grid.rows-1));
         let peakIndex = grid.coordsToIndex(peakCoords);
         for(let j = 0; j < 5; j++){
             WORLD.Generate.SlopeAroundPeak(grid, peakCoords, j);
@@ -89,7 +89,7 @@ WORLD.Generate.ElevationMap = function(grid){
     }
     for(let x = 0; x < grid.columns; x++){
         for(let y = 0; y < grid.rows; y++){
-            let coords = VECTOR2.new(x, y);
+            let coords = new Vector2(x, y);
             let index = grid.coordsToIndex(coords);
             if(grid.heightMap[index] == null){
                 grid.heightMap[index] = -1;
@@ -113,7 +113,7 @@ WORLD.Generate.SlopeAroundPeak = function(grid, peak, radius){
 WORLD.Generate.HumidityMap = function(grid){
     for(let x = 0; x < grid.columns; x++){
         for(let y = 0; y < grid.rows; y++){
-            let coords = VECTOR2.new(x, y);
+            let coords = new Vector2(x, y);
             let index = grid.coordsToIndex(coords);
             let isWater = grid.heightMap[index] == -1;
             if(isWater){
@@ -167,9 +167,9 @@ WORLD.Generate.applySlopeHumidityModifiers = function(grid, coords, index){
         return;
     }
     let elevation = grid.heightMap[index];
-    let eastNeighbor = VECTOR2.new(coords.x+1, coords.y);
+    let eastNeighbor = new Vector2(coords.x+1, coords.y);
     let eastValid = grid.coordsValid(eastNeighbor);
-    let westNeighbor = VECTOR2.new(coords.x-1, coords.y);
+    let westNeighbor = new Vector2(coords.x-1, coords.y);
     let westValid = grid.coordsValid(westNeighbor);
     if(westValid && grid.heightMap[grid.coordsToIndex(westNeighbor)] > elevation){
         // If cut off from humid winds, penalty
@@ -184,7 +184,7 @@ WORLD.Generate.applySlopeHumidityModifiers = function(grid, coords, index){
 WORLD.Generate.TerrainMap = function(grid){
     for(let x = 0; x < grid.columns; x++){
         for(let y = 0; y < grid.rows; y++){
-            let coords = VECTOR2.new(x, y);
+            let coords = new Vector2(x, y);
             let index = grid.coordsToIndex(coords);
             grid.terrainMap[index] = WORLD.Generate.calculateTerrain(grid, coords, index);
         }

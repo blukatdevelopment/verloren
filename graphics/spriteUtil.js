@@ -38,7 +38,7 @@ SPRITES.renderSprite = function(posX, posY, index, sheet, forceDisplayMode){
 
   // Make relative to camera
   if( displayMode == DISPLAY_MODES.camera){
-    let relative = GRAPHICS.relativeToCamera(VECTOR2.new(posX, posY));
+    let relative = GRAPHICS.relativeToCamera(new Vector2(posX, posY));
     posX = relative.x;
     posY = relative.y;
   }

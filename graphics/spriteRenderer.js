@@ -3,7 +3,7 @@ SPRITES.SpriteRenderer = {};
 SPRITES.SpriteRenderer.new = function(sprite, position){
   let sr = {
     sprite: sprite,
-    position: VECTOR2.new(0, 0),
+    position: new Vector2(0, 0),
     parent: null // inherent position from an object
   };
   if(position){
@@ -27,15 +27,15 @@ SPRITES.SpriteRenderer.new = function(sprite, position){
   };
   sr.getRect = function(){
     if(sr.sprite == null){
-      return SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(0,0));
+      return SHAPES.RECT.new(new Vector2(0,0), new Vector2(0,0));
     }
-    let position = VECTOR2.new(0,0);
+    let position = new Vector2(0,0);
     if(sr.parent){
       position = sr.parent.position;
     }
     return SHAPES.RECT.new(
       position,
-      VECTOR2.new(sr.sprite.sheet.cellResolutionX,sr.sprite.sheet.cellResolutionY)
+      new Vector2(sr.sprite.sheet.cellResolutionX,sr.sprite.sheet.cellResolutionY)
     );
   };
   sr.toString = function(){

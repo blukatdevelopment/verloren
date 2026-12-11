@@ -4,8 +4,8 @@
 UI.COMPONENTS.NotificationBar = {};
 UI.COMPONENTS.NotificationBar.new = function(){
     let nbRect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(40, 40)
+        new Vector2(0, 0),
+        new Vector2(40, 40)
     );
     let nb = UI.COMPONENTS.BaseComponent.new(nbRect, null);
     nb.notifications = [];

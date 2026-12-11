@@ -6,11 +6,11 @@ UI.COMPONENTS.Recipe.new = function(parent, recipe){
     let r = {
         parent: parent,
         recipe: recipe,
-        size: VECTOR2.new(100,20)
+        size: new Vector2(100,20)
 
     };
     r.craftButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(20, 20)),
+        SHAPES.RECT.new(new Vector2(0,0), new Vector2(20, 20)),
         "Craft",
         () => { r.craft(); }
     );
@@ -117,7 +117,7 @@ UI.COMPONENTS.Recipe.new = function(parent, recipe){
             xOff += 20;
         }
 
-        r.craftButton.rect.position = VECTOR2.new(position.x + xOff, position.y);
+        r.craftButton.rect.position = new Vector2(position.x + xOff, position.y);
         r.craftButton.draw();
     };
     return r;

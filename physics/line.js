@@ -33,7 +33,7 @@ SHAPES.Line.new = function(origin, terminus){
     let x = x1 + ua * (x2 - x1);
     let y = y1 + ua * (y2 - y1);
 
-    return VECTOR2.new(x, y);
+    return new Vector2(x, y);
     };
     return line;
 };

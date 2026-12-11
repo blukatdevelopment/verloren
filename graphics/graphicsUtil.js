@@ -6,7 +6,7 @@ GRAPHICS.init = function(){
   GRAPHICS._canvas.height = SETTINGS.canvasMax;
   GRAPHICS._scale = SETTINGS.canvasMax / SETTINGS.viewportMax;
   GRAPHICS._context.imageSmoothingEnabled = false;
-  GRAPHICS._camera = GRAPHICS.Camera.new(VECTOR2.new(0,0), VECTOR2.new(400,400));
+  GRAPHICS._camera = GRAPHICS.Camera.new(new Vector2(0,0), new Vector2(400,400));
   GRAPHICS.setDisplayMode(DISPLAY_MODES.static);
   GRAPHICS._fullScreen = false;
 }
@@ -61,7 +61,7 @@ GRAPHICS.getCamera = function(){
 
 GRAPHICS.centerCamera = function(point, ignoreBounds){
   let size = GRAPHICS._camera.rect.size;
-  let centered = VECTOR2.new(point.x - (size.x/2), point.y - (size.y/2));
+  let centered = new Vector2(point.x - (size.x/2), point.y - (size.y/2));
   GRAPHICS._camera.move(centered, ignoreBounds);
 };
 
@@ -75,11 +75,11 @@ GRAPHICS.panCamera = function(vector){
   GRAPHICS.centerCamera(dest);
 };
 
-// Returns position relative to camera VECTOR2
+// Returns position relative to camera Vector2
 GRAPHICS.relativeToCamera = function(point){
   //console.log("From " + point.toString() + " to " + GRAPHICS._camera.rect.position.toString());
   let pos = GRAPHICS._camera.rect.position;
-  return VECTOR2.new(point.x - pos.x, point.y - pos.y);
+  return new Vector2(point.x - pos.x, point.y - pos.y);
 };
 
 // Scales up from viewport to screen
@@ -254,7 +254,7 @@ GRAPHICS.getTextSize = function(text, textSize){
   let ctx = GRAPHICS.getContext();
   ctx.font = "" + textSize + "px Arial";
   let measurement = ctx.measureText(text);
-  return VECTOR2.new(measurement.width, measurement.emHeightAscent + measurement.emHeightDescent);
+  return new Vector2(measurement.width, measurement.emHeightAscent + measurement.emHeightDescent);
 };
 
 // Draw text relative to viewport
@@ -264,7 +264,7 @@ GRAPHICS.drawTextRelative = function(text, x, y, color){
   if(color){
     ctx.fillStyle = color;
   }
-  let relative = GRAPHICS.relativeToCamera(VECTOR2.new(x, y));
+  let relative = GRAPHICS.relativeToCamera(new Vector2(x, y));
   GRAPHICS.drawText(text, relative.x, relative.y);
   ctx.fillStyle = SETTINGS.defaultColor;
 };

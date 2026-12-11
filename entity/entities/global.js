@@ -3,8 +3,8 @@ ENTITYFACTORY.CellBoundaryEast = function(){
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.west);
     ent.renderer.sprite = null;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(16, 256)
+        new Vector2(0, 0),
+        new Vector2(16, 256)
     );
     ent.name = ENTITY.ENTITIES.CellBoundaryEast;
     ent.entityName = ENTITY.ENTITIES.CellBoundaryEast;
@@ -18,8 +18,8 @@ ENTITYFACTORY.CellBoundaryWest = function(){
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.east);
     ent.renderer.sprite = null;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(16, 256)
+        new Vector2(0, 0),
+        new Vector2(16, 256)
     );
     ent.name = ENTITY.ENTITIES.CellBoundaryWest;
     ent.entityName = ENTITY.ENTITIES.CellBoundaryWest;
@@ -33,8 +33,8 @@ ENTITYFACTORY.CellBoundaryNorth = function(){
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.south);
     ent.renderer.sprite = null;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(256, 16)
+        new Vector2(0, 0),
+        new Vector2(256, 16)
     );
     ent.name = ENTITY.ENTITIES.CellBoundaryNorth;
     ent.entityName = ENTITY.ENTITIES.CellBoundaryNorth;
@@ -48,8 +48,8 @@ ENTITYFACTORY.CellBoundarySouth = function(){
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.north);
     ent.renderer.sprite = null;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(256, 16)
+        new Vector2(0, 0),
+        new Vector2(256, 16)
     );
     ent.name = ENTITY.ENTITIES.CellBoundarySouth;
     ent.entityName = ENTITY.ENTITIES.CellBoundarySouth;

@@ -14,8 +14,8 @@ ACTORFACTORY.Deer = function(){
   se.lockCamera = false;
 
   se.setCollider(PHYSICS.BoxCollider.new());
-  se.getCollider().rect.position = VECTOR2.new(13, 0);
-  se.getCollider().rect.size = VECTOR2.new(11, 32);
+  se.getCollider().rect.position = new Vector2(13, 0);
+  se.getCollider().rect.size = new Vector2(11, 32);
   se.name = ACTOR.Names.Deer;
   se.entityName = ACTOR.Names.Deer;
   se.label = se.name;

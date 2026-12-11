@@ -58,7 +58,7 @@ SPRITES.Animator.new = function(){
     }
   };
   anr.getSize = function(){
-    return VECTOR2.new(anr.animation.sheet.cellResolutionX, anr.animation.sheet.cellResolutionY);
+    return new Vector2(anr.animation.sheet.cellResolutionX, anr.animation.sheet.cellResolutionY);
   };
   return anr;
 };

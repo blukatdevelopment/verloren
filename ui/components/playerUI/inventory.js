@@ -4,7 +4,7 @@
 
 UI.COMPONENTS.Inventory = {};
 UI.COMPONENTS.Inventory.new = function(manager){
-    let rect = SHAPES.RECT.new(VECTOR2.new(123, 328), VECTOR2.new(154, 54));
+    let rect = SHAPES.RECT.new(new Vector2(123, 328), new Vector2(154, 54));
     let sprite = SPRITES.static.inventory.inventory;    
     let inv = UI.COMPONENTS.BaseComponent.new(rect, sprite);
     inv.name = "Inventory";
@@ -57,7 +57,7 @@ UI.COMPONENTS.Inventory.new = function(manager){
         let offsetY = 1 + (row * (slotSize + 1));
         let x = inv.rect.position.x;
         let y = inv.rect.position.y;
-        return SHAPES.RECT.new(VECTOR2.new(x+offsetX, y+offsetY), VECTOR2.new(slotSize, slotSize));
+        return SHAPES.RECT.new(new Vector2(x+offsetX, y+offsetY), new Vector2(slotSize, slotSize));
     };
     inv.getItem = function(slot){
         if(inv.linkedInv == null){
@@ -99,7 +99,7 @@ UI.COMPONENTS.Map.new = function(grid){
         grid: grid,
         cellSize: 10
     };
-    map.rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(400, 400));
+    map.rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(400, 400));
     map.draw = function(){
         let cellSize = map.cellSize;
         for(let i = 0; i < map.grid.terrainMap.length; i++){

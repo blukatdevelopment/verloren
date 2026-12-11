@@ -1,38 +1,40 @@
-var VECTOR2 = {};
-VECTOR2.new = function(x, y){
-    let v2 = {
-        x: x,
-        y: y
-    };
-    v2.equals = function(other){
-        return v2.x == other.x && v2.y == other.y;
-    };
-    v2.distance = function(point){
-        var a = v2.x - point.x;
-        var b = v2.y - point.y;
+
+function Vector2(x, y){
+    this.x = x;
+    this.y = y;
+};
+
+const Vector2Prototype = {
+
+    equals(other){
+        return this.x == other.x && this.y == other.y;
+    },
+    distance(point){
+        var a = this.x - point.x;
+        var b = this.y - point.y;
 
         return Math.sqrt( a*a + b*b );
-    }
-    v2.add = function(otherVector){
-        return VECTOR2.new(v2.x + otherVector.x, v2.y + otherVector.y);
-    };
-    v2.subtract = function(otherVector){
-        return VECTOR2.new(v2.x - otherVector.x, v2.y - otherVector.y);
-    };
-    v2.multiply = function(otherVector){
-        return VECTOR2.new(v2.x * otherVector.x, v2.y * otherVector.y);
-    };
-    v2.toString = function(){
-        return "{" + v2.x + ", " + v2.y + "}";
-    };
-    v2.snapToGrid = function(gridSize){
-        let ret = v2.clone();
+    },
+    add(otherVector){
+        return new Vector2(this.x + otherVector.x, this.y + otherVector.y);
+    },
+    subtract(otherVector){
+        return new Vector2(this.x - otherVector.x, this.y - otherVector.y);
+    },
+    multiply(otherVector){
+        return new Vector2(this.x * otherVector.x, this.y * otherVector.y);
+    },
+    toString(){
+        return "{" + this.x + ", " + this.y + "}";
+    },
+    snapToGrid(gridSize){
+        let ret = this.clone();
         ret.x = Math.trunc(ret.x/gridSize) * gridSize;
         ret.y = Math.trunc(ret.y/gridSize) * gridSize;
         return ret;
-    };
-    v2.move = function(direction, magnitude){
-        let ret = VECTOR2.new(v2.x, v2.y);
+    },
+    move(direction, magnitude){
+        let ret = new Vector2(this.x, this.y);
         switch(direction){
           case DIRECTIONS.north:
             ret.y -= magnitude;
@@ -48,9 +50,9 @@ VECTOR2.new = function(x, y){
           break;
         }
         return ret;
-    };
-    v2.moveToward = function(other, increment){
-        let ret = v2.clone();
+    },
+    moveToward(other, increment){
+        let ret = this.clone();
         let delta = 0;
         let dist = 0;
         if(ret.x < other.x){
@@ -74,7 +76,7 @@ VECTOR2.new = function(x, y){
             ret.y -= dist;
         }
 
-        ret = v2.clone();
+        ret = this.clone();
         if(ret.x < other.x){
             ret.x += increment;
         }
@@ -88,100 +90,41 @@ VECTOR2.new = function(x, y){
             ret.y -= increment;
         }
         return ret;
-    };
-    v2.clone = function(){
-        return VECTOR2.new(v2.x, v2.y);
-    };
-    v2.toJs = function(){
-        return "VECTOR2.new(" + v2.x + "," + v2.y + ")";
-    };
-    v2.isNorthOf = function(other){
-        return v2.y < other.y;
-    };
-    v2.isSouthOf = function(other){
-        return v2.y > other.y;
-    };
-    v2.isEastOf = function(other){
-        return v2.x > other.x;
-    };
-    v2.isWestOf = function(other){
-        return v2.x < other.x;
-    };
-    v2.normalize = function(){
-        let ret = VECTOR2.new(0,0);
-        if(v2.x > 0){
+    },
+    clone(){
+        return new Vector2(this.x, this.y);
+    },
+    toJs(){
+        return "new Vector2(" + this.x + "," + this.y + ")";
+    },
+    isNorthOf(other){
+        return this.y < other.y;
+    },
+    isSouthOf(other){
+        return this.y > other.y;
+    },
+    isEastOf(other){
+        return this.x > other.x;
+    },
+    isWestOf(other){
+        return this.x < other.x;
+    },
+    normalize(){
+        let ret = new Vector2(0,0);
+        if(this.x > 0){
             ret.x = 1;
         }
-        if(v2.x < 0){
+        if(this.x < 0){
             ret.x = -1;
         }
-        if(v2.y > 0){
+        if(this.y > 0){
             ret.y = 1;
         }
-        if(v2.y < 0){
+        if(this.y < 0){
             ret.y = -1;
         }
         return ret;
-    };
-    // Treats V2 as distance from 0,0
-    v2.getDirections = function(){
-        let ret = [];
-        if(v2.x > 0){
-            ret.push(DIRECTIONS.east);
-        }
-        if(v2.x < 0){
-            ret.push(DIRECTIONS.west);
-        }
-        if(v2.y < 0){
-            ret.push(DIRECTIONS.south);
-        }
-        if(v2.y < 0){
-            ret.push(DIRECTIONS.north);
-        }
-
-        return ret;
-    };
-    v2.getOppositeDirections = function(){
-        let dirs = v2.getDirections();
-        let ret = [];
-        for(let dir of dirs){
-            ret.push(DIRECTIONS.opposite(direction));
-        }
-        return dirs;
-    };
-    return v2;
-};
-VECTOR2.vectorFromDirection = function(direction){
-    switch(direction){
-        case DIRECTIONS.none:
-            return VECTOR2.new(0, 0);
-        break;
-        case DIRECTIONS.north:
-            return VECTOR2.north();
-        break;
-        case DIRECTIONS.south:
-            return VECTOR2.south();
-        break;
-        case DIRECTIONS.east:
-            return VECTOR2.east();
-        break;
-        case DIRECTIONS.west:
-            return VECTOR2.west();
-        break;
     }
 };
-VECTOR2.north = function(){ return VECTOR2.new(0, 1); };
-VECTOR2.south = function(){ return VECTOR2.new(0, -1); };
-VECTOR2.east = function(){ return VECTOR2.new(1, 0); };
-VECTOR2.west = function(){ return VECTOR2.new(-1, 0); };
-VECTOR2.northWest = function(){ return VECTOR2.new(-1, 1); };
-VECTOR2.northEast = function(){ return VECTOR2.new(1, 1); };
-VECTOR2.southWest = function(){ return VECTOR2.new(-1, -1); };
-VECTOR2.southEast = function(){ return VECTOR2.new(1, -1); };
 
-
-UTILITY.isInsideBox = function(topLeft, bottomRight, point){
-  var inX = point.x < bottomRight.x && point.x > topLeft.x;
-  var inY = point.y < bottomRight.y && point.y > topLeft.y;
-  return inX && inY;
-};
+Object.assign(Vector2.prototype, Vector2Prototype);

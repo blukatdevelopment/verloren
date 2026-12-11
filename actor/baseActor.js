@@ -5,7 +5,7 @@
 ACTOR.new = function(){
   let atr = ENTITY.baseEntity.new();
   atr.stateMachine = null;
-  atr.prevPosition = VECTOR2.new(0, 0);
+  atr.prevPosition = new Vector2(0, 0);
   atr.direction = DIRECTIONS.east;
   atr.prevDirection = DIRECTIONS.east;
   atr.moving = false;
@@ -30,7 +30,7 @@ ACTOR.new = function(){
     }
     atr.agent.update();
     if(atr.lockCamera && GRAPHICS.getDisplayMode() == DISPLAY_MODES.camera){
-      GRAPHICS.centerCamera(VECTOR2.new(atr.position.x, atr.position.y));
+      GRAPHICS.centerCamera(new Vector2(atr.position.x, atr.position.y));
     }
     if(atr.stats){
       atr.stats.update();
@@ -38,8 +38,8 @@ ACTOR.new = function(){
   };
   atr.emitLight = function(radius){
     let rect = SHAPES.RECT.new(
-      VECTOR2.new(0,0),
-      VECTOR2.new(radius*2, radius*2)
+      new Vector2(0,0),
+      new Vector2(radius*2, radius*2)
     );
     let centeredPos = atr.centeredPosition();
     rect.recenter(centeredPos);
@@ -54,7 +54,7 @@ ACTOR.new = function(){
     }
     atr.moving = true;
     let speed = atr.stats.getAttribute(STATS.Attributes.speed);
-    let dest = VECTOR2.new(atr.position.x, atr.position.y);
+    let dest = new Vector2(atr.position.x, atr.position.y);
     
     switch(direction){
       case DIRECTIONS.north:
@@ -216,7 +216,7 @@ ACTOR.new = function(){
   atr.attackHitscan = function(atk){
 
     let dest = atr.centeredPosition().move(atr.direction, atr.size);
-    let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(atr.size, atr.size));
+    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(atr.size, atr.size));
     rect.recenter(dest);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -227,7 +227,7 @@ ACTOR.new = function(){
   };
   atr.interact = function(){
     let dest = atr.centeredPosition().move(atr.direction, atr.size);
-    let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(atr.size, atr.size));
+    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(atr.size, atr.size));
     rect.recenter(dest);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -237,7 +237,7 @@ ACTOR.new = function(){
   };
   atr.interactAtPoint = function(point){
     let halfSize = atr.size/2;
-    let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(halfSize, halfSize));
+    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(halfSize, halfSize));
     rect.recenter(point);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -477,7 +477,7 @@ ACTOR.new = function(){
     let pickupRange = 32;
     let rect = SHAPES.RECT.new(
       atr.centeredPosition(), 
-      VECTOR2.new(pickupRange, pickupRange)
+      new Vector2(pickupRange, pickupRange)
     );
     rect.position.x -= pickupRange/2;
     rect.position.y -= pickupRange/2;

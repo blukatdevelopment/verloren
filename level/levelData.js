@@ -57,7 +57,7 @@ LEVEL.Static.LevelName = function(){
                 for(let i = 0; i < gridSize; i++){
                     js += "\t";
                     for(let j = 0; j < gridSize; j++){
-                        js += "" + ld.tileMap.getSpriteIndexByCoords(VECTOR2.new(j, i));
+                        js += "" + ld.tileMap.getSpriteIndexByCoords(new Vector2(j, i));
                         let cell = i * gridSize + j;
                         if(cell != gridSize * gridSize){
                             js += ",";
@@ -90,7 +90,7 @@ LEVEL.Static.LevelName = function(){
         for(let entity of ld.entities){
 
             if(entity.entityName === ACTOR.Names.PlayerOne){
-                js += "\tdata.playerPosition = VECTOR2.new(";
+                js += "\tdata.playerPosition = new Vector2(";
                 js += entity.position.x + ", " + entity.position.y + ");\n";
             }
             else{

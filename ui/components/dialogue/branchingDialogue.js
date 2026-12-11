@@ -11,14 +11,14 @@ UI.COMPONENTS.BranchingDialogue.new = function(_nodes){
     ld.init = function(){
         ld.panel = UI.COMPONENTS.Panel.new(
             SHAPES.RECT.new(
-                VECTOR2.new(100,100),
-                VECTOR2.new(200,200)
+                new Vector2(100,100),
+                new Vector2(200,200)
             )
         );
         ld.prompt = UI.COMPONENTS.TextArea.new(
             SHAPES.RECT.new(
-                VECTOR2.new(105, 105),
-                VECTOR2.new(190, 140)
+                new Vector2(105, 105),
+                new Vector2(190, 140)
             ),
             "",
             10
@@ -26,32 +26,32 @@ UI.COMPONENTS.BranchingDialogue.new = function(_nodes){
         ld.optionButtons = [
             UI.COMPONENTS.TextButton.new(
                 SHAPES.RECT.new(
-                    VECTOR2.new(105,246),
-                    VECTOR2.new(190,10)
+                    new Vector2(105,246),
+                    new Vector2(190,10)
                 ),
                 "",
                 () => { ld.selectOption(0); }
             ),
             UI.COMPONENTS.TextButton.new(
                 SHAPES.RECT.new(
-                    VECTOR2.new(105,260),
-                    VECTOR2.new(190, 10)
+                    new Vector2(105,260),
+                    new Vector2(190, 10)
                 ),
                 "",
                 () => { ld.selectOption(1); }
             ),
             UI.COMPONENTS.TextButton.new(
                 SHAPES.RECT.new(
-                    VECTOR2.new(105,270),
-                    VECTOR2.new(190, 10)
+                    new Vector2(105,270),
+                    new Vector2(190, 10)
                 ),
                 "",
                 () => { ld.selectOption(2); }
             ),
             UI.COMPONENTS.TextButton.new(
                 SHAPES.RECT.new(
-                    VECTOR2.new(105, 280),
-                    VECTOR2.new(190, 10)
+                    new Vector2(105, 280),
+                    new Vector2(190, 10)
                 ),
                 "",
                 () => { ld.selectOption(3); }

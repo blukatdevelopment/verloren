@@ -184,19 +184,19 @@ SESSION.Session.new = function(){
         let x = cell.coords.x;
         let y = cell.coords.y;
         // North
-        let adj = s.getOverworldCell(VECTOR2.new(x, y-1));
+        let adj = s.getOverworldCell(new Vector2(x, y-1));
         if(adj){
             adjacencies[DIRECTIONS.north] = adj;
         }
-        adj = s.getOverworldCell(VECTOR2.new(x, y+1));
+        adj = s.getOverworldCell(new Vector2(x, y+1));
         if(adj){
             adjacencies[DIRECTIONS.south] = adj;
         }
-        adj = s.getOverworldCell(VECTOR2.new(x+1, y));
+        adj = s.getOverworldCell(new Vector2(x+1, y));
         if(adj){
             adjacencies[DIRECTIONS.east] = adj;
         }
-        adj = s.getOverworldCell(VECTOR2.new(x-1, y));
+        adj = s.getOverworldCell(new Vector2(x-1, y));
         if(adj){
             adjacencies[DIRECTIONS.west] = adj;
         }

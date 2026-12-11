@@ -13,7 +13,7 @@ ITEMS.Uses.Cultivate = function(item, actor){
 		return;
 	}
 	cursor = cursor.snapToGrid(16);
-	let rect = SHAPES.RECT.new(cursor.clone(), VECTOR2.new(8, 8));
+	let rect = SHAPES.RECT.new(cursor.clone(), new Vector2(8, 8));
 	rect.position.x += 4;
 	rect.position.y += 4;
 	let colliders = actor.collider.controller.rectHitScan([actor.getEntityId()], rect);

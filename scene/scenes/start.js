@@ -7,8 +7,8 @@ SCENE.SCENES.Start = function(){
     st.setup = false;
     st.versionLabel = UI.COMPONENTS.TextLabel.new(
        SHAPES.RECT.new(
-            VECTOR2.new(10,10),
-            VECTOR2.new(40,20)
+            new Vector2(10,10),
+            new Vector2(40,20)
        ),
        SETTINGS.versionLabel,
        null,
@@ -16,8 +16,8 @@ SCENE.SCENES.Start = function(){
     );
     st.title = UI.COMPONENTS.TextLabel.new(
        SHAPES.RECT.new(
-            VECTOR2.new(150,100),
-            VECTOR2.new(100,20)
+            new Vector2(150,100),
+            new Vector2(100,20)
        ),
        "Verloren",
        null,
@@ -26,16 +26,16 @@ SCENE.SCENES.Start = function(){
     st.title.textSize = 30;
     st.playButton = UI.COMPONENTS.TextButton.new(
         SHAPES.RECT.new(
-            VECTOR2.new(180,180),
-            VECTOR2.new(40,20)
+            new Vector2(180,180),
+            new Vector2(40,20)
         ),
         "New Game",
         () => { SCENE.setActiveScene(SCENE.SCENES.NewGame()); }
     );
     st.editButton = UI.COMPONENTS.TextButton.new(
         SHAPES.RECT.new(
-            VECTOR2.new(180,200),
-            VECTOR2.new(40,20)
+            new Vector2(180,200),
+            new Vector2(40,20)
         ),
         "Edit",
         () => { SCENE.setActiveScene(SCENE.SCENES.LevelEditor()); }

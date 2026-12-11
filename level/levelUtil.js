@@ -1,6 +1,6 @@
 LEVEL.RandomPosition = function(){
     let size = SETTINGS.DefaultLevelTileSize * SETTINGS.DefaultLevelSize;
-    return VECTOR2.new(UTILITY.randRange(0, size), UTILITY.randRange(0, size));
+    return new Vector2(UTILITY.randRange(0, size), UTILITY.randRange(0, size));
 };
 
 LEVEL.Generate.UniformTileMap = function(sprite, size){

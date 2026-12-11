@@ -6,24 +6,24 @@ UI.COMPONENTS.CraftingMenu.new = function(manager){
     let cm = {};
     cm.init = function(){
         cm.rect = SHAPES.RECT.new(
-            VECTOR2.new(123,128),
-            VECTOR2.new(155,200)
+            new Vector2(123,128),
+            new Vector2(155,200)
         );
         cm.pageSize = 10;
         cm.refreshRecipes();
         cm.panel = UI.COMPONENTS.Panel.new(cm.rect);
         cm.nextButton = UI.COMPONENTS.TextButton.new(
             SHAPES.RECT.new(
-                VECTOR2.new(278, 288),
-                VECTOR2.new(41,20)
+                new Vector2(278, 288),
+                new Vector2(41,20)
             ),
             "Next",
             () => { cm.page.nextPage(); }
         );
         cm.prevButton = UI.COMPONENTS.TextButton.new(
             SHAPES.RECT.new(
-                VECTOR2.new(278, 308),
-                VECTOR2.new(41,20)
+                new Vector2(278, 308),
+                new Vector2(41,20)
             ),
             "Previous",
             () => { cm.page.previousPage(); }

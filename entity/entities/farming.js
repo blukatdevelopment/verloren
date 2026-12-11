@@ -8,8 +8,8 @@ ENTITYFACTORY.Plot = function(){
     ent.entityName = ENTITY.ENTITIES.Plot;
     ent.renderer.sprite = sprite;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(16, 16)
+        new Vector2(0, 0),
+        new Vector2(16, 16)
     );
     ent.collider.rigid = false;
     ent.renderLayer = GRAPHICS.RenderLayers.Bottom;
@@ -24,8 +24,8 @@ ENTITYFACTORY.OatCrop = function(){
     ent.entityName = ENTITY.ENTITIES.OatCrop;
     ent.renderer.sprite = sprite;
     ent.collider.rect = SHAPES.RECT.new(
-        VECTOR2.new(0, 0),
-        VECTOR2.new(16, 16)
+        new Vector2(0, 0),
+        new Vector2(16, 16)
     );
     ent.collider.rigid = false;
     ent.growthStages = [

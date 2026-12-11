@@ -93,7 +93,7 @@ WORLD.Builder.Cells = function(parent){
 			}
 		}
 		else{
-			ec.session.activeLevel = ec.session.getOverworldCell(VECTOR2.new(0,0));
+			ec.session.activeLevel = ec.session.getOverworldCell(new Vector2(0,0));
 		    ec.parent.process = WORLD.Builder.Processes.Finish;	
 		}
 	};

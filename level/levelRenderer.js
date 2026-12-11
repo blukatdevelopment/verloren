@@ -54,7 +54,7 @@ LEVEL.Renderer.new = function(){
         let levelSize = SETTINGS.DefaultLevelTileSize * SETTINGS.DefaultLevelSize;
         lr.lighting.setDarkness(data.darkness);
         
-        lr.levelRect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(levelSize, levelSize));
+        lr.levelRect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(levelSize, levelSize));
         if(data.levelRect){
             lr.levelRect = data.levelRect;
         }
@@ -259,7 +259,7 @@ LEVEL.Renderer.new = function(){
     };
     lr.fixCameraPos = function(){
         let cam = GRAPHICS.getCamera();
-        GRAPHICS.centerCamera(VECTOR2.new(lr.player.position.x, lr.player.position.y), true);
+        GRAPHICS.centerCamera(new Vector2(lr.player.position.x, lr.player.position.y), true);
         cam.rect.position = lr.moveInBounds(cam.rect);
     };
     return lr;

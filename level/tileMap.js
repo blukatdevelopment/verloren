@@ -7,7 +7,7 @@ LEVEL.TileMap.new = function(sprites, tiles, size){
         rectCache: null
     };
     tm.getPositionByIndex = function(index){
-        let coords = VECTOR2.new(index % tm.size, Math.trunc(index / tm.size));
+        let coords = new Vector2(index % tm.size, Math.trunc(index / tm.size));
         coords.x *= SETTINGS.DefaultLevelTileSize;
         coords.y *= SETTINGS.DefaultLevelTileSize;
         return coords;

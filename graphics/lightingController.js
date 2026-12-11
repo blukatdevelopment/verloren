@@ -8,8 +8,8 @@ GRAPHICS.LightingController.new = function(){
         darkness: 0
     };
     lm.rect = SHAPES.RECT.new(
-        VECTOR2.new(SETTINGS.viewportMin, SETTINGS.viewportMin),
-        VECTOR2.new(SETTINGS.viewportMax, SETTINGS.viewportMax)
+        new Vector2(SETTINGS.viewportMin, SETTINGS.viewportMin),
+        new Vector2(SETTINGS.viewportMax, SETTINGS.viewportMax)
     );
     lm.canvas = GRAPHICS.Canvas.new();
     lm.canvas2 = GRAPHICS.Canvas.new();

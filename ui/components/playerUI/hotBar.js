@@ -3,7 +3,7 @@
 ##############################################################################*/
 UI.COMPONENTS.Hotbar = {};
 UI.COMPONENTS.Hotbar.new = function(manager){
-    let rect = SHAPES.RECT.new(VECTOR2.new(123, 382), VECTOR2.new(154, 18));
+    let rect = SHAPES.RECT.new(new Vector2(123, 382), new Vector2(154, 18));
     let sprite = SPRITES.static.hotbar.hotbar;  
     let hb = UI.COMPONENTS.BaseComponent.new(rect, sprite);
     hb.name = "Hotbar";
@@ -105,7 +105,7 @@ UI.COMPONENTS.Hotbar.new = function(manager){
         let offsetY = 1;
         let x = hb.rect.position.x;
         let y = hb.rect.position.y;
-        return SHAPES.RECT.new(VECTOR2.new(x+offsetX, y+offsetY), VECTOR2.new(slotSize, slotSize));
+        return SHAPES.RECT.new(new Vector2(x+offsetX, y+offsetY), new Vector2(slotSize, slotSize));
     };
     hb.getItem = function(slot){
         if(hb.linkedInv == null){

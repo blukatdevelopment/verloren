@@ -14,7 +14,7 @@ LEVEL.Generate.Cell.new = function(data, rect){
         let minY = cg.rect.position.y;
         let maxX = minX + cg.rect.size.x;
         let maxY = minY + cg.rect.size.y;
-        return VECTOR2.new(
+        return new Vector2(
             UTILITY.randRange(minX, maxX),
             UTILITY.randRange(minY, maxY)
         );
@@ -73,7 +73,7 @@ LEVEL.Generate.Cell.placeNorthDoors = function(data){
     }
     for(let i = 0; i < steps; i++){
         let door = ENTITYFACTORY.CellBoundaryNorth();
-        door.position = VECTOR2.new(i * step, 0);
+        door.position = new Vector2(i * step, 0);
         data.entities.push(door);
         data.northDoors.push(door);
     }
@@ -89,7 +89,7 @@ LEVEL.Generate.Cell.placeSouthDoors = function(data){
     }
     for(let i = 0; i < steps; i++){
         let door = ENTITYFACTORY.CellBoundarySouth();
-        door.position = VECTOR2.new(i * step, data.levelRect.size.y-16);
+        door.position = new Vector2(i * step, data.levelRect.size.y-16);
         data.entities.push(door);
         data.southDoors.push(door);
     }
@@ -105,7 +105,7 @@ LEVEL.Generate.Cell.placeEastDoors = function(data){
     }
     for(let i = 0; i < steps; i++){
         let door = ENTITYFACTORY.CellBoundaryEast();
-        door.position = VECTOR2.new(data.levelRect.size.x-16, i * step);
+        door.position = new Vector2(data.levelRect.size.x-16, i * step);
         data.entities.push(door);
         data.eastDoors.push(door);
     }
@@ -121,7 +121,7 @@ LEVEL.Generate.Cell.placeWestDoors = function(data){
     }
     for(let i = 0; i < steps; i++){
         let door = ENTITYFACTORY.CellBoundaryWest();
-        door.position = VECTOR2.new(0, i * step);
+        door.position = new Vector2(0, i * step);
         data.entities.push(door);
         data.westDoors.push(door);
     }

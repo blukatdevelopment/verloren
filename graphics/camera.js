@@ -15,13 +15,13 @@ GRAPHICS.Camera.new = function(position, size){
       return;
     }
     let pos = cam.rect.position;
-    let destX = VECTOR2.new(destination.x, pos.y);
+    let destX = new Vector2(destination.x, pos.y);
     if(cam.boundsCheck(destX)){
       // Move only on x axis if possible
       cam.rect.position = destX;
       return;
     }
-    let destY = VECTOR2.new(pos.x, destination.y);
+    let destY = new Vector2(pos.x, destination.y);
     if(cam.boundsCheck(destY)){
       // Move only on y axis if possible
       cam.rect.position = destY;

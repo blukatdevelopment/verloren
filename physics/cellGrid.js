@@ -32,7 +32,7 @@ PHYSICS.CellGrid.new = function(colliders, size){
         let index = grid.posToCellIndex(position);
         let y = Math.trunc(index / grid.size);
         let x = index % grid.size;
-        return VECTOR2.new(x, y);
+        return new Vector2(x, y);
     };
     grid.getCollidersAtCell = function(coords){
         let index = grid.coordsToIndex(coords);

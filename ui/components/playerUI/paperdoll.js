@@ -3,22 +3,22 @@
 ##############################################################################*/
 UI.COMPONENTS.PaperDoll = {};
 UI.COMPONENTS.PaperDoll.new = function(manager){
-    let rect = SHAPES.RECT.new(VECTOR2.new(123, 246), VECTOR2.new(89, 80));
+    let rect = SHAPES.RECT.new(new Vector2(123, 246), new Vector2(89, 80));
     let sprite = SPRITES.static.paperdoll.paperdoll;
     let pd = UI.COMPONENTS.BaseComponent.new(rect, sprite);
     pd.name = "Paperdoll";
     pd.manager = manager;
     pd.linkedInv = null;
     pd.slotPositions = {};
-    pd.slotPositions[GEAR.slots.head] = VECTOR2.new(21,2);
-    pd.slotPositions[GEAR.slots.hand] = VECTOR2.new(2,21);
-    pd.slotPositions[GEAR.slots.offHand] = VECTOR2.new(40,21);
-    pd.slotPositions[GEAR.slots.torso] = VECTOR2.new(21,21);
-    pd.slotPositions[GEAR.slots.legs] = VECTOR2.new(21,40);
-    pd.slotPositions[GEAR.slots.feet] = VECTOR2.new(21,59);
-    pd.slotPositions[GEAR.slots.special1] = VECTOR2.new(67,13);
-    pd.slotPositions[GEAR.slots.special2] = VECTOR2.new(67,32);
-    pd.slotPositions[GEAR.slots.special3] = VECTOR2.new(67,51);
+    pd.slotPositions[GEAR.slots.head] = new Vector2(21,2);
+    pd.slotPositions[GEAR.slots.hand] = new Vector2(2,21);
+    pd.slotPositions[GEAR.slots.offHand] = new Vector2(40,21);
+    pd.slotPositions[GEAR.slots.torso] = new Vector2(21,21);
+    pd.slotPositions[GEAR.slots.legs] = new Vector2(21,40);
+    pd.slotPositions[GEAR.slots.feet] = new Vector2(21,59);
+    pd.slotPositions[GEAR.slots.special1] = new Vector2(67,13);
+    pd.slotPositions[GEAR.slots.special2] = new Vector2(67,32);
+    pd.slotPositions[GEAR.slots.special3] = new Vector2(67,51);
     pd.slotIndexToName = function(slotIndex){
         if(slotIndex < 0){
             return null;
@@ -113,7 +113,7 @@ UI.COMPONENTS.PaperDoll.new = function(manager){
         }
         let slotOffset = pd.slotPositions[slot];
         let pos = pd.rect.position.add(slotOffset);
-        let size = VECTOR2.new(16,16);
+        let size = new Vector2(16,16);
         return SHAPES.RECT.new(pos, size)
     };
     pd.getHoveredItem = function(){

@@ -71,14 +71,14 @@ INPUT.activeKeyPresses = {};
 
 INPUT.getMousePosition = function(){
   if(INPUT._mousePos){
-    return VECTOR2.new(INPUT._mousePos.x, INPUT._mousePos.y);  
+    return new Vector2(INPUT._mousePos.x, INPUT._mousePos.y);  
   }
   return null;
 };
 
 INPUT.getDownScaledMousePosition = function(){
   if(INPUT._mousePos){
-    return VECTOR2.new(GRAPHICS.downScale(INPUT._mousePos.x), GRAPHICS.downScale(INPUT._mousePos.y));
+    return new Vector2(GRAPHICS.downScale(INPUT._mousePos.x), GRAPHICS.downScale(INPUT._mousePos.y));
   }
   return null;
 };
@@ -146,7 +146,7 @@ INPUT.onMouseUp = function(evt){
 
 INPUT.onMouseMove = function(evt){
   var rect = GRAPHICS.getCanvas().getBoundingClientRect();
-  INPUT._mousePos = VECTOR2.new(evt.clientX - rect.left, evt.clientY - rect.top);
+  INPUT._mousePos = new Vector2(evt.clientX - rect.left, evt.clientY - rect.top);
 };
 
 INPUT.onMouseOut = function(evt){};

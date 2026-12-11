@@ -22,7 +22,7 @@ SESSION.DebugSession = function(){
     let s = SESSION.Session.new();
     s.overworld = UTILITY.Grid.new(1, 1024);
     s.addOverworldCell(LEVEL.Generate.DebugLevel());
-    s.activeLevel = s.getOverworldCell(VECTOR2.new(0, 0));
+    s.activeLevel = s.getOverworldCell(new Vector2(0, 0));
     s.linkDoors();
     s.playerData.player = ACTORFACTORY.PlayerOne();
     s.time = TIME.TimeController.new();

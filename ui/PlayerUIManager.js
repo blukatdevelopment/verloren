@@ -175,7 +175,7 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
             return;
         }
         let pos = INPUT.getDownScaledMousePosition();
-        let size = VECTOR2.new(item.sprite.sheet.cellResolutionX, item.sprite.sheet.cellResolutionY);
+        let size = new Vector2(item.sprite.sheet.cellResolutionX, item.sprite.sheet.cellResolutionY);
         //pos.x += size.x/2;
         //pos.y += size.y/2;
         SPRITES.renderSprite(pos.x, pos.y, item.sprite.index, item.sprite.sheet, DISPLAY_MODES.static);

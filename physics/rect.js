@@ -5,19 +5,19 @@ SHAPES.RECT.new = function(position, size){
         size: size
     };
     rect.center = function(){
-        return VECTOR2.new(
+        return new Vector2(
             rect.position.x + rect.size.x/2,
             rect.position.y + rect.size.y/2
         );
     };
     rect.extents = function(){
-        return VECTOR2.new(
+        return new Vector2(
             rect.position.x+rect.size.x,
             rect.position.y+rect.size.y
         );
     };
     rect.topRight = function(){
-        return VECTOR2.new(
+        return new Vector2(
             rect.position.x+rect.size.x,
             rect.position.y
         );
@@ -29,7 +29,7 @@ SHAPES.RECT.new = function(position, size){
         return rect.extents();
     };
     rect.bottomLeft = function(){
-        return VECTOR2.new(
+        return new Vector2(
             rect.position.x,
             rect.position.y+rect.size.y
         );
@@ -96,8 +96,8 @@ SHAPES.RECT.new = function(position, size){
         return true;
     };
     rect.recenter = function(point){
-        let halfSize = VECTOR2.new(rect.size.x/2, rect.size.y/2);
-        rect.position = VECTOR2.new(point.x-halfSize.x, point.y-halfSize.y);
+        let halfSize = new Vector2(rect.size.x/2, rect.size.y/2);
+        rect.position = new Vector2(point.x-halfSize.x, point.y-halfSize.y);
     };
     rect.whatSidesIsPointOn = function(point){
         let center = rect.center();

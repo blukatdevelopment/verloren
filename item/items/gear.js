@@ -11,7 +11,7 @@ ITEMS.Gear.Properties = ["effects", "slots", "attacks", "primaryUse", "secondary
         "durability", "inventory", "primaryUse", "secondaryUse", "tags"];
 
 ITEMS.Gear.new = function(){
-    let g = ITEMS.BaseItem.new();
+    let g = new BaseItem();
     g.type = ITEMS.Types.Gear;
     g.gearType = null;
     g.effects = [];

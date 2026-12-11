@@ -1,6 +1,6 @@
 ITEMS.Food = {};
 ITEMS.Food.new = function(){
-    let f = ITEMS.BaseItem.new();
+    let f = new BaseItem();
     f.type = ITEMS.Types.Food;
     f.effects = [];
     f.use = function(actor){

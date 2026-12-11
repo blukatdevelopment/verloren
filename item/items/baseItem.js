@@ -6,61 +6,62 @@ ITEMS.BaseItem.Properties = [
     "name", "sprite", "quantity", "stackSize", "durability",
     "description", "durabilityMax", "getCrop", "tags", "use"
 ];
-ITEMS.BaseItem.new = function(){
-    let item = {
-        type: ITEMS.Types.Base,
-        name: "",
-        description: "",
-        sprite: null,
-        quantity: 1,
-        stackSize: 1, // Leave 1 to disable stacking
-        durability: 0,
-        durabilityMax: 0, // Leave 0 for infinite durability
-        inventory: null, // The inventory this item is inside
-        tags: null
-    };
-    // quantity left in this stack
-    item.stackSpace = function(){
-        if(item.stackSize == 0 || item.quantity == item.stackSize){
+function BaseItem(){
+    this.type = ITEMS.Types.Base;
+    this.name = "";
+    this.description = "";
+    this.sprite = null;
+    this.quantity = 1;
+    this.stackSize = 1; // Leave 1 to disable stacking
+    this.durability = 0;
+    this.durabilityMax = 0; // Leave 0 for infinite durability
+    this.inventory = null; // The inventory this item is inside
+    this.tags = null;
+};
+
+const BaseItemPrototype = {
+    stackSpace(){
+        if(this.stackSize == 0 || this.quantity == this.stackSize){
             return 0;
         }
         else{
-            return item.stackSize - item.quantity;
+            return this.stackSize - this.quantity;
         }
-    };
-    item.stack = function(quantity){
-        let space = item.stackSize - item.quantity;
+    },
+    stack(quantity){
+        let space = this.stackSize - this.quantity;
         let quantityStored = space;
         if(space > quantity){
             quantityStored = quantity;
         }
         let overflow = quantity - quantityStored;
-        item.quantity += quantityStored;
+        this.quantity += quantityStored;
         return overflow;
-    };
-    item.use = function(actor){};
-    item.clone = function(){
-        let clone = ITEMS.BaseItem.new();
+    },
+    use(actor){},
+    clone(){
+        let clone = new BaseItem();
         for(let property of ITEMS.BaseItem.Properties){
-            clone[property] = item[property];
+            clone[property] = this[property];
         }
         return clone;
-    };
-    item.toString = function(){
-        let ret = item.name;
-        if(item.stackSize > 0){
-            ret += "(" + item.quantity + "/" + item.stackSize + ")";
+    },
+    toString(){
+        let ret = this.name;
+        if(this.stackSize > 0){
+            ret += "(" + this.quantity + "/" + this.stackSize + ")";
         }
         else{
-            ret += "(" + item.quantity + ")"
+            ret += "(" + this.quantity + ")"
         }
         return ret;
-    };
-    return item;
+    }
 };
 
+Object.assign(BaseItem.prototype, BaseItemPrototype);
+
 ITEMS.loadBaseItem = function(config){
-    let item = ITEMS.BaseItem.new();
+    let item = new BaseItem();
     item.name = config.name;
     item.description = config.description;
     item.sprite = config.sprite;

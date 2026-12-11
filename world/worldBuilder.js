@@ -16,6 +16,7 @@ WORLD.Builder.new = function(){
 		session: SESSION.Session.new(),
 		progress: 0,
 		process: WORLD.Builder.Processes.NotStarted,
+		task: WORLD.Builder.Processes.NotStarted,
 		terrainGrid: null
 	};
 	b.isDone = false;
@@ -42,7 +43,7 @@ WORLD.Builder.new = function(){
 		}
 	};
 	b.loadingLabel = function(){
-		return b.process + ": " + b.progress + "%";
+		return b.task + ": " + b.progress + "%";
 	};
 	return b;
 };
@@ -53,7 +54,7 @@ WORLD.Builder.WorldGrid = function(parent){
 		session: parent.session
 	};
 	wg.buildStep = function(){
-		let worldSize = 5;
+		let worldSize = 10;
 		let cellSize = 1024;
 		let grid = UTILITY.Grid.new(worldSize, cellSize);
 		let terrain = WORLD.Terrain.new();
@@ -111,6 +112,7 @@ WORLD.Builder.Cells = function(parent){
 		ec.exterior.coords = coords;
 		ec.session.addOverworldCell(ec.exterior);
 		ec.doors = ec.exterior.getDoors();
+		ec.parent.task = "Generating overworld cells."
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};
 	ec.getGenByTerrain = function(terrain){
@@ -129,6 +131,7 @@ WORLD.Builder.Cells = function(parent){
 	ec.setup = function(){
 		ec.coordsList = ec.parent.terrainGrid.getCoordsList();
 		ec.worldSize = ec.coordsList.length;
+		ec.parent.worldSize = ec.worldSize;
 		console.log("Generating an overworld with " + ec.worldSize + " cells.");
 		ec.i = 0;
 		ec.isSetup = true;
@@ -151,6 +154,8 @@ WORLD.Builder.Finish = function(parent){
 			return;
 		}
 		if(!ic.adjacencyDoorsAdded){
+			ic.parent.task = "Adding overworld cell edges.";
+			ic.parent.progress = Math.trunc((ic.parent.worldSize-ic.coordsList.length)/ic.parent.worldSize * 100);
 			// Work in batches, because this is light work
 			for(let i = 0; i < 50; i++){
 				if(ic.coordsList.length > 0){
@@ -168,6 +173,8 @@ WORLD.Builder.Finish = function(parent){
 		}
 
 		if(!ic.cellsConnected){
+			ic.parent.task = "Connecting overworld cells.";
+			ic.parent.progress = Math.trunc((ic.parent.worldSize-ic.coordsList.length)/ic.parent.worldSize * 100);
 			for(let i = 0; i < 50; i++){
 				if(ic.coordsList.length > 0){
 					let coords = ic.coordsList.shift();

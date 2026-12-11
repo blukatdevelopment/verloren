@@ -27,13 +27,13 @@ SPRITES.SpriteRenderer.new = function(sprite, position){
   };
   sr.getRect = function(){
     if(sr.sprite == null){
-      return SHAPES.RECT.new(new Vector2(0,0), new Vector2(0,0));
+      return new Rect(new Vector2(0,0), new Vector2(0,0));
     }
     let position = new Vector2(0,0);
     if(sr.parent){
       position = sr.parent.position;
     }
-    return SHAPES.RECT.new(
+    return new Rect(
       position,
       new Vector2(sr.sprite.sheet.cellResolutionX,sr.sprite.sheet.cellResolutionY)
     );

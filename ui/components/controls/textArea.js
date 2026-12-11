@@ -29,7 +29,7 @@ UI.COMPONENTS.TextArea.new = function(_rect, _text, _textSize){
         let origin = ta.rect.position;
         console.log("rowCount: " + rowCount);
         for(let i = 0; i < rowCount; i++){
-            let rect = SHAPES.RECT.new(origin.clone(), new Vector2(ta.rect.size.x, ta.textHeight));
+            let rect = new Rect(origin.clone(), new Vector2(ta.rect.size.x, ta.textHeight));
             rect.position.y += (i * ta.textHeight);
             rect.position.y += (i * ta.spacing);
             ta.rows.push(UI.COMPONENTS.TextLabel.new(rect, "", null, null));

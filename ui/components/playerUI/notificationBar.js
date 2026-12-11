@@ -3,7 +3,7 @@
 ##############################################################################*/
 UI.COMPONENTS.NotificationBar = {};
 UI.COMPONENTS.NotificationBar.new = function(){
-    let nbRect = SHAPES.RECT.new(
+    let nbRect = new Rect(
         new Vector2(0, 0),
         new Vector2(40, 40)
     );

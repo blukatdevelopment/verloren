@@ -6,7 +6,7 @@ SCENE.SCENES.NewGame = function(){
     ng.name = SCENES.newGame;
     ng.builder = WORLD.Builder.new();
     ng.loadingLabel = UI.COMPONENTS.TextLabel.new(
-        SHAPES.RECT.new(new Vector2(200,200), new Vector2(200,200)),
+        new Rect(new Vector2(200,200), new Vector2(200,200)),
         "Generating World",
         null,
         null

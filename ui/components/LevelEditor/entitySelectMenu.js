@@ -5,11 +5,11 @@ UI.COMPONENTS.EntitySelectMenu = {};
 UI.COMPONENTS.EntitySelectMenu.new = function(parent){
     let esm = {
         parent: parent,
-        rect: SHAPES.RECT.new(new Vector2(320, 280), new Vector2(80, 100))
+        rect: new Rect(new Vector2(320, 280), new Vector2(80, 100))
     };
     esm.panel = UI.COMPONENTS.Panel.new(esm.rect);
     esm.placeButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(esm.rect.position.x, esm.rect.position.y+80),
             new Vector2(80,20)
         ),
@@ -18,7 +18,7 @@ UI.COMPONENTS.EntitySelectMenu.new = function(parent){
     );
     let options = ENTITYFACTORY.getEntityNames();
     esm.select = UI.COMPONENTS.ScrollSelect.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(esm.rect.position.x, esm.rect.position.y),
             new Vector2(80,60)
         ),

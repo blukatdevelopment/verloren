@@ -2,7 +2,7 @@
 # Displays up to three foods the player has eaten
 ##############################################################################*/
 UI.COMPONENTS.FoodBar.new = function(manager){
-    let nbRect = SHAPES.RECT.new(
+    let nbRect = new Rect(
         new Vector2(0, 336),
         new Vector2(48, 64)
     );

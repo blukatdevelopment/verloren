@@ -5,7 +5,7 @@ PHYSICS.BoxCollider.new = function(){
         parent: null,
         rigid: true,
         // rect is relative to parent entity
-        rect: SHAPES.RECT.new(new Vector2(0, 0), new Vector2(0, 0)),
+        rect: new Rect(new Vector2(0, 0), new Vector2(0, 0)),
         controller: null
     };
     // Account for parent position
@@ -16,7 +16,7 @@ PHYSICS.BoxCollider.new = function(){
             pos = new Vector2(ppos.x+pos.x, ppos.y+pos.y);
         }
         let size = bc.rect.size;
-        let rect = SHAPES.RECT.new(pos, size);
+        let rect = new Rect(pos, size);
         return rect;
     };
     bc.contains = function(point){

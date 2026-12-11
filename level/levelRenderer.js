@@ -54,7 +54,7 @@ LEVEL.Renderer.new = function(){
         let levelSize = SETTINGS.DefaultLevelTileSize * SETTINGS.DefaultLevelSize;
         lr.lighting.setDarkness(data.darkness);
         
-        lr.levelRect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(levelSize, levelSize));
+        lr.levelRect = new Rect(new Vector2(0,0), new Vector2(levelSize, levelSize));
         if(data.levelRect){
             lr.levelRect = data.levelRect;
         }

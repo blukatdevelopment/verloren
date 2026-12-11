@@ -8,7 +8,7 @@ ENTITYFACTORY.Bush = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.Bush,
         SPRITES.static.scenery64.bush,
-        SHAPES.RECT.new(new Vector2(0, 56), new Vector2(64, 8))
+        new Rect(new Vector2(0, 56), new Vector2(64, 8))
     );
     ent.isUpdateNeeded = false;
     return ent;
@@ -19,7 +19,7 @@ ENTITYFACTORY.BerryBush = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.BerryBush,
         SPRITES.static.scenery64.berryBush,
-        SHAPES.RECT.new(new Vector2(0, 56), new Vector2(64, 8))
+        new Rect(new Vector2(0, 56), new Vector2(64, 8))
     );
     
     ent.harvestable = true;
@@ -35,7 +35,7 @@ ENTITYFACTORY.BirchTree = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.BirchTree,
         SPRITES.static.scenery64.tree,
-        SHAPES.RECT.new(new Vector2(24,56), new Vector2(8,8)) 
+        new Rect(new Vector2(24,56), new Vector2(8,8)) 
     );
     
     ent.breakable = true;
@@ -58,7 +58,7 @@ ENTITYFACTORY.SlimePit = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.SlimePit,
         SPRITES.static.scenery64.slimepit,
-        SHAPES.RECT.new(new Vector2(24,24), new Vector2(8,8))
+        new Rect(new Vector2(24,24), new Vector2(8,8))
     );
     return ent;
 };
@@ -69,7 +69,7 @@ ENTITYFACTORY.Boulder = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.Boulder,
         SPRITES.static.scenery64.boulder,
-        SHAPES.RECT.new(new Vector2(0,0), new Vector2(64,64)) 
+        new Rect(new Vector2(0,0), new Vector2(64,64)) 
     );
 
     // Make breakable
@@ -95,7 +95,7 @@ ENTITYFACTORY.Grass = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.Grass,
         SPRITES.static.items.Grass,
-        SHAPES.RECT.new(new Vector2(0,0), new Vector2(16,16)) 
+        new Rect(new Vector2(0,0), new Vector2(16,16)) 
     );
     ent.collider.rigid = false;
 
@@ -114,7 +114,7 @@ ENTITY.ENTITIES.GrassBed = "GrassBed";
 ENTITYFACTORY.GrassBed = function(){
     let ent = ENTITY.baseEntity.new();
     ent.renderer.sprite = SPRITES.static.assets32.GrassBed;
-    ent.collider.rect = SHAPES.RECT.new(
+    ent.collider.rect = new Rect(
         new Vector2(0,0),
         new Vector2(32,32)
     );

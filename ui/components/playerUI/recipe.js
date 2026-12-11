@@ -10,7 +10,7 @@ UI.COMPONENTS.Recipe.new = function(parent, recipe){
 
     };
     r.craftButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(new Vector2(0,0), new Vector2(20, 20)),
+        new Rect(new Vector2(0,0), new Vector2(20, 20)),
         "Craft",
         () => { r.craft(); }
     );

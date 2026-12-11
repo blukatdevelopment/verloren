@@ -6,7 +6,7 @@ SCENE.SCENES.Start = function(){
     st.name = SCENES.startScreen;
     st.setup = false;
     st.versionLabel = UI.COMPONENTS.TextLabel.new(
-       SHAPES.RECT.new(
+       new Rect(
             new Vector2(10,10),
             new Vector2(40,20)
        ),
@@ -15,7 +15,7 @@ SCENE.SCENES.Start = function(){
        null
     );
     st.title = UI.COMPONENTS.TextLabel.new(
-       SHAPES.RECT.new(
+       new Rect(
             new Vector2(150,100),
             new Vector2(100,20)
        ),
@@ -25,7 +25,7 @@ SCENE.SCENES.Start = function(){
     );
     st.title.textSize = 30;
     st.playButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(180,180),
             new Vector2(40,20)
         ),
@@ -33,7 +33,7 @@ SCENE.SCENES.Start = function(){
         () => { SCENE.setActiveScene(SCENE.SCENES.NewGame()); }
     );
     st.editButton = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(180,200),
             new Vector2(40,20)
         ),

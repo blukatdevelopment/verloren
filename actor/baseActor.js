@@ -37,7 +37,7 @@ ACTOR.new = function(){
     }
   };
   atr.emitLight = function(radius){
-    let rect = SHAPES.RECT.new(
+    let rect = new Rect(
       new Vector2(0,0),
       new Vector2(radius*2, radius*2)
     );
@@ -216,7 +216,7 @@ ACTOR.new = function(){
   atr.attackHitscan = function(atk){
 
     let dest = atr.centeredPosition().move(atr.direction, atr.size);
-    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(atr.size, atr.size));
+    let rect = new Rect(new Vector2(0,0), new Vector2(atr.size, atr.size));
     rect.recenter(dest);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -227,7 +227,7 @@ ACTOR.new = function(){
   };
   atr.interact = function(){
     let dest = atr.centeredPosition().move(atr.direction, atr.size);
-    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(atr.size, atr.size));
+    let rect = new Rect(new Vector2(0,0), new Vector2(atr.size, atr.size));
     rect.recenter(dest);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -237,7 +237,7 @@ ACTOR.new = function(){
   };
   atr.interactAtPoint = function(point){
     let halfSize = atr.size/2;
-    let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(halfSize, halfSize));
+    let rect = new Rect(new Vector2(0,0), new Vector2(halfSize, halfSize));
     rect.recenter(point);
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
@@ -319,7 +319,7 @@ ACTOR.new = function(){
     return atr.stats.getActiveFoods();
   };
   atr.getSpriteRect = function(){
-    return SHAPES.RECT.new(
+    return new Rect(
       atr.position,
       atr.animator.getSize()
     );
@@ -475,7 +475,7 @@ ACTOR.new = function(){
   };
   atr.getPassivePickupStacks = function(){
     let pickupRange = 32;
-    let rect = SHAPES.RECT.new(
+    let rect = new Rect(
       atr.centeredPosition(), 
       new Vector2(pickupRange, pickupRange)
     );

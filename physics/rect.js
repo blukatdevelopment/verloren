@@ -1,88 +1,88 @@
-SHAPES.RECT = {};
-SHAPES.RECT.new = function(position, size){
-    let rect = {
-        position: position, // Top left corner
-        size: size
-    };
-    rect.center = function(){
+function Rect(position, size){
+    this.position = position;
+    this.size = size;
+};
+
+const RectPrototype = {
+    center(){
         return new Vector2(
-            rect.position.x + rect.size.x/2,
-            rect.position.y + rect.size.y/2
+            this.position.x + this.size.x/2,
+            this.position.y + this.size.y/2
         );
-    };
-    rect.extents = function(){
+    },
+    extents(){
         return new Vector2(
-            rect.position.x+rect.size.x,
-            rect.position.y+rect.size.y
+            this.position.x+this.size.x,
+            this.position.y+this.size.y
         );
-    };
-    rect.topRight = function(){
+    },
+    topRight(){
         return new Vector2(
-            rect.position.x+rect.size.x,
-            rect.position.y
+            this.position.x+this.size.x,
+            this.position.y
         );
-    };
-    rect.topLeft = function(){
-        return rect.position;
-    };
-    rect.bottomRight = function(){
-        return rect.extents();
-    };
-    rect.bottomLeft = function(){
+    },
+    topLeft(){
+        return this.position;
+    },
+    bottomRight(){
+        return this.extents();
+    },
+    bottomLeft(){
         return new Vector2(
-            rect.position.x,
-            rect.position.y+rect.size.y
+            this.position.x,
+            this.position.y+this.size.y
         );
-    };
-    rect.rightEdge = function(){
-        return SHAPES.Line.new(rect.topRight(), rect.bottomRight());
-    };
-    rect.leftEdge = function(){
-        return SHAPES.Line.new(rect.topLeft(), rect.bottomLeft());
-    };
-    rect.topEdge = function(){
-        return SHAPES.Line.new(rect.topLeft(), rect.topRight());
-    };
-    rect.bottomEdge = function(){
-        return SHAPES.Line.new(rect.bottomLeft(), rect.bottomRight());
-    };
-    rect.getEdges = function(){
+    },
+    rightEdge(){
+        return SHAPES.Line.new(this.topRight(), this.bottomRight());
+    },
+    leftEdge(){
+        return SHAPES.Line.new(this.topLeft(), this.bottomLeft());
+    },
+    topEdge(){
+        return SHAPES.Line.new(this.topLeft(), this.topRight());
+    },
+    bottomEdge(){
+        return SHAPES.Line.new(this.bottomLeft(), this.bottomRight());
+    },
+    getEdges(){
         let edges = [];
-        edges.push(rect.rightEdge());
-        edges.push(rect.leftEdge());
-        edges.push(rect.topEdge());
-        edges.push(rect.bottomEdge());
+        edges.push(this.rightEdge());
+        edges.push(this.leftEdge());
+        edges.push(this.topEdge());
+        edges.push(this.bottomEdge());
         return edges;
-    };
+    },
     // Returns polygonal points
-    rect.getPoints = function(){
+    getPoints(){
         let points = [
-            rect.topLeft(),
-            rect.topRight(),
-            rect.bottomLeft(),
-            rect.bottomRight()
+            this.topLeft(),
+            this.topRight(),
+            this.bottomLeft(),
+            this.bottomRight()
         ];
         return points;
-    };
-    rect.contains = function(point){
-        let tl = rect.topLeft();
-        let br = rect.bottomRight();
+    },
+    contains(point){
+        let tl = this.topLeft();
+        let br = this.bottomRight();
         if(point.x >= tl.x && point.x <= br.x){
             if(point.y >= tl.y  && point.y <= br.y){
                 return true;
             }
         }
         return false;
-    };
-    rect.isInside = function(otherRect){
-        return otherRect.contains(rect.topLeft()) &&
-            otherRect.contains(rect.topRight()) &&
-            otherRect.contains(rect.bottomLeft()) &&
-            otherRect.contains(rect.bottomRight());
-    };
-    rect.overlaps = function(otherRect){
-        let tl1 = rect.topLeft();
-        let br1 = rect.bottomRight();
+    },
+    isInside(otherRect){
+        return otherRect.contains(this.topLeft()) &&
+            otherRect.contains(this.topRight()) &&
+            otherRect.contains(this.bottomLeft()) &&
+            otherRect.contains(this.bottomRight());
+    },
+    overlaps(otherRect){
+        let tl1 = this.topLeft();
+        let br1 = this.bottomRight();
         let tl2 = otherRect.topLeft();
         let br2 = otherRect.bottomRight();
 
@@ -94,13 +94,13 @@ SHAPES.RECT.new = function(position, size){
             return false;
         }
         return true;
-    };
-    rect.recenter = function(point){
-        let halfSize = new Vector2(rect.size.x/2, rect.size.y/2);
-        rect.position = new Vector2(point.x-halfSize.x, point.y-halfSize.y);
-    };
-    rect.whatSidesIsPointOn = function(point){
-        let center = rect.center();
+    },
+    recenter(point){
+        let halfSize = new Vector2(this.size.x/2, this.size.y/2);
+        this.position = new Vector2(point.x-halfSize.x, point.y-halfSize.y);
+    },
+    whatSidesIsPointOn(point){
+        let center = this.center();
         let ret = [];
         if(point.x > center.x){
             ret.push(DIRECTIONS.east);
@@ -115,34 +115,34 @@ SHAPES.RECT.new = function(position, size){
             ret.push(DIRECTIONS.west);
         }
         return ret;
-    };
-    rect.moveToSide = function(otherRect, direction){
+    },
+    moveToSide(otherRect, direction){
       let orTopLeft = otherRect.topLeft();
       let orBottomRight = otherRect.bottomRight();
 
       if(direction == DIRECTIONS.north){
-        rect.position.y = orTopLeft.y - (rect.size.y + 1);
+        this.position.y = orTopLeft.y - (this.size.y + 1);
       }
       if(direction == DIRECTIONS.south){
-        rect.position.y = orTopLeft.y + 1;
+        this.position.y = orTopLeft.y + 1;
       }
       if(direction == DIRECTIONS.east){
-        rect.position.x = orBottomRight.x + 1;
+        this.position.x = orBottomRight.x + 1;
       }
       if(direction == DIRECTIONS.west){
-        rect.position.x = orTopLeft.x - (rect.size.x + 1);
+        this.position.x = orTopLeft.x - (this.size.x + 1);
       }
-    };
-    rect.toString = function(){
+    },
+    toString(){
         let ret = "Rect[";
-        ret += rect.position.toString();
-        ret += ", " + rect.size.toString();
+        ret += this.position.toString();
+        ret += ", " + this.size.toString();
         ret += "]";
         return ret;
-    };
-    rect.clone = function(){
-        return SHAPES.RECT.new(rect.position.clone(), rect.size.clone());
-    };
-
-    return rect;
+    },
+    clone(){
+        return new Rect(this.position.clone(), this.size.clone());
+    }
 };
+
+Object.assign(Rect.prototype, RectPrototype);

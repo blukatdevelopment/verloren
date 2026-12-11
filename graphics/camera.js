@@ -2,7 +2,7 @@
 GRAPHICS.Camera = {};
 GRAPHICS.Camera.new = function(position, size){
   let cam = {
-    rect: SHAPES.RECT.new(position, size)
+    rect: new Rect(position, size)
   };
   cam.move = function(destination, ignoreBounds){
     if(cam.rect.position.x == destination.x && cam.rect.position.y == destination.y){

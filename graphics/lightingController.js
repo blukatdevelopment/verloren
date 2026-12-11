@@ -7,7 +7,7 @@ GRAPHICS.LightingController.new = function(){
         lights: [],
         darkness: 0
     };
-    lm.rect = SHAPES.RECT.new(
+    lm.rect = new Rect(
         new Vector2(SETTINGS.viewportMin, SETTINGS.viewportMin),
         new Vector2(SETTINGS.viewportMax, SETTINGS.viewportMax)
     );

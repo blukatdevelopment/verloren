@@ -9,13 +9,13 @@ UI.COMPONENTS.LinearDialogue.new = function(_messages){
         index: 0
     };
     ld.panel = UI.COMPONENTS.Panel.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(100,100),
             new Vector2(200,200)
         )
     );
     ld.textArea = UI.COMPONENTS.TextArea.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(105, 105),
             new Vector2(190, 140)
         ),
@@ -26,7 +26,7 @@ UI.COMPONENTS.LinearDialogue.new = function(_messages){
         ld.textArea.setText(_messages[0]);
     }
     ld.button = UI.COMPONENTS.TextButton.new(
-        SHAPES.RECT.new(
+        new Rect(
             new Vector2(100, 250),
             new Vector2(200, 50)
         ),

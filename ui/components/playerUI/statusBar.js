@@ -3,7 +3,7 @@
 ##############################################################################*/
 UI.COMPONENTS.StatusBar = {};
 UI.COMPONENTS.StatusBar.new = function(manager){
-    let sbRect = SHAPES.RECT.new(
+    let sbRect = new Rect(
         new Vector2(320, 320),
         new Vector2(80, 80)
     );
@@ -13,15 +13,15 @@ UI.COMPONENTS.StatusBar.new = function(manager){
     sb.stats = null;
     sb.recentThreshold = 3;
     sb.blinkDuration = 250;
-    sb.healthRect = SHAPES.RECT.new(
+    sb.healthRect = new Rect(
         new Vector2(6, 6),
         new Vector2(20, 50)
     );
-    sb.energyRect = SHAPES.RECT.new(
+    sb.energyRect = new Rect(
         new Vector2(30, 6),
         new Vector2(20, 50)
     );
-    sb.magicRect = SHAPES.RECT.new(
+    sb.magicRect = new Rect(
         new Vector2(53, 6),
         new Vector2(21, 50)
     );

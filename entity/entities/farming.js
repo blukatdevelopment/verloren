@@ -7,7 +7,7 @@ ENTITYFACTORY.Plot = function(){
     let ent = ENTITY.Plot.new();
     ent.entityName = ENTITY.ENTITIES.Plot;
     ent.renderer.sprite = sprite;
-    ent.collider.rect = SHAPES.RECT.new(
+    ent.collider.rect = new Rect(
         new Vector2(0, 0),
         new Vector2(16, 16)
     );
@@ -23,7 +23,7 @@ ENTITYFACTORY.OatCrop = function(){
     let ent = ENTITY.Crop.new();
     ent.entityName = ENTITY.ENTITIES.OatCrop;
     ent.renderer.sprite = sprite;
-    ent.collider.rect = SHAPES.RECT.new(
+    ent.collider.rect = new Rect(
         new Vector2(0, 0),
         new Vector2(16, 16)
     );

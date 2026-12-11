@@ -6,7 +6,7 @@ ENTITYFACTORY.CaveExit = function(){
     let ent = ENTITY.Door.new("Overworld", false, DIRECTIONS.north);
     ent.entityName = ENTITY.ENTITIES.CaveExit;
     ent.renderer.sprite = SPRITES.static.cave64.caveExit;
-    ent.collider.rect = SHAPES.RECT.new(
+    ent.collider.rect = new Rect(
         new Vector2(0, 48),
         new Vector2(64, 16)
     );
@@ -22,7 +22,7 @@ ENTITYFACTORY.CaveEntrance = function(){
     let sprite = SPRITES.static.scenery64.caveEntrance;
      let ent = ENTITY.Door.new("Cave", true, DIRECTIONS.south);
      ent.renderer.sprite = sprite;
-     ent.collider.rect = SHAPES.RECT.new(
+     ent.collider.rect = new Rect(
          new Vector2(0, 48),
          new Vector2(64, 16)
      );
@@ -37,7 +37,7 @@ ENTITYFACTORY.CaveFloor = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveFloor,
         SPRITES.static.cave.Floor,
-        SHAPES.RECT.new(new Vector2(0, 0), new Vector2(256, 256))
+        new Rect(new Vector2(0, 0), new Vector2(256, 256))
     );
     ent.renderLayer = GRAPHICS.RenderLayers.Bottom;
     ent.collider.rigid = false;
@@ -49,7 +49,7 @@ ENTITYFACTORY.CaveWallNorth = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveWallNorth,
         SPRITES.static.cave.NWall,
-        SHAPES.RECT.new(new Vector2(0, 0), new Vector2(256, 16))
+        new Rect(new Vector2(0, 0), new Vector2(256, 16))
     );
     return ent;
 };
@@ -59,7 +59,7 @@ ENTITYFACTORY.CaveWallSouth = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveWallSouth,
         SPRITES.static.cave.SWall,
-        SHAPES.RECT.new( new Vector2(0, 240), new Vector2(256, 16))
+        new Rect( new Vector2(0, 240), new Vector2(256, 16))
     );
     return ent;
 };
@@ -69,7 +69,7 @@ ENTITYFACTORY.CaveWallEast = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveWallEast,
         SPRITES.static.cave.EWall,
-        SHAPES.RECT.new( new Vector2(240, 0), new Vector2(16, 256))
+        new Rect( new Vector2(240, 0), new Vector2(16, 256))
     );
     return ent;
 };
@@ -79,7 +79,7 @@ ENTITYFACTORY.CaveWallWest = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveWallWest,
         SPRITES.static.cave.WWall,
-        SHAPES.RECT.new( new Vector2(0, 0), new Vector2(16, 256))
+        new Rect( new Vector2(0, 0), new Vector2(16, 256))
     );
     return ent;
 };
@@ -90,7 +90,7 @@ ENTITYFACTORY.RockPile = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.RockPile,
         SPRITES.static.cave64.rockPile,
-        SHAPES.RECT.new( new Vector2(0, 0), new Vector2(64, 64))
+        new Rect( new Vector2(0, 0), new Vector2(64, 64))
     );
     return ent;
 };
@@ -100,7 +100,7 @@ ENTITYFACTORY.SpiderWeb = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.SpiderWeb,
         SPRITES.static.cave64.spiderWeb,
-        SHAPES.RECT.new( new Vector2(0, 0), new Vector2(64, 64))
+        new Rect( new Vector2(0, 0), new Vector2(64, 64))
     );
     return ent;
 };
@@ -110,7 +110,7 @@ ENTITYFACTORY.Crystals = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.Crystals,
         SPRITES.static.cave64.crystals,
-        SHAPES.RECT.new( new Vector2(0, 0), new Vector2(64, 64))
+        new Rect( new Vector2(0, 0), new Vector2(64, 64))
     );
     return ent;
 };
@@ -120,7 +120,7 @@ ENTITYFACTORY.Stalactites = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.Stalactites,
         SPRITES.static.cave64.stalactites,
-        SHAPES.RECT.new( new Vector2(0, 0), new Vector2(64, 64))
+        new Rect( new Vector2(0, 0), new Vector2(64, 64))
     );
     return ent;
 };
@@ -130,7 +130,7 @@ ENTITYFACTORY.CaveBoulder = function(){
     let ent = ENTITY.baseEntity.new2(
         ENTITY.ENTITIES.CaveBoulder,
         SPRITES.static.cave64.boulder,
-        SHAPES.RECT.new(new Vector2(0,0), new Vector2(64,64)) 
+        new Rect(new Vector2(0,0), new Vector2(64,64)) 
     );
 
     ent.breakable = true;

@@ -3,7 +3,7 @@
 ##############################################################################*/
 UI.COMPONENTS.PaperDoll = {};
 UI.COMPONENTS.PaperDoll.new = function(manager){
-    let rect = SHAPES.RECT.new(new Vector2(123, 246), new Vector2(89, 80));
+    let rect = new Rect(new Vector2(123, 246), new Vector2(89, 80));
     let sprite = SPRITES.static.paperdoll.paperdoll;
     let pd = UI.COMPONENTS.BaseComponent.new(rect, sprite);
     pd.name = "Paperdoll";
@@ -114,7 +114,7 @@ UI.COMPONENTS.PaperDoll.new = function(manager){
         let slotOffset = pd.slotPositions[slot];
         let pos = pd.rect.position.add(slotOffset);
         let size = new Vector2(16,16);
-        return SHAPES.RECT.new(pos, size)
+        return new Rect(pos, size)
     };
     pd.getHoveredItem = function(){
         let slot = pd.getHoveredSlotName();

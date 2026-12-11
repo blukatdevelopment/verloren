@@ -77,7 +77,7 @@ LEVEL.Editor.EditorInputController.new = function(parent){
         let worldPoint = GRAPHICS.getWorldCursor();
         //ic.parent.tooltip = worldPoint.toString();
         let size = 10;
-        let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(size, size));
+        let rect = new Rect(new Vector2(0,0), new Vector2(size, size));
         rect.recenter(worldPoint);
         
         let colliders = ic.parent.physics.rectHitScan([], rect);

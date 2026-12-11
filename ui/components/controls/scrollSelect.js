@@ -17,7 +17,7 @@ UI.COMPONENTS.ScrollSelect.new = function(rect, options, displayCount){
         let buttonX = ss.rect.position.x + 72;
         let topY = ss.rect.position.y;
         ss.upButton = UI.COMPONENTS.SpriteButton.new(
-            SHAPES.RECT.new(
+            new Rect(
                 new Vector2(buttonX, topY),
                 new Vector2(8,8)
             ),
@@ -27,7 +27,7 @@ UI.COMPONENTS.ScrollSelect.new = function(rect, options, displayCount){
         );
         let bottomY = ss.rect.position.y + ss.rect.size.y;
         ss.downButton = UI.COMPONENTS.SpriteButton.new(
-            SHAPES.RECT.new(
+            new Rect(
                 new Vector2(buttonX, bottomY),
                 new Vector2(8,8)
             ),
@@ -52,7 +52,7 @@ UI.COMPONENTS.ScrollSelect.new = function(rect, options, displayCount){
         ss.labels = [];
         for(let i = 0; i < ss.options.length; i++){
             let option = ss.options[i];
-            let rect = SHAPES.RECT.new(new Vector2(0,0), new Vector2(ss.rect.size.x-ss.textHeight, ss.textHeight));
+            let rect = new Rect(new Vector2(0,0), new Vector2(ss.rect.size.x-ss.textHeight, ss.textHeight));
             let label = UI.COMPONENTS.TextLabel.new(
                 rect,
                 option,

@@ -5,7 +5,7 @@ UI.COMPONENTS.CraftingMenu = {};
 UI.COMPONENTS.CraftingMenu.new = function(manager){
     let cm = {};
     cm.init = function(){
-        cm.rect = SHAPES.RECT.new(
+        cm.rect = new Rect(
             new Vector2(123,128),
             new Vector2(155,200)
         );
@@ -13,7 +13,7 @@ UI.COMPONENTS.CraftingMenu.new = function(manager){
         cm.refreshRecipes();
         cm.panel = UI.COMPONENTS.Panel.new(cm.rect);
         cm.nextButton = UI.COMPONENTS.TextButton.new(
-            SHAPES.RECT.new(
+            new Rect(
                 new Vector2(278, 288),
                 new Vector2(41,20)
             ),
@@ -21,7 +21,7 @@ UI.COMPONENTS.CraftingMenu.new = function(manager){
             () => { cm.page.nextPage(); }
         );
         cm.prevButton = UI.COMPONENTS.TextButton.new(
-            SHAPES.RECT.new(
+            new Rect(
                 new Vector2(278, 308),
                 new Vector2(41,20)
             ),

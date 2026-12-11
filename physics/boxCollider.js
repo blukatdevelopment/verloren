@@ -1,71 +1,69 @@
 // Assuming only box colliders will exist.
-PHYSICS.BoxCollider = {};
-PHYSICS.BoxCollider.new = function(){
-    let bc = {
-        parent: null,
-        rigid: true,
-        // rect is relative to parent entity
-        rect: new Rect(new Vector2(0, 0), new Vector2(0, 0)),
-        controller: null
-    };
-    // Account for parent position
-    bc.absoluteRect = function(){
-        let pos = bc.rect.position;
-        if(bc.parent){
-            let ppos = bc.parent.getPosition();
+function BoxCollider(){
+    this.parent = null;
+    this.rigid = true;
+    this.rect = new Rect(new Vector2(0, 0), new Vector2(0, 0));
+    this.controller = null;
+};
+
+const BoxColliderPrototype = {
+    absoluteRect(){
+        let pos = this.rect.position;
+        if(this.parent){
+            let ppos = this.parent.getPosition();
             pos = new Vector2(ppos.x+pos.x, ppos.y+pos.y);
         }
-        let size = bc.rect.size;
+        let size = this.rect.size;
         let rect = new Rect(pos, size);
         return rect;
-    };
-    bc.contains = function(point){
-        let rect = bc.absoluteRect();
+    },
+    contains(point){
+        let rect = this.absoluteRect();
         return rect.contains(point);
-    };
-    bc.isInside = function(otherRect){
-        let rect = bc.absoluteRect();
+    },
+    isInside(otherRect){
+        let rect = this.absoluteRect();
         return rect.isInside(otherRect);
-    };
+    },
     // Assumes another box collider
-    bc.overlaps = function(otherCollider){
-        let rect = bc.absoluteRect();
+    overlaps(otherCollider){
+        let rect = this.absoluteRect();
         let otherRect = otherCollider.absoluteRect();
         return otherRect.overlaps(rect);    
-    };
+    },
     // Check if collider would remain within the level if moved
-    bc.boundsCheck = function(destination){
-        let rect = bc.rect.clone();
-        rect.position = destination.add(bc.rect.position);
+    boundsCheck(destination){
+        let rect = this.rect.clone();
+        rect.position = destination.add(this.rect.position);
         return SCENE.boundsCheck(rect);
-    };
+    },
     // Makes one check, assuming distance is less than scale
-    bc.moveAndCollideShort = function(destination, suppressCollisionEvents, _excludeList){
-        if(bc.controller == null || bc.parent == null){
-            UTILITY.log("BoxCollider.moveAndCollide()", "BoxCollider not assigned to physics controller.", { controller: bc.controller == null, parent: bc.parent == null});
+    moveAndCollideShort(destination, suppressCollisionEvents, _excludeList){
+        if(this.controller == null || this.parent == null){
+            UTILITY.log("BoxCollider.moveAndCollide()", "BoxCollider not assigned to physics controller.", { controller: this.controller == null, parent: this.parent == null});
             return null;
         }
-        if(!bc.boundsCheck(destination)){
+        if(!this.boundsCheck(destination)){
             // Don't move out of bounds.
             return null;
         }
-        let previous = bc.parent.getPosition();
-        bc.parent.setPosition(new Vector2(destination.x, destination.y));
+        let previous = this.parent.getPosition();
+        this.parent.setPosition(new Vector2(destination.x, destination.y));
         let excludeList = [];
         if(_excludeList != null && _excludeList.length > 0){
             excludeList.push(..._excludeList);
         }
-        excludeList.push(bc.parent.getEntityId());
-        let ret = bc.controller.checkForCollision(excludeList, bc);
+        excludeList.push(this.parent.getEntityId());
+        let ret = this.controller.checkForCollision(excludeList, this);
         if(ret){
             if(ret.second.rigid){
                 //revert upon collision with rigid collider
-                bc.parent.setPosition(previous);
+                this.parent.setPosition(previous);
                 
             }
             if(suppressCollisionEvents == null || !suppressCollisionEvents){
                 // Emit collision events
-                bc.parent.onCollide(ret);
+                this.parent.onCollide(ret);
                 if(ret.second && ret.second.parent){
                     ret.second.parent.onCollide(ret);
                 }
@@ -73,21 +71,22 @@ PHYSICS.BoxCollider.new = function(){
             return ret;
         }
         return null;
-    };
-    bc.resize = function(updatedSize){
-        bc.rect.size = updatedSize.clone();
-    };
-    bc.reposition = function(updatedPosition){
-        bc.rect.position = updatedPosition.clone();
-    };
-    bc.toString = function(){
+    },
+    resize(updatedSize){
+        this.rect.size = updatedSize.clone();
+    },
+    reposition(updatedPosition){
+        this.rect.position = updatedPosition.clone();
+    },
+    toString(){
         let parent = "null";
-        if(bc.parent){
-            parent = bc.parent.getName();
+        if(this.parent){
+            parent = this.parent.getName();
         }
         let ret = "BoxCollider[Parent: " + parent;
-        ret += ", " + bc.absoluteRect().toString() + "]";
+        ret += ", " + this.absoluteRect().toString() + "]";
         return ret;
-    };
-    return bc;
+    }
 };
+
+Object.assign(BoxCollider.prototype, BoxColliderPrototype);

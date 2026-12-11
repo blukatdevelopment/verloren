@@ -13,7 +13,7 @@ ACTORFACTORY.Deer = function(){
   se.animator = anm;
   se.lockCamera = false;
 
-  se.setCollider(PHYSICS.BoxCollider.new());
+  se.setCollider(new BoxCollider());
   se.getCollider().rect.position = new Vector2(13, 0);
   se.getCollider().rect.size = new Vector2(11, 32);
   se.name = ACTOR.Names.Deer;

@@ -13,7 +13,7 @@ ACTORFACTORY.PlayerOne = function(){
   pone.agent = agent;
   pone.animator = anm;
   pone.lockCamera = true;
-  pone.setCollider(PHYSICS.BoxCollider.new());
+  pone.setCollider(new BoxCollider());
   pone.getCollider().rect.position = new Vector2(10, 0);
   pone.getCollider().rect.size = new Vector2(12, 32);
   pone.name = ACTOR.Names.PlayerOne;

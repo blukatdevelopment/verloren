@@ -13,7 +13,7 @@ ACTORFACTORY.Slime = function(){
   se.animator = anm;
   se.lockCamera = false;
 
-  se.setCollider(PHYSICS.BoxCollider.new());
+  se.setCollider(new BoxCollider());
   se.getCollider().rect.position = new Vector2(0, 0);
   se.getCollider().rect.size = new Vector2(32, 32);
   se.name = ACTOR.Names.Slime;

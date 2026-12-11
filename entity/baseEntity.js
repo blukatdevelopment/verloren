@@ -10,7 +10,7 @@ ENTITY.baseEntity.new = function(){
         entityName: "", // Refers to the constructor
         entityId: UTILITY.getNextEntityId(),
         position: new Vector2(0, 0),
-        collider: PHYSICS.BoxCollider.new(),
+        collider: new BoxCollider(),
         renderer: new SpriteRenderer(),
         label: "",
         renderLayer: GRAPHICS.RenderLayers.Default,

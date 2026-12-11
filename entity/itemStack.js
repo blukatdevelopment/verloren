@@ -5,7 +5,7 @@ ENTITY.ItemStack = {};
 ENTITY.ItemStack.new = function(item){
     let pue = ENTITY.baseEntity.new();
     pue.entityType = ENTITY.TYPES.ItemStack;
-    pue.setCollider(PHYSICS.BoxCollider.new());
+    pue.setCollider(new BoxCollider());
     pue.collider.rigid = false;
     pue.canPassivePickup = true;
     pue.item = item;

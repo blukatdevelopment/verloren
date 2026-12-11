@@ -10,6 +10,7 @@ ENTITYFACTORY.Bush = function(){
         SPRITES.static.scenery64.bush,
         SHAPES.RECT.new(VECTOR2.new(0, 56), VECTOR2.new(64, 8))
     );
+    ent.isUpdateNeeded = false;
     return ent;
 };
 
@@ -48,6 +49,7 @@ ENTITYFACTORY.BirchTree = function(){
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
+    ent.isUpdateNeeded = false;
     return ent;
 };
 
@@ -84,7 +86,7 @@ ENTITYFACTORY.Boulder = function(){
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 2);
-    
+    ent.isUpdateNeeded = false;
     return ent;
 };
 
@@ -104,6 +106,7 @@ ENTITYFACTORY.Grass = function(){
     ent.lootTable = ITEMS.LootTable.new();
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
+    ent.isUpdateNeeded = false;
     return ent;
 };
 

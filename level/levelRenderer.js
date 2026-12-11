@@ -6,6 +6,7 @@ LEVEL.Renderer.new = function(){
     let lr = {
         player: null,
         entities: [],
+        updateList: [],
         scenery: [], // excluded from collisions
         ui: null,
         lighting: GRAPHICS.LightingController.new(),
@@ -98,7 +99,7 @@ LEVEL.Renderer.new = function(){
         
         lr.physics.update();
         if(SCENE.getGameState() === GAMESTATES.play){
-            for(let entity of lr.entities){
+            for(let entity of lr.updateList){
                 if(entity){
                   entity.update();
                 }
@@ -172,6 +173,9 @@ LEVEL.Renderer.new = function(){
         }
         lr.entities.push(entity);
         lr.physics.registerCollider(entity.getCollider());
+        if(entity.updateNeeded()){
+            lr.updateList.push(entity);
+        }
     };
     lr.destroyEntity = function(entity){
       if(entity == lr.player){

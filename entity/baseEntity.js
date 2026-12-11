@@ -29,7 +29,8 @@ ENTITY.baseEntity.new = function(){
         fullSprite: null,
         emptySprite: null,
         harvested: false,
-        harvestItems: null
+        harvestItems: null,
+        isUpdateNeeded: true
     };
     be.renderer.parent = be;
     be.collider.parent = be;
@@ -202,6 +203,9 @@ ENTITY.baseEntity.new = function(){
           }
         }
         SCENE.destroyEntity(be);
+    };
+    be.updateNeeded = function(){
+        return be.isUpdateNeeded;
     };
     return be;
 };

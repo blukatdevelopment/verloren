@@ -157,7 +157,8 @@ WORLD.Builder.Finish = function(parent){
 			ic.parent.task = "Adding overworld cell edges.";
 			ic.parent.progress = Math.trunc((ic.parent.worldSize-ic.coordsList.length)/ic.parent.worldSize * 100);
 			// Work in batches, because this is light work
-			for(let i = 0; i < 50; i++){
+			let batchSize = 100;
+			for(let i = 0; i < batchSize; i++){
 				if(ic.coordsList.length > 0){
 					let coords = ic.coordsList.shift();
 					let ext = ic.session.getOverworldCell(coords);
@@ -175,7 +176,8 @@ WORLD.Builder.Finish = function(parent){
 		if(!ic.cellsConnected){
 			ic.parent.task = "Connecting overworld cells.";
 			ic.parent.progress = Math.trunc((ic.parent.worldSize-ic.coordsList.length)/ic.parent.worldSize * 100);
-			for(let i = 0; i < 50; i++){
+			let batchSize = 100;
+			for(let i = 0; i < batchSize; i++){
 				if(ic.coordsList.length > 0){
 					let coords = ic.coordsList.shift();
 					let ext = ic.session.getOverworldCell(coords);

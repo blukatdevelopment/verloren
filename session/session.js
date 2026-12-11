@@ -209,7 +209,8 @@ SESSION.Session.new = function(){
             return;
         }
         if(renderer.data.exterior){
-            s.cells[s.activeLevel] = renderer.getData();
+            let coords = renderer.data.coords;
+            s.overworld.setCellByCoords(coords, renderer.getData());
         }
         else{
             s.cells[s.activeLevel] = renderer.getData();

@@ -32,6 +32,7 @@ LEVEL.Renderer.new = function(){
         if(lr.player){
             lr.removeEntity(lr.player);
         }
+        lr.updateList = [];
     }
     lr.loadData = function(data){
         if(data == null){
@@ -67,7 +68,6 @@ LEVEL.Renderer.new = function(){
     lr.getData = function(){
         let data = lr.data;
         data.entities = [];
-        data.tileMap = lr.tileMap;
         for(let entity of lr.entities){
             if(!entity.isPlayer()){
                 data.entities.push(entity);

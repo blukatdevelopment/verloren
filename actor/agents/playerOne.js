@@ -10,7 +10,6 @@ AGENT.PLAYER_ONE.new = function(actor){
     }
 
     pone.update = function (){
-        // TODO: move code currently in GAME.mouseDown here to break tight coupling
         let atr = pone.actor;
         let aId = atr.entityId;
         if(INPUT.key(INPUT.KEYS.K_LEFT_SHIFT)){

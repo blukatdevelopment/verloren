@@ -22,7 +22,7 @@ PHYSICS.Controller.new = function(){
                     let str = cl.toString() + ", " + collider.toString() + ", " + collider.overlaps(cl);
                 };
                 if(collider.overlaps(cl)){
-                    let col = PHYSICS.Collision.new(collider, cl);
+                    let col = new Collision(collider, cl);
                     return col;
                 }
             }         

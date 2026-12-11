@@ -1,15 +1,15 @@
-PHYSICS.Collision = {};
-PHYSICS.Collision.new = function(first, second){
-    let col = {
-        first: first, // Collider initiating collision
-        second: second // Collider
-    };
-    col.toString = function(){
+function Collision(first, second){
+    this.first = first; // Initiator
+    this.second = second;
+};
+
+const CollisionPrototype = {
+    toString(){
         let ret = "Collision[";
-        ret += col.first.toString();
-        ret += ", " + col.second.toString();
+        ret += this.first.toString();
+        ret += ", " + this.second.toString();
         ret += "]";
         return ret;
-    };
-    return col;
+    }
 };
+Object.assign(Collision.prototype, CollisionPrototype);

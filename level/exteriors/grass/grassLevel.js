@@ -5,7 +5,7 @@
 LEVEL.Generate.GrassyLevel = function(){
     let data = LEVEL.Data.new();
     data.name = "Grassy";
-    data.tileMap = LEVEL.Generate.UniformTileMap(SPRITES.static.grassTile.grassTile, SETTINGS.DefaultLevelSize);
+    data.backgroundColor = GRAPHICS.Colors.Grass;
 
     let rect = SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(SETTINGS.DefaultLevelTileSize, SETTINGS.DefaultLevelTileSize));
     rect.position.x = 0;

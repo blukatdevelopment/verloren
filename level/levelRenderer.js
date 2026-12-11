@@ -57,22 +57,6 @@ LEVEL.Renderer.new = function(){
         if(data.levelRect){
             lr.levelRect = data.levelRect;
         }
-        if(data.tileMap){
-            lr.tileMap = data.tileMap;
-            let tileMap = data.tileMap;
-            for(let i = 0; i < tileMap.tiles.length; i++){
-                let sprite = tileMap.getSpriteByIndex(i);
-                let pos = tileMap.getPositionByIndex(i);
-                let tile = ENTITY.baseEntity.new2(
-                    "Tile",
-                    sprite,
-                    SHAPES.RECT.new(VECTOR2.new(0,0), VECTOR2.new(0,0))
-                );
-                tile.collider.rigid = false;
-                tile.position = pos;
-                lr.scenery.push(tile);
-            }
-        }
         for(let entity of data.entities){
             lr.addEntity(entity);
         }
@@ -130,6 +114,9 @@ LEVEL.Renderer.new = function(){
     };
     lr.drawLevel = function(){
         GRAPHICS.clearCanvas();
+        if(lr.data.backgroundColor){
+            GRAPHICS.fillBox(0,0, 400, 400, lr.data.backgroundColor);
+        }
         for(let renderer of lr.scenery){
             renderer.draw();
         }

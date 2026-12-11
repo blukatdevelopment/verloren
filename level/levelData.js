@@ -3,7 +3,7 @@ LEVEL.Data.new = function(){
     let ld = {
         name: "",
         levelId: null,
-        tileMap: null,
+        backgroundColor: null,
         entities: [],
         playerPosition: null,
         exterior: true,

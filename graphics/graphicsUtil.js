@@ -22,6 +22,7 @@ GRAPHICS.Colors.Green = "rgb(81, 162, 0)";
 GRAPHICS.Colors.Black = "black";
 GRAPHICS.Colors.White = "rgb(255, 255, 255)";
 GRAPHICS.Colors.Yellow = "rgb(235 211 32)";
+GRAPHICS.Colors.Grass = "rgb(85 179 59)"
 
 
 // Alpha colors

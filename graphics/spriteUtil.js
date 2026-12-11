@@ -8,7 +8,7 @@ SPRITES.loadStaticSprites = function(config){
   let sheet = SPRITES.SpriteSheet.new(config.name, config.sheet, element, config.cells, config.resolutionX, config.resolutionY);
   SPRITES.static[config.name] = {};
   for(let i in config.sprites){
-    let sprite = SPRITES.Sprite.new(config.sprites[i], sheet, i);
+    let sprite = new Sprite(config.sprites[i], sheet, i);
     SPRITES.static[config.name][sprite.name] = sprite;
   }
 };

@@ -34,7 +34,7 @@ ENTITYFACTORY.CaveEntrance = function(){
 };
 ENTITY.ENTITIES.CaveFloor = "CaveFloor";
 ENTITYFACTORY.CaveFloor = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveFloor,
         SPRITES.static.cave.Floor,
         new Rect(new Vector2(0, 0), new Vector2(256, 256))
@@ -46,7 +46,7 @@ ENTITYFACTORY.CaveFloor = function(){
 
 ENTITY.ENTITIES.CaveWallNorth = "CaveWallNorth";
 ENTITYFACTORY.CaveWallNorth = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveWallNorth,
         SPRITES.static.cave.NWall,
         new Rect(new Vector2(0, 0), new Vector2(256, 16))
@@ -56,7 +56,7 @@ ENTITYFACTORY.CaveWallNorth = function(){
 
 ENTITY.ENTITIES.CaveWallSouth = "CaveWallSouth";
 ENTITYFACTORY.CaveWallSouth = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveWallSouth,
         SPRITES.static.cave.SWall,
         new Rect( new Vector2(0, 240), new Vector2(256, 16))
@@ -66,7 +66,7 @@ ENTITYFACTORY.CaveWallSouth = function(){
 
 ENTITY.ENTITIES.CaveWallEast = "CaveWallEast";
 ENTITYFACTORY.CaveWallEast = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveWallEast,
         SPRITES.static.cave.EWall,
         new Rect( new Vector2(240, 0), new Vector2(16, 256))
@@ -76,7 +76,7 @@ ENTITYFACTORY.CaveWallEast = function(){
 
 ENTITY.ENTITIES.CaveWallWest = "CaveWallWest";
 ENTITYFACTORY.CaveWallWest = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveWallWest,
         SPRITES.static.cave.WWall,
         new Rect( new Vector2(0, 0), new Vector2(16, 256))
@@ -87,7 +87,7 @@ ENTITYFACTORY.CaveWallWest = function(){
 
 ENTITY.ENTITIES.RockPile = "RockPile";
 ENTITYFACTORY.RockPile = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.RockPile,
         SPRITES.static.cave64.rockPile,
         new Rect( new Vector2(0, 0), new Vector2(64, 64))
@@ -97,7 +97,7 @@ ENTITYFACTORY.RockPile = function(){
 
 ENTITY.ENTITIES.SpiderWeb = "SpiderWeb";
 ENTITYFACTORY.SpiderWeb = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.SpiderWeb,
         SPRITES.static.cave64.spiderWeb,
         new Rect( new Vector2(0, 0), new Vector2(64, 64))
@@ -107,7 +107,7 @@ ENTITYFACTORY.SpiderWeb = function(){
 
 ENTITY.ENTITIES.Crystals = "Crystals";
 ENTITYFACTORY.Crystals = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.Crystals,
         SPRITES.static.cave64.crystals,
         new Rect( new Vector2(0, 0), new Vector2(64, 64))
@@ -117,7 +117,7 @@ ENTITYFACTORY.Crystals = function(){
 
 ENTITY.ENTITIES.Stalactites = "Stalactites";
 ENTITYFACTORY.Stalactites = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.Stalactites,
         SPRITES.static.cave64.stalactites,
         new Rect( new Vector2(0, 0), new Vector2(64, 64))
@@ -127,7 +127,7 @@ ENTITYFACTORY.Stalactites = function(){
 
 ENTITY.ENTITIES.CaveBoulder = "CaveBoulder";
 ENTITYFACTORY.CaveBoulder = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.CaveBoulder,
         SPRITES.static.cave64.boulder,
         new Rect(new Vector2(0,0), new Vector2(64,64)) 

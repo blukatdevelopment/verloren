@@ -3,104 +3,109 @@
 ##############################################################################*/
 
 ENTITY.baseEntity = {};
-ENTITY.baseEntity.new = function(){
-    let be = {
-        entityType: ENTITY.TYPES.Scenery,
-        name: "", // Player-facing name
-        entityName: "", // Refers to the constructor
-        entityId: UTILITY.getNextEntityId(),
-        position: new Vector2(0, 0),
-        collider: new BoxCollider(),
-        renderer: new SpriteRenderer(),
-        label: "",
-        renderLayer: GRAPHICS.RenderLayers.Default,
-        tags: [],
-        damageLabel: null,
-        damageLabelFrames: 0,
+function BaseEntity(){
+    this.entityType = ENTITY.TYPES.Scenery;
+    this.name = ""; // Player-facing name
+    this.entityName = ""; // Refers to the constructor
+    this.entityId = UTILITY.getNextEntityId();
+    this.position = new Vector2(0, 0);
+    this.collider = new BoxCollider();
+    this.renderer = new SpriteRenderer();
+    this.label = "";
+    this.renderLayer = GRAPHICS.RenderLayers.Default;
+    this.tags = [];
+    this.damageLabel = null;
+    this.damageLabelFrames = 0;
+    
+    // Breakable vars
+    this.breakable = false;
+    this.durability = 0;
+    this.lootTable = null;
+    this.breakableTags = null;
+    this.requiresBreakableTag = false;
+    
+    // Harvestable Vars
+    this.harvestable = false;
+    this.fullSprite = null;
+    this.emptySprite = null;
+    this.harvested = false;
+    this.harvestItems = null;
+    this.isUpdateNeeded = true;
+    this.renderer.parent = this;
+    this.collider.parent = this;
+};
+
+const BaseEntityPrototype = {
+    getName(){
+        return this.name; 
+    },
+    getEntityId(){
+        return this.entityId;
+    },
+    update(){
         
-        // Breakable vars
-        breakable: false,
-        durability: 0,
-        lootTable: null,
-        breakableTags: null,
-        requiresBreakableTag: false,
-        
-        // Harvestable Vars
-        harvestable: false,
-        fullSprite: null,
-        emptySprite: null,
-        harvested: false,
-        harvestItems: null,
-        isUpdateNeeded: true
-    };
-    be.renderer.parent = be;
-    be.collider.parent = be;
-    be.getName = function(){ return be.name; };
-    be.getEntityId = function(){
-        return be.entityId;
-    }
-    be.update = function(){};
-    be.draw = function(){
-        if(!GRAPHICS.isOnScreen(be.getSpriteRect())){
+    },
+    draw(){
+        if(!GRAPHICS.isOnScreen(this.getSpriteRect())){
             // Don't render if the entity is offscreen.
             return;
         }
-        if(be.renderer == null){
+        if(this.renderer == null){
             return;
         }
-        if(be.harvestable){
-            be.renderer.sprite = be.harvested ? be.emptySprite : be.fullSprite;
+        if(this.harvestable){
+            this.renderer.sprite = this.harvested ? this.emptySprite : this.fullSprite;
         }
-        be.renderer.draw();
-        if(be.getLabel() != ""){
-            GRAPHICS.drawTextRelative(be.getLabel(), be.position.x, be.position.y);
+        this.renderer.draw();
+        if(this.getLabel() != ""){
+            GRAPHICS.drawTextRelative(this.getLabel(), this.position.x, this.position.y);
         }
-        if(be.damageLabel && be.damageLabel != "" && be.damageLabelFrames > 0){
-            GRAPHICS.drawTextRelative(be.damageLabel, be.position.x, be.position.y + SETTINGS.defaultFontSize, "red");
-            be.damageLabelFrames -= 1;
+        if(this.damageLabel && this.damageLabel != "" && this.damageLabelFrames > 0){
+            GRAPHICS.drawTextRelative(this.damageLabel, this.position.x, this.position.y + SETTINGS.defaultFontSize, "red");
+            this.damageLabelFrames -= 1;
         }
-    };
-    be.getPosition = function(){ return be.position; };
-    be.setPosition = function(newPosition){
-        be.position = newPosition;
-    };
-    be.getCollider = function(){ return be.collider; };
-    be.setCollider = function(newCollider){
-        be.collider = newCollider;
-        be.collider.parent = be;
-    };
-    be.toString = function(){
+    },
+    getPosition(){ return this.position; },
+    setPosition(newPosition){
+        this.position = newPosition;
+    },
+    getCollider(){ return this.collider; },
+    setCollider(newCollider){
+        this.collider = newCollider;
+        this.collider.parent = this;
+    },
+    toString(){
         let ret = "[";
-        ret += be.name + " ID: " + be.entityId;
-        ret += ", pos: " + be.position.toString();
+        ret += this.name + " ID: " + this.entityId;
+        ret += ", pos: " + this.position.toString();
         return ret;
-    };
-    be.centeredPosition = function(){
-        return be.collider.absoluteRect().center();
-    };
-    be.onCollide = function(collision){};
-    be.onInteract = function(interaction){
-        if(be.harvestable){
-            be.harvest(interaction);
+    },
+    centeredPosition(){
+        return this.collider.absoluteRect().center();
+    },
+    onCollide(collision){},
+    onInteract(interaction){
+        if(this.harvestable){
+            this.harvest(interaction);
         }
-    };
-    be.onAttacked = function(attackData){
-        if(be.breakable){
-            be.break(attackData);
+    },
+    onAttacked(attackData){
+        if(this.breakable){
+            this.break(attackData);
         }
-    };
-    be.harvest = function(interaction){
+    },
+    harvest(interaction){
         if(interaction.initiator == null
-            || be.harvested
-            || be.harvestItems == null
-            || be.harvestItems.length == 0
+            || this.harvested
+            || this.harvestItems == null
+            || this.harvestItems.length == 0
         ){
 
             return;
         }
         let actor = interaction.initiator;
         let canHarvest = true;
-        for(let item of be.harvestItems){
+        for(let item of this.harvestItems){
             if(!actor.canStoreItem(item)){
                 canHarvest = false;
             }
@@ -109,7 +114,7 @@ ENTITY.baseEntity.new = function(){
             UTILITY.notification("You have no space for this item.");
             return;
         }
-        for(let item of be.harvestItems){
+        for(let item of this.harvestItems){
             actor.pickUp(item.clone());
             let message = "Harvested " + item.name;
             if(item.quantity > 1){
@@ -117,67 +122,67 @@ ENTITY.baseEntity.new = function(){
             }
             UTILITY.notification(message);
         }
-        be.harvested = true;
-    };
-    be.break = function(attackData){
+        this.harvested = true;
+    },
+    break(attackData){
         if(attackData.tags == null){
             return;
         }
-        let hasTag = be.breakableTags.some(tag => attackData.tags.includes(tag));
-        if(!hasTag && be.requiresBreakableTag){
+        let hasTag = this.breakableTags.some(tag => attackData.tags.includes(tag));
+        if(!hasTag && this.requiresBreakableTag){
             return;
         }
         let damage = attackData.damage;
-        be.durability += damage;
-        if(be.durability < 1){
-            be.destroy();
+        this.durability += damage;
+        if(this.durability < 1){
+            this.destroy();
         }
-        be.damageLabel = UTILITY.formatDamage(attackData.damage);
-        be.damageLabelFrames = 12;
-    };
-    be.onKnockback = function(direction, magnitude){
-        if(be.collider){
-            let dest = be.position.move(direction, magnitude);
-            be.collider.moveAndCollideShort(dest, true);
+        this.damageLabel = UTILITY.formatDamage(attackData.damage);
+        this.damageLabelFrames = 12;
+    },
+    onKnockback(direction, magnitude){
+        if(this.collider){
+            let dest = this.position.move(direction, magnitude);
+            this.collider.moveAndCollideShort(dest, true);
         }
-    };
-    be.die = function(){
-        SCENE.destroyEntity(be);
-    };
-    be.pickUp = function(item){ return item.quantity; };
-    be.getData = function(){
-        let data = ENTITY.Data.new(be.entityName, be.position);
+    },
+    die(){
+        SCENE.destroyEntity(this);
+    },
+    pickUp(item){ return item.quantity; },
+    getData(){
+        let data = ENTITY.Data.new(this.entityName, this.position);
         return data;
-    };
-    be.getSpriteRect = function(){
-        return be.renderer.getRect();
-    };
-    be.getColRect = function(){
-        return be.collider.absoluteRect();
-    };
-    be.recenter = function(position){
-        let rect = be.getSpriteRect();
+    },
+    getSpriteRect(){
+        return this.renderer.getRect();
+    },
+    getColRect(){
+        return this.collider.absoluteRect();
+    },
+    recenter(position){
+        let rect = this.getSpriteRect();
         rect.recenter(position);
-        be.position = rect.position;
-    };
-    be.colliderRecenter = function(position){
-        let rect = be.collider.rect;
+        this.position = rect.position;
+    },
+    colliderRecenter(position){
+        let rect = this.collider.rect;
         let entPos = position.clone();
         entPos.x -= rect.position.x;
         entPos.y -= rect.position.y;
         entPos.x -= (rect.size.x/2);
         entPos.y -= (rect.size.y/2);
-        be.position = entPos;
-    };
-    be.getLabel = function(){ return ""; };
-    be.hasTag = function(tag){
-        return be.tags.includes(tag);
-    };
-    be.isPlayer = function(){ return false; };
-    be.dropItem = function(item, canPassivePickup){
+        this.position = entPos;
+    },
+    getLabel(){ return ""; },
+    hasTag(tag){
+        return this.tags.includes(tag);
+    },
+    isPlayer(){ return false; },
+    dropItem(item, canPassivePickup){
         // Create an item stack within short range of body
         let itemStack = ENTITY.ItemStack.new(item);
-        let position = be.position.clone();
+        let position = this.position.clone();
         let drift = 32;
         let placed = false;
         let offset = null;
@@ -190,7 +195,7 @@ ENTITY.baseEntity.new = function(){
         while(!placed && iterations < 1000){
           offset = new Vector2(UTILITY.randRange(-drift, drift),UTILITY.randRange(-drift, drift));
           let dropPos = offset.add(position);
-          let collision = itemStack.collider.moveAndCollideShort(dropPos, true, [be.getEntityId()]);
+          let collision = itemStack.collider.moveAndCollideShort(dropPos, true, [this.getEntityId()]);
           if(!collision){
             placed = true;
           }
@@ -200,25 +205,25 @@ ENTITY.baseEntity.new = function(){
         itemStack.collider.rigid = false;
         itemStack.canPassivePickup = canPassivePickup;
 
-    };
-    be.destroy = function(){
-        if(be.lootTable){
-          let loot = be.lootTable.getLoot();
+    },
+    destroy(){
+        if(this.lootTable){
+          let loot = this.lootTable.getLoot();
           for(let item of loot){
-            be.dropItem(item, true);
+            this.dropItem(item, true);
           }
         }
-        SCENE.destroyEntity(be);
-    };
-    be.updateNeeded = function(){
-        return be.isUpdateNeeded;
-    };
-    return be;
+        SCENE.destroyEntity(this);
+    },
+    updateNeeded(){
+        return this.isUpdateNeeded;
+    }
 };
 
+Object.assign(BaseEntity.prototype, BaseEntityPrototype);
 // Second constructor
-ENTITY.baseEntity.new2 = function(name, sprite, rect){
-    let be = ENTITY.baseEntity.new();
+const BaseEntity2 = function(name, sprite, rect){
+    let be = new BaseEntity();
     be.name = name;
     be.entityName = name;
     be.collider.rect = rect;

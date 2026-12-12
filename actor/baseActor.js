@@ -3,7 +3,7 @@
 ##############################################################################*/
 // inherits base entity
 ACTOR.new = function(){
-  let atr = ENTITY.baseEntity.new();
+  let atr = new BaseEntity();
   atr.stateMachine = null;
   atr.prevPosition = new Vector2(0, 0);
   atr.direction = DIRECTIONS.east;

@@ -4,7 +4,7 @@
 
 ENTITY.Crop = {};
 ENTITY.Crop.new = function(){
-    let c = ENTITY.baseEntity.new();
+    let c = new BaseEntity();
     c.plot = null;
     c.parent = null;
     c.birthDate = null;

@@ -5,7 +5,7 @@
 // Make the function and entity names match, please
 ENTITY.ENTITIES.Bush = "Bush";
 ENTITYFACTORY.Bush = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.Bush,
         SPRITES.static.scenery64.bush,
         new Rect(new Vector2(0, 56), new Vector2(64, 8))
@@ -16,7 +16,7 @@ ENTITYFACTORY.Bush = function(){
 
 ENTITY.ENTITIES.BerryBush = "BerryBush";
 ENTITYFACTORY.BerryBush = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.BerryBush,
         SPRITES.static.scenery64.berryBush,
         new Rect(new Vector2(0, 56), new Vector2(64, 8))
@@ -32,7 +32,7 @@ ENTITYFACTORY.BerryBush = function(){
 
 ENTITY.ENTITIES.BirchTree = "BirchTree";
 ENTITYFACTORY.BirchTree = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.BirchTree,
         SPRITES.static.scenery64.tree,
         new Rect(new Vector2(24,56), new Vector2(8,8)) 
@@ -56,7 +56,7 @@ ENTITYFACTORY.BirchTree = function(){
 
 ENTITY.ENTITIES.SlimePit = "SlimePit";
 ENTITYFACTORY.SlimePit = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.SlimePit,
         SPRITES.static.scenery64.slimepit,
         new Rect(new Vector2(24,24), new Vector2(8,8))
@@ -67,7 +67,7 @@ ENTITYFACTORY.SlimePit = function(){
 ENTITY.ENTITIES.Boulder = "Boulder";
 ENTITYFACTORY.Boulder = function(){
     // Configure base entity
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.Boulder,
         SPRITES.static.scenery64.boulder,
         new Rect(new Vector2(0,0), new Vector2(64,64)) 
@@ -94,7 +94,7 @@ ENTITYFACTORY.Boulder = function(){
 
 ENTITY.ENTITIES.Grass = "Grass";
 ENTITYFACTORY.Grass = function(){
-    let ent = ENTITY.baseEntity.new2(
+    let ent = BaseEntity2(
         ENTITY.ENTITIES.Grass,
         SPRITES.static.items.Grass,
         new Rect(new Vector2(0,0), new Vector2(16,16)) 
@@ -115,7 +115,7 @@ ENTITYFACTORY.Grass = function(){
 
 ENTITY.ENTITIES.GrassBed = "GrassBed";
 ENTITYFACTORY.GrassBed = function(){
-    let ent = ENTITY.baseEntity.new();
+    let ent = new BaseEntity();
     ent.renderer.sprite = SPRITES.static.assets32.GrassBed;
     ent.collider.rect = new Rect(
         new Vector2(0,0),

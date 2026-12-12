@@ -3,7 +3,7 @@
 ##############################################################################*/
 ENTITY.Door = {};
 ENTITY.Door.new = function(destinationName, interiorFacing, direction){
-    let d = ENTITY.baseEntity.new();
+    let d = new BaseEntity();
     d.interiorFacing = interiorFacing;
     d.destinationName = destinationName;
     d.destinationLevelId = null;

@@ -3,7 +3,7 @@
 ##############################################################################*/
 ENTITY.ItemStack = {};
 ENTITY.ItemStack.new = function(item){
-    let pue = ENTITY.baseEntity.new();
+    let pue = new BaseEntity();
     pue.entityType = ENTITY.TYPES.ItemStack;
     pue.setCollider(new BoxCollider());
     pue.collider.rigid = false;

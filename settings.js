@@ -3,7 +3,7 @@
 ##############################################################################*/
 SETTINGS.logLevel = 0;
 SETTINGS.devMode = true;
-SETTINGS.debugLevel = true;
+SETTINGS.debugLevel = false;
 SETTINGS.devUrl = "file:///home/blukat/localdev/verloren/";
 SETTINGS.prodUrl = "https://blukat.neocities.org/games/walker/";
 SETTINGS.assetsDirectory = "assets/";

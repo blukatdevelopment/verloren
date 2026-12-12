@@ -4,7 +4,7 @@
 
 ENTITY.Plot = {};
 ENTITY.Plot.new = function(){
-	let p = ENTITY.baseEntity.new();
+	let p = new BaseEntity();
 	p.crop = null;
 
 	p.onInteract = function(interaction){

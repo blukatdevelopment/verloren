@@ -51,12 +51,11 @@ LEVEL.Renderer.new = function(){
         lr.scenery = [];
         lr.unlinkEntities();
         lr.linkPlayer(SESSION.GetPlayer());
-        let levelSize = SETTINGS.DefaultLevelTileSize * SETTINGS.DefaultLevelSize;
-        lr.lighting.setDarkness(data.darkness);
-        
-        lr.levelRect = new Rect(new Vector2(0,0), new Vector2(levelSize, levelSize));
         if(data.levelRect){
             lr.levelRect = data.levelRect;
+        }
+        if(lr.data.darkness != 0){
+            lr.lighting.setDarkness(lr.data.darkness);
         }
         for(let entity of data.entities){
             lr.addEntity(entity);

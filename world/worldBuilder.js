@@ -54,8 +54,8 @@ WORLD.Builder.WorldGrid = function(parent){
 		session: parent.session
 	};
 	wg.buildStep = function(){
-		let worldSize = 10;
-		let cellSize = 1024;
+		let worldSize = SETTINGS.overworldSize;
+		let cellSize = SETTINGS.overworldCellSize;
 		let grid = UTILITY.Grid.new(worldSize, cellSize);
 		let terrain = WORLD.Terrain.new();
 		for(let i = 0; i < grid.cells.length; i++){

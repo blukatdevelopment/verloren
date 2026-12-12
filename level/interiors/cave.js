@@ -8,7 +8,7 @@ LEVEL.Static.Cave = function(){
     data.exterior = false;
     data.darkness = 100;
     data.playerPosition = new Vector2(2352, 8928);
-    let size = SETTINGS.DefaultLevelTileSize * 9;
+    let size = SETTINGS.overworldCellSize * 9;
     data.levelRect = new Rect(
         new Vector2(0,0),
         new Vector2(size, size)

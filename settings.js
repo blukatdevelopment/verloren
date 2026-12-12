@@ -3,7 +3,7 @@
 ##############################################################################*/
 SETTINGS.logLevel = 0;
 SETTINGS.devMode = true;
-SETTINGS.debugLevel = false;
+SETTINGS.debugLevel = true;
 SETTINGS.devUrl = "file:///home/blukat/localdev/verloren/";
 SETTINGS.prodUrl = "https://blukat.neocities.org/games/walker/";
 SETTINGS.assetsDirectory = "assets/";
@@ -17,12 +17,15 @@ SETTINGS.interactionRange = 100;
 SETTINGS.damageCooldown = 500; // Time between hits registering
 SETTINGS.defaultFontSize = 10;
 SETTINGS.defaultColor = "black";
-SETTINGS.DefaultLevelTileSize = 1024;
 SETTINGS.DefaultLevelSize = 3;
 
 SETTINGS.CursorSize = 8;
 SETTINGS.NotificationDuration = 3000;
 SETTINGS.PiecesPerHeart = 4;
+
+// Overworld gen settings
+SETTINGS.overworldSize = 5; // Size of square grid of cells
+SETTINGS.overworldCellSize = 1024; // Size of each square cell
 
 // States that effect rendering.
 let GAMESTATES = {};

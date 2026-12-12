@@ -486,7 +486,6 @@ ACTOR.new = function(){
     for(let cl of colliders){
       if(cl.parent && cl.parent.hasTag("itemStack") && cl.parent.canPassivePickup){
         itemStacks.push(cl.parent);
-        console.log(cl.parent);
       }
     }
     return itemStacks;

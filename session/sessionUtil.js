@@ -30,8 +30,7 @@ SESSION.DebugSession = function(){
     return s;
 };
 
-
-SESSION.NewGame = function(){
+SESSION.LoadDebugLevel = function(){
     SESSION.INSTANCE = SESSION.DebugSession();
     SCENE.setActiveScene(SCENE.SCENES.Game());
 };

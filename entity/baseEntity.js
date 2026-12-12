@@ -23,6 +23,7 @@ ENTITY.baseEntity.new = function(){
         durability: 0,
         lootTable: null,
         breakableTags: null,
+        requiresBreakableTag: false,
         
         // Harvestable Vars
         harvestable: false,
@@ -119,10 +120,15 @@ ENTITY.baseEntity.new = function(){
         be.harvested = true;
     };
     be.break = function(attackData){
-        if(attackData.tags == null || !be.breakableTags.some(tag => attackData.tags.includes(tag))){
+        if(attackData.tags == null){
             return;
         }
-        be.durability += attackData.damage;
+        let hasTag = be.breakableTags.some(tag => attackData.tags.includes(tag));
+        if(!hasTag && be.requiresBreakableTag){
+            return;
+        }
+        let damage = attackData.damage;
+        be.durability += damage;
         if(be.durability < 1){
             be.destroy();
         }

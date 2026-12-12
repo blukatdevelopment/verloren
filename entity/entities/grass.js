@@ -42,6 +42,7 @@ ENTITYFACTORY.BirchTree = function(){
     ent.durability = 120;
     ent.breakableTags = [STATS.AttackTags.Axe];
     ent.lootTable = ITEMS.LootTable.new();
+    ent.requiresBreakableTag = false;
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Apple), 20, 1);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Resin), 1, 5);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Wood), 1, 2);
@@ -76,6 +77,7 @@ ENTITYFACTORY.Boulder = function(){
     ent.breakable = true;
     ent.durability = 120;
     ent.breakableTags = [STATS.AttackTags.Pickaxe];
+    ent.requiresBreakableTag = true;
     ent.lootTable = ITEMS.LootTable.new();
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Flint), 5, 1);
@@ -101,7 +103,8 @@ ENTITYFACTORY.Grass = function(){
 
 
     ent.breakable = true;
-    ent.durability = 1;
+    ent.requiresBreakableTag = false;
+    ent.durability = 12;
     ent.breakableTags = [STATS.AttackTags.Slashing];
     ent.lootTable = ITEMS.LootTable.new();
     ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.MixedSeeds), 5, 1);

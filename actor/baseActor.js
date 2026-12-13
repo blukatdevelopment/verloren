@@ -53,6 +53,7 @@ ACTOR.new = function(){
       return;
     }
     atr.moving = true;
+    let startPos = atr.position;
     let speed = atr.stats.getAttribute(STATS.Attributes.speed);
     let dest = new Vector2(atr.position.x, atr.position.y);
     
@@ -77,6 +78,20 @@ ACTOR.new = function(){
     if(atr.collider.moveAndCollideShort(dest, false, null)){
       return;
     }
+    let physics = SCENE.getLevelRenderer().physics;
+    if(physics == null || physics.grid == null){
+      return;
+    }
+    let grid = physics.grid;
+    let startCellIndex = grid.posToCellIndex(startPos);
+    let endCellIndex = grid.posToCellIndex(dest);
+    if(startCellIndex == endCellIndex){
+      // No need to update grid
+      return;
+    }
+    let cols = grid.getCollidersAtCell(startCellIndex);
+    cols = cols.filter((col) => col !== atr.collider);
+    grid.getCollidersAtCell(endCellIndex).push(atr.collider);
   };
   atr.destroyItem = function(item){
     atr.hotbar.removeItem(item);

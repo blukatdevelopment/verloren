@@ -20,7 +20,7 @@ LEVEL.Generate.Cell.HeavyWoods = function(){
 
     cg.placeEntitiesRandomly(
         ENTITYFACTORY.BirchTree,
-        UTILITY.randRange(250, 300)
+        UTILITY.randRange(10000, 10000)
     );
 
     cg.placeItemsRandomly(

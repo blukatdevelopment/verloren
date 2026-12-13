@@ -63,6 +63,7 @@ LEVEL.Renderer.new = function(){
         if(data.playerPosition){
             lr.placeEntityNear(data.playerPosition, lr.player);
         }
+        lr.physics.update();
     };
     lr.getData = function(){
         let data = lr.data;
@@ -80,7 +81,7 @@ LEVEL.Renderer.new = function(){
             lr.lighting.setDarkness(SESSION.GetDarkness());    
         }
         
-        lr.physics.update();
+        //lr.physics.update();
         if(SCENE.getGameState() === GAMESTATES.play){
             for(let entity of lr.updateList){
                 if(entity){

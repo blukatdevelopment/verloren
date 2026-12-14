@@ -15,6 +15,7 @@ SCENE.SCENES.LoadLevel = function(){
 
 		if(ll.level == null){
 			ll.level = SESSION.ActiveLevel();
+			console.log("Active level is " + ll.level);
 			if(ll.level.featureGenerator != null){
 				console.log("featureGenerator was not null");
 				ll.generating = true;
@@ -22,7 +23,7 @@ SCENE.SCENES.LoadLevel = function(){
 				ll.level.featureGenerator = null;
 			}
 			else{
-				console.log("featureGenerator was null");
+				console.log( ll.level.name + " featureGenerator was null");
 			}
 		}
 
@@ -33,6 +34,7 @@ SCENE.SCENES.LoadLevel = function(){
 			}
 		}
 		else{
+			ll.level = null;
 			SCENE.setActiveScene(SCENE.SCENES.Game());
 		}
 		ll.loadingLabel.draw();

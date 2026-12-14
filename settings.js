@@ -23,8 +23,8 @@ SETTINGS.NotificationDuration = 3000;
 SETTINGS.PiecesPerHeart = 4;
 
 // Overworld gen settings
-SETTINGS.overworldSize = 1; // Size of square grid of cells
-SETTINGS.overworldCellSize = 4096; // Size of each square cell
+SETTINGS.overworldSize = 2; // Size of square grid of cells
+SETTINGS.overworldCellSize = 1024; // Size of each square cell
 
 // States that effect rendering.
 let GAMESTATES = {};

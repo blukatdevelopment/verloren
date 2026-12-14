@@ -19,6 +19,9 @@ SCENE.SCENES.Game = function(){
     if(!gm.isSetup){
       gm.setup();
     }
+    if(gm.levelRenderer.data == null){
+      gm.levelRenderer.loadData(SESSION.ActiveLevel());
+    }
     GRAPHICS.setDisplayMode(DISPLAY_MODES.camera);
     gm.levelRenderer.update();
   };

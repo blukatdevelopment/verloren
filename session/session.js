@@ -219,17 +219,21 @@ SESSION.Session.new = function(){
     s.enterLevel = function(levelId, doorId){
         s.saveActiveLevel();
         let renderer = SCENE.getLevelRenderer();
-        s.activeLevel = levelId;
         let level = s.getCell(levelId);
+        s.activeLevel = level;
         renderer.loadData(level);
         let door = s.doors[doorId];
         if(door){
            let player = SCENE.getPlayerOne();
            renderer.placeEntityNear(door.getExitPosition(), player);
+           level.playerPosition = player.position;        
         }
         else{
             console.log("Door not found: " + doorId);
         }
+        renderer.clearData();
+        SCENE.setActiveScene(SCENE.SCENES.LoadLevel());
+
     };
     s.update = function(){
         if(s.time){

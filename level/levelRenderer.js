@@ -10,7 +10,6 @@ LEVEL.Renderer.new = function(){
         scenery: [], // excluded from collisions
         ui: null,
         lighting: GRAPHICS.LightingController.new(),
-        tileMap: null,
         levelRect: null,
         data: null
     };
@@ -75,6 +74,11 @@ LEVEL.Renderer.new = function(){
         }
         return data;
     };
+    lr.clearData = function(){
+        lr.data = null;
+        lr.entities = [];
+        lr.updateList = [];
+    }
     lr.update = function(){
         SESSION.Update();
         if(lr.data && lr.data.darkness == 0){
@@ -114,6 +118,9 @@ LEVEL.Renderer.new = function(){
     };
     lr.drawLevel = function(){
         GRAPHICS.clearCanvas();
+        if(lr.data == null){
+            return;
+        }
         if(lr.data.backgroundColor){
             GRAPHICS.fillBox(0,0, 400, 400, lr.data.backgroundColor);
         }

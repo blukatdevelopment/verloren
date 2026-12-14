@@ -78,6 +78,9 @@ ACTOR.new = function(){
     if(atr.collider.moveAndCollideShort(dest, false, null)){
       return;
     }
+    if(SCENE.getLevelRenderer() == null){
+      return;
+    }
     let physics = SCENE.getLevelRenderer().physics;
     if(physics == null || physics.grid == null){
       return;

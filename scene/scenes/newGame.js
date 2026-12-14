@@ -19,7 +19,7 @@ SCENE.SCENES.NewGame = function(){
                 ng.builder.buildStep();    
             }
             else{
-                SCENE.setActiveScene(SCENE.SCENES.Game());
+                SCENE.setActiveScene(SCENE.SCENES.LoadLevel());
             }
         }
         else{

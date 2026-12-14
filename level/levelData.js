@@ -15,7 +15,8 @@ LEVEL.Data.new = function(){
         northDoors: [],
         southDoors: [],
         eastDoors: [],
-        westDoors: []
+        westDoors: [],
+        featureGenerator: null
     };
     ld.getDoors = function(){
         let doors = [];

@@ -38,6 +38,7 @@ SCENES.worldMap = "worldMap";
 SCENES.game = "game";
 SCENES.levelEditor = "levelEditor"
 SCENES.newGame = "newGame";
+SCENES.loadLevel = "loadLevel";
 
 
 

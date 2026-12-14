@@ -50,5 +50,7 @@ CRAFTING.Recipes = [];
 CRAFTING.RecipeNames = {};
 let WORLD = {};
 WORLD.Terrain = {};
+WORLD.Terrain.Feature = {};
+WORLD.Cell = {};
 let SESSION = {};
 let DIALOGUE = {};

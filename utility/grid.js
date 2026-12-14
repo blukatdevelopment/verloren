@@ -1,14 +1,14 @@
 // 2D array of squares
 UTILITY.Grid = {};
-UTILITY.Grid.new = function(size, cellSize){
+UTILITY.Grid.new = function(_size, _cellSize){
     let grid = {
-        size: size,
-        cellSize: 0,
+        size: _size,
+        cellSize: _cellSize,
         cells: []
     };
 
     grid.init = function(){
-        for(let i = 0; i< size*size; i++){
+        for(let i = 0; i< grid.size*grid.size; i++){
             grid.cells.push(null);
         }
     };
@@ -27,6 +27,16 @@ UTILITY.Grid.new = function(size, cellSize){
         let y = Math.trunc(index / grid.size);
         let x = index % grid.size;
         return new Vector2(x, y);
+    };
+    grid.getRectByCoords = function(coords){
+        let x = coords.x * grid.cellSize;
+        let y = coords.y * grid.cellSize;
+        let w = grid.cellSize;
+        let h = grid.cellSize;
+        return new Rect(
+            new Vector2(x, y),
+            new Vector2(w, h)
+        );
     };
     grid.getCellByCoords = function(coords){
         if(coords.x < 0 || coords.y < 0){
@@ -57,6 +67,17 @@ UTILITY.Grid.new = function(size, cellSize){
         for(let i = 0; i< grid.size; i++){
             for(let j = 0; j<grid.size; j++){
                 coords.push({ x: i, y: j});
+            }
+        }
+        return coords;
+    };
+    grid.getEmptyCoordsList = function(){
+        let coords = [];
+        for(let i = 0; i< grid.size; i++){
+            for(let j = 0; j<grid.size; j++){
+                if(grid.getCellByCoords({x: i, y: j}) == null){
+                    coords.push({ x: i, y: j});
+                }
             }
         }
         return coords;

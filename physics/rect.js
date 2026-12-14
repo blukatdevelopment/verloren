@@ -133,6 +133,17 @@ const RectPrototype = {
         this.position.x = orTopLeft.x - (this.size.x + 1);
       }
     },
+    area(){
+        return this.size.x * this.size.y;
+    },
+    randomPoint(){
+        let tl = this.topLeft();
+        let br = this.bottomRight();
+        return new Vector2(
+            UTILITY.randRange(tl.x, br.x),
+            UTILITY.randRange(tl.y, br.y)
+        );
+    },
     toString(){
         let ret = "Rect[";
         ret += this.position.toString();

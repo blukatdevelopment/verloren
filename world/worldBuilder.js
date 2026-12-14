@@ -76,7 +76,6 @@ WORLD.Builder.Cells = function(parent){
 		i: 0,
 		worldSize: 0,
 		coordsList: [],
-		doors: [],
 		exterior: null
 	};
 	ec.isSetup = false;
@@ -86,33 +85,24 @@ WORLD.Builder.Cells = function(parent){
 			return;
 		}
 		if(ec.i < ec.worldSize){
-			if(ec.doors.length > 0){
-				ec.generateInterior();
-			}
-			else{
-				ec.generateExterior();
-			}
+			ec.generateExterior();
 		}
 		else{
 			ec.session.activeLevel = ec.session.getOverworldCell(new Vector2(0,0));
 		    ec.parent.process = WORLD.Builder.Processes.Finish;	
 		}
 	};
-	ec.generateInterior = function(){
-		let door = ec.doors.shift();
-		ec.session.linkDoorToCell(door, ec.exterior);
-	};
 	ec.generateExterior = function(){
 		ec.i++;
 		let coords = ec.coordsList.shift();
 		let terrain = ec.parent.terrainGrid.getCellByCoords(coords);
-		let generator = ec.getGenByTerrain(terrain);
-		ec.exterior = generator();
+		ec.exterior = LEVEL.Generate.GrassyLevel();
+		ec.exterior.featureGenerator = WORLD.Terrain.Feature.Generator(ec.exterior);
 		ec.exterior.terrain = terrain;
 		ec.exterior.coords = coords;
+		ec.exterior.featureGenerator.populateFeatures();
 		ec.session.addOverworldCell(ec.exterior);
-		ec.doors = ec.exterior.getDoors();
-		ec.parent.task = "Generating overworld cells."
+		ec.parent.task = "Generating overworld features."
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);
 	};
 	ec.getGenByTerrain = function(terrain){

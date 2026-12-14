@@ -19,13 +19,38 @@ LEVEL.Generate.Cell.new = function(data, rect){
             UTILITY.randRange(minY, maxY)
         );
     };
+    cg.placeItemsInRect = function(itemName, count, rect){
+        for(let i = 0; i < count; i++){
+            let stack = ENTITY.ItemStack.new(ITEMS.create(itemName, 1, 0));
+            stack.canPassivePickup = false;
+            cg.placeEntityRandomly(stack);
+        }
+    };
+    cg.placeEntitiesInRect = function(constructor, count, rect){
+        for(let i = 0; i < count; i++){
+            cg.placeEntityRandomly(constructor());
+        }
+    };
+    cg.placeEntityInRect = function(entity, rect){
+        let iterations = 0;
+
+        while(iterations < 5000){
+            iterations++;
+            entity.position = cg.getRandomPosition();
+            if(cg.canPlace(entity)){
+                iterations = 5000;
+            }
+        }
+
+        cg.addEntity(entity);
+    };
     cg.placeItemsRandomly = function(itemName, count){
         for(let i = 0; i < count; i++){
             let stack = ENTITY.ItemStack.new(ITEMS.create(itemName, 1, 0));
             stack.canPassivePickup = false;
             cg.placeEntityRandomly(stack);
         }
-    }
+    };
     cg.placeEntitiesRandomly = function(constructor, count){
         for(let i = 0; i < count; i++){
             cg.placeEntityRandomly(constructor());

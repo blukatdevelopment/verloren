@@ -14,7 +14,11 @@ PHYSICS.CellGrid.new = function(colliders, size){
         for(let collider of colliders){
             let cellIndex = grid.posToCellIndex(collider.absoluteRect().position);
             if(grid.cells[cellIndex] != null){
+                console.log("Placing entity " + collider.parent.entityId + " at " + cellIndex);
                 grid.cells[cellIndex].push(collider);
+            }
+            else{
+                console.log("Can't place collider " + collider.parent.entityId);
             }
         }
     };
@@ -33,6 +37,14 @@ PHYSICS.CellGrid.new = function(colliders, size){
         let y = Math.trunc(index / grid.size);
         let x = index % grid.size;
         return new Vector2(x, y);
+    };
+    grid.removeCollider = function(collider){
+        let pos = collider.absoluteRect().position;
+        let index = grid.posToCellIndex(pos);
+        grid.cells[index] = grid.cells[index].filter((col) => col.parent.entityId !== collider.parent.entityId);
+    };
+    grid.getCollidersByIndex = function(index){
+        return grid.cells[index];
     };
     grid.getCollidersAtCell = function(coords){
         let index = grid.coordsToIndex(coords);

@@ -10,6 +10,16 @@ ENTITYFACTORY.Bush = function(){
         SPRITES.static.scenery64.bush,
         new Rect(new Vector2(0, 30), new Vector2(64, 8))
     );
+
+    ent.breakable = true;
+    ent.requiresBreakableTag = false;
+    ent.durability = 12;
+    ent.breakableTags = [STATS.AttackTags.Slashing];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stick), 3, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
+
+
     ent.isUpdateNeeded = false;
     return ent;
 };
@@ -22,6 +32,15 @@ ENTITYFACTORY.BerryBush = function(){
         new Rect(new Vector2(0, 30), new Vector2(64, 8))
     );
     
+    ent.breakable = true;
+    ent.requiresBreakableTag = false;
+    ent.durability = 12;
+    ent.breakableTags = [STATS.AttackTags.Slashing];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Stick), 3, 1);
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 2, 1);
+
+
     ent.harvestable = true;
     ent.harvested = false;
     ent.harvestItems = [ITEMS.create(ITEMS.Names.RedBerry, 1, null)];
@@ -121,6 +140,17 @@ ENTITYFACTORY.GrassBed = function(){
         new Vector2(0,0),
         new Vector2(32,32)
     );
+
+
+    ent.breakable = true;
+    ent.requiresBreakableTag = false;
+    ent.durability = 24;
+    ent.breakableTags = [STATS.AttackTags.Slashing];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Fiber), 1, 20);
+    ent.isUpdateNeeded = false;
+
+
     ent.onInteract = ENTITY.Interactions.sleep;
     ent.collider.rigid = false;
     ent.name = ENTITY.ENTITIES.GrassBed

@@ -12,6 +12,7 @@ PHYSICS.Controller.new = function(){
     };
     ctl.unregisterCollider = function(collider){
         ctl.colliders = ctl.colliders.filter((cl) => cl !== collider);
+        ctl.collisionGrid.removeCollider(collider);
     };
     ctl.checkForCollision = function(excludeList, collider){
         // Used by BoxCollider.moveAndCollideShort()

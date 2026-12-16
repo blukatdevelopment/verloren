@@ -26,7 +26,7 @@ PHYSICS.Controller.new = function(){
                     let col = new Collision(collider, cl);
                     return col;
                 }
-            }         
+            }
         }
         return null;
     };

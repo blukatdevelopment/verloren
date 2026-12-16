@@ -92,9 +92,10 @@ ACTOR.new = function(){
       // No need to update grid
       return;
     }
-    let cols = grid.getCollidersAtCell(startCellIndex);
-    cols = cols.filter((col) => col !== atr.collider);
-    grid.getCollidersAtCell(endCellIndex).push(atr.collider);
+    atr.position = startPos;
+    grid.removeCollider(atr.collider);
+    atr.position = dest;
+    grid.addCollider(atr.collider);
   };
   atr.destroyItem = function(item){
     atr.hotbar.removeItem(item);

@@ -170,3 +170,22 @@ UTILITY.download = function(data, fileName){
     document.body.removeChild(l);
     URL.revokeObjectURL(url);
 };
+
+UTILITY.shiftX = function(array, x){
+    let ret = [];
+    for(let i = 0; i < x; i++){
+        ret.push(array.shift());
+    }
+    return ret;
+};
+
+UTILITY.shuffle = function(array) {
+  let currentIndex = array.length;
+
+  while (currentIndex != 0) {
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+};

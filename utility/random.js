@@ -16,3 +16,12 @@ RANDOM.chance = function(size){
 RANDOM.choice = function(optionsList){
   return optionsList[UTILITY.randRange(0, optionsList.length-1)];
 };
+
+RANDOM.choiceX = function(optionsList, x){
+	let ret = [];
+	for(let i = 0; i < x; i++){
+		ret.push(RANDOM.choice(optionsList));
+	}
+  	return ret;
+};
+

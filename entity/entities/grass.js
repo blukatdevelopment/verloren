@@ -8,7 +8,7 @@ ENTITYFACTORY.Bush = function(){
     let ent = BaseEntity2(
         ENTITY.ENTITIES.Bush,
         SPRITES.static.scenery64.bush,
-        new Rect(new Vector2(0, 56), new Vector2(64, 8))
+        new Rect(new Vector2(0, 30), new Vector2(64, 8))
     );
     ent.isUpdateNeeded = false;
     return ent;
@@ -19,7 +19,7 @@ ENTITYFACTORY.BerryBush = function(){
     let ent = BaseEntity2(
         ENTITY.ENTITIES.BerryBush,
         SPRITES.static.scenery64.berryBush,
-        new Rect(new Vector2(0, 56), new Vector2(64, 8))
+        new Rect(new Vector2(0, 30), new Vector2(64, 8))
     );
     
     ent.harvestable = true;
@@ -35,7 +35,7 @@ ENTITYFACTORY.BirchTree = function(){
     let ent = BaseEntity2(
         ENTITY.ENTITIES.BirchTree,
         SPRITES.static.scenery64.tree,
-        new Rect(new Vector2(24,56), new Vector2(8,8))
+        new Rect(new Vector2(24,36), new Vector2(8,8))
     );
     
     ent.breakable = true;

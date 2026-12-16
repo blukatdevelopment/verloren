@@ -34,12 +34,12 @@ GENERATE.blockPlacementSteps = function(data, rect, entConstructor, density){
         density
     );
     steps.push(...GENERATE.batchPlacementSteps(
-        data, rect, entCount, entConstructor
+        data, rect, entConstructor, entCount
     ));
     return steps;
 };
 
-GENERATE.batchPlacementSteps = function(data, rect, count, constructor){
+GENERATE.batchPlacementSteps = function(data, rect, constructor, count){
     let steps = [];
     let batchSize = GENERATE.entityBatchSize;
     let fullBatches = Math.trunc(count/batchSize);
@@ -66,9 +66,15 @@ GENERATE.getEntityCount = function(rect, entity, density){
 
 GENERATE.placeInRect = function(data, rect, constructor, entCount){
     let i = 0;
-    while(i < 1000 && entCount > 0){
+    let limit = 50;
+    if(limit < entCount){
+        limit = entCount;
+    }
+    while(i < limit && entCount > 0){
         i++;
         let ent = constructor();
+        // Player should have to manually pick up placed stacks
+        ent.canPassivePickup = false;
         ent.position = rect.randomPoint().snapToGrid(16);
         if(GENERATE.canPlaceEntity(ent, data)){
             GENERATE.placeEntity(ent, data);

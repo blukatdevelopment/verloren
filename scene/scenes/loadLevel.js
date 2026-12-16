@@ -16,14 +16,14 @@ SCENE.SCENES.LoadLevel = function(){
 		if(ll.level == null){
 			ll.level = SESSION.ActiveLevel();
 			console.log("Active level is " + ll.level);
-			if(ll.level.featureGenerator != null){
-				console.log("featureGenerator was not null");
+			if(ll.level.builder != null){
+				console.log("builder was not null");
 				ll.generating = true;
-				ll.builder = WORLD.Cell.Builder.new(ll.level.featureGenerator);
-				ll.level.featureGenerator = null;
+				ll.builder = ll.level.builder;
+				ll.level.builder = null;
 			}
 			else{
-				console.log( ll.level.name + " featureGenerator was null");
+				console.log( ll.level.name + " builder was null");
 			}
 		}
 

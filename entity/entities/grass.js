@@ -35,7 +35,7 @@ ENTITYFACTORY.BirchTree = function(){
     let ent = BaseEntity2(
         ENTITY.ENTITIES.BirchTree,
         SPRITES.static.scenery64.tree,
-        new Rect(new Vector2(24,56), new Vector2(8,8)) 
+        new Rect(new Vector2(24,56), new Vector2(8,8))
     );
     
     ent.breakable = true;

@@ -97,10 +97,9 @@ WORLD.Builder.Cells = function(parent){
 		let coords = ec.coordsList.shift();
 		let terrain = ec.parent.terrainGrid.getCellByCoords(coords);
 		ec.exterior = LEVEL.Generate.GrassyLevel();
-		ec.exterior.featureGenerator = WORLD.Terrain.Feature.Generator(ec.exterior);
 		ec.exterior.terrain = terrain;
 		ec.exterior.coords = coords;
-		ec.exterior.featureGenerator.populateFeatures();
+		ec.exterior.builder = GENERATE.getBuilder(ec.exterior);
 		ec.session.addOverworldCell(ec.exterior);
 		ec.parent.task = "Generating overworld features."
 		ec.parent.progress = Math.trunc(ec.i/ec.worldSize * 100);

@@ -54,3 +54,4 @@ WORLD.Terrain.Feature = {};
 WORLD.Cell = {};
 let SESSION = {};
 let DIALOGUE = {};
+let GENERATE = {};

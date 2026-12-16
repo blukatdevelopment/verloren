@@ -24,7 +24,7 @@ SETTINGS.PiecesPerHeart = 4;
 
 // Overworld gen settings
 SETTINGS.overworldSize = 2; // Size of square grid of cells
-SETTINGS.overworldCellSize = 1024; // Size of each square cell
+SETTINGS.overworldCellSize = 4096; // Size of each square cell
 
 // States that effect rendering.
 let GAMESTATES = {};

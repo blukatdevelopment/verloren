@@ -112,6 +112,17 @@ CRAFTING.Config.starterPack = function(){
         ],
         CRAFTING.Ingredient.new(ITEMS.Names.GrassBed, 1)
     ));
+
+    CRAFTING.RecipeNames.Hammer = "Hammer";
+    recipes.push(CRAFTING.Recipe.new(
+        CRAFTING.RecipeNames.Hammer,
+        [
+            CRAFTING.Ingredient.new(ITEMS.Names.Wood, 1),
+            CRAFTING.Ingredient.new(ITEMS.Names.Stick, 1)
+        ],
+        CRAFTING.Ingredient.new(ITEMS.Names.Hammer, 1)
+    ));
+
     
     return recipes;
 };

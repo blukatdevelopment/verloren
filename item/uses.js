@@ -71,3 +71,11 @@ ITEMS.Uses.placeEntity = function(actor, entity){
 	SCENE.createEntity(entity);
 	return true;
 };
+
+ITEMS.Uses.startBuild = function(){
+	console.log("Starting build");
+};
+
+ITEMS.Uses.openBuildMenu = function(){
+	console.log("Opening build menu");
+};

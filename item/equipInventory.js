@@ -26,5 +26,12 @@ ITEMS.EquipInventory.new = function(size, linkedActor){
             }
         }
     };
+    ei.update = function(){
+        for(let item of ei.slots){
+            if(item && item.needsUpdate){
+                item.update(linkedActor);
+            }
+        }
+    };
     return ei;
 };

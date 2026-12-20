@@ -14,6 +14,9 @@ ITEMS.Inventory.new = function(size){
     inv.containsItem = function(item){
         for(let i = 0; i < inv.slots.length; i++){
             let slotItem = inv.slots[i];
+            if(slotItem && item){
+                console.log("Comparing " + item.itemId + ", " + slotItem.itemId);
+            }
             if(item == slotItem){
                 return true;
             }

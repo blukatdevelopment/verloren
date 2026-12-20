@@ -38,6 +38,9 @@ ACTOR.new = function(){
     if(atr.stats){
       atr.stats.update();
     }
+    if(atr.paperdoll){
+      atr.paperdoll.update();
+    }
   };
   atr.emitLight = function(radius){
     let rect = new Rect(
@@ -374,6 +377,7 @@ ACTOR.new = function(){
       return; // Slot is full. Don't replace.
     }
     if(!atr.hotbar.containsItem(item)){
+      console.log("item is not in hotbar");
       return; // This item's not in the hotbar
     }
     atr.paperdoll.setItem(slot, item);

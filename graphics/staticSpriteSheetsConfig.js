@@ -57,7 +57,7 @@ SETTINGS.staticSheetList.push({
         "Grass", "Shrub1", "Shrub2", "Shrub3",
         "Resin", "Torch", "Wood", "Cultivator",
         "Plot", "Oats", "StonePickaxe", "Fiber",
-        "GrassBed"
+        "GrassBed", "Hammer"
     ]
 });
 

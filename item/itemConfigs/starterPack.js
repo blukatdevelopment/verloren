@@ -127,5 +127,20 @@ ITEMS.Config.starterPack = function(){
             use: ITEMS.Uses.placeGrassBed
     });
 
+    ITEMS.Names.Hammer = "Hammer";
+    config.push({
+            type: ITEMS.Types.Gear,
+            name: ITEMS.Names.Hammer,
+            description: "If you build it, they will come.",
+            sprite: SPRITES.static.items.Hammer,
+            stackSize: 1,
+            effects: [],
+            slots: [ GEAR.slots.hand ],
+            primaryUse: ITEMS.Uses.startBuild,
+            secondaryUse: ITEMS.Uses.openBuildMenu,
+            needsUpdate: true,
+            update: ITEMS.Updates.ShowBuildPlacement
+    });
+
     return config;
 };

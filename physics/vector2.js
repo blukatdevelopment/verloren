@@ -33,6 +33,22 @@ const Vector2Prototype = {
         ret.y = Math.trunc(ret.y/gridSize) * gridSize;
         return ret;
     },
+    directionsToward(other){
+        let ret = [];
+        if(other.x < this.x){
+            ret.push(DIRECTIONS.north);
+        }
+        if(other.y > this.y){
+            ret.push(DIRECTIONS.south);
+        }
+        if(other.x > this.x){
+            ret.push(DIRECTIONS.east);
+        }
+        if(other.x < this.x){
+            ret.push(DIRECTIONS.west);
+        }
+        return ret;
+    },
     move(direction, magnitude){
         let ret = new Vector2(this.x, this.y);
         switch(direction){

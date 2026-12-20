@@ -12,6 +12,7 @@ ACTORFACTORY.Deer = function(){
   se.agent = agent;
   se.animator = anm;
   se.lockCamera = false;
+  se.visionDistance = 256;
 
   se.setCollider(new BoxCollider());
   se.getCollider().rect.position = new Vector2(13, 0);

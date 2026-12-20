@@ -13,9 +13,11 @@ ACTORFACTORY.PlayerOne = function(){
   pone.agent = agent;
   pone.animator = anm;
   pone.lockCamera = true;
+  pone.visionDistance = 256;
   pone.setCollider(new BoxCollider());
   pone.getCollider().rect.position = new Vector2(10, 0);
   pone.getCollider().rect.size = new Vector2(12, 32);
+  pone.getCollider().parent = pone;
   pone.name = ACTOR.Names.PlayerOne;
   pone.entityName = ACTOR.Names.PlayerOne;
   pone.isPlayer = function(){ return true; }

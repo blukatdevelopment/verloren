@@ -8,14 +8,16 @@ ACTORFACTORY.Slime = function(){
   let asm = ACTOR.AnimationStateMachine.new(name, SPRITES.animations[config.name], anm);
   asm.linkToActor(se);
   se.stateMachine = asm;
-  let agent = AGENT.SIMPLE_ENEMY.new(se);
-  se.agent = agent;
+  se.agent = AGENT.Slime.new();
+  se.agent.actor = se;
   se.animator = anm;
   se.lockCamera = false;
+  se.visionDistance = 128;
 
   se.setCollider(new BoxCollider());
   se.getCollider().rect.position = new Vector2(0, 0);
   se.getCollider().rect.size = new Vector2(32, 32);
+  se.getCollider().parent = se;
   se.name = ACTOR.Names.Slime;
   se.entityName = ACTOR.Names.Slime;
   se.label = se.name;

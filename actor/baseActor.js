@@ -4,6 +4,7 @@
 // inherits base entity
 ACTOR.new = function(){
   let atr = new BaseEntity();
+  atr.agent = null;
   atr.stateMachine = null;
   atr.prevPosition = new Vector2(0, 0);
   atr.direction = DIRECTIONS.east;
@@ -23,6 +24,8 @@ ACTOR.new = function(){
   atr.damageLabelFrames = 0;
   atr.itemsDrawn = false;
   atr.lootTable = false;
+  atr.tags.push("actor");
+  atr.agentState = {};
   atr.update = function(){
     atr.stateMachine.update();
     if(atr.hasTag("player")){
@@ -53,7 +56,6 @@ ACTOR.new = function(){
       return;
     }
     atr.moving = true;
-    let startPos = atr.position;
     let speed = atr.stats.getAttribute(STATS.Attributes.speed);
     let dest = new Vector2(atr.position.x, atr.position.y);
     
@@ -75,7 +77,21 @@ ACTOR.new = function(){
         atr.direction = direction;
       break;
     }
-    if(atr.collider.moveAndCollideShort(dest, false, null)){
+    atr.moveTo(dest);
+    
+  };
+  atr.moveToward = function(point){
+    if(!atr.cooldown){
+      return;
+    }
+    atr.moving = true;
+    let speed = atr.stats.getAttribute(STATS.Attributes.speed);
+    let destination = atr.position.moveToward(point, speed);
+    atr.moveTo(destination);
+  };
+  atr.moveTo = function(destination){
+    let startPos = atr.position;
+    if(atr.collider.moveAndCollideShort(destination, false, null)){
       return;
     }
     if(SCENE.getLevelRenderer() == null){
@@ -87,14 +103,14 @@ ACTOR.new = function(){
     }
     let grid = physics.grid;
     let startCellIndex = grid.posToCellIndex(startPos);
-    let endCellIndex = grid.posToCellIndex(dest);
+    let endCellIndex = grid.posToCellIndex(destination);
     if(startCellIndex == endCellIndex){
       // No need to update grid
       return;
     }
     atr.position = startPos;
     grid.removeCollider(atr.collider);
-    atr.position = dest;
+    atr.position = destination;
     grid.addCollider(atr.collider);
   };
   atr.destroyItem = function(item){
@@ -508,6 +524,33 @@ ACTOR.new = function(){
       }
     }
     return itemStacks;
+  };
+  atr.scanForActors = function(){
+    let vision = atr.visionDistance;
+    let rect = new Rect(new Vector2(0,0), new Vector2(vision, vision));
+    rect.recenter(atr.centeredPosition());
+
+    let ret = [];
+    let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);  
+    for(let cl of colliders){
+      if(cl.parent && cl.parent.hasTag("actor")){
+        ret.push(cl.parent);
+      }
+    }
+    return ret;
+  };
+  atr.scanForEnemies = function(){
+    let ret = [];
+    for(let actor of atr.scanForActors()){
+      if(atr.isEnemy(actor)){
+        ret.push(actor);
+      }
+    }
+    return ret;
+  };
+  atr.isEnemy = function(actor){
+    console.log(actor.name);
+    return actor.hasTag("player");
   };
   return atr;
 };

@@ -90,7 +90,6 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("StickStack", new Vector2(608,896))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("StickStack", new Vector2(848,880))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("AppleStack", new Vector2(880,720))));
-    //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", new Vector2(736,592))));
     //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", new Vector2(848,816))));
     //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", new Vector2(480,848))));
     //data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Deer", new Vector2(176,432))));
@@ -134,4 +133,5 @@ LEVEL.Generate.Cell.Debug = function(data, rect){
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Grass", new Vector2(704,944))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("GrassBedStack", new Vector2(480,480))));
     data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Boulder", new Vector2(500,500))));
+    data.entities.push(ENTITYFACTORY.Load(ENTITY.Data.new("Slime", new Vector2(500,800))));
 };

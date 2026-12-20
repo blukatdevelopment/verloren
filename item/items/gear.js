@@ -5,10 +5,19 @@ ITEMS.Gear.Types.Armor = "Armor";
 ITEMS.Gear.Types.Weapon = "Weapon";
 
 
-ITEMS.Gear.Properties = ["effects", "slots", "attacks", "primaryUse", "secondaryUse",
+ITEMS.Gear.Properties = [
+        "effects", "slots", "attacks", "primaryUse", "secondaryUse",
         "healthCost", "energyCost", "magicCost", "durabilityMax", "stackSize",
         "gearType", "sprite", "type", "gearType", "name", "description", "quantity",
-        "durability", "inventory", "primaryUse", "secondaryUse", "tags"];
+        "durability", "inventory", "primaryUse", "secondaryUse", "tags",
+        "update", "needsUpdate"];
+
+ITEMS.Gear.getProperties = function(){
+    let ret = [];
+    ret.push(...ITEMS.BaseItem.Properties);
+    ret.push(...ITEMS.Gear.Properties);
+    return ret;
+};
 
 ITEMS.Gear.new = function(){
     let g = new BaseItem();

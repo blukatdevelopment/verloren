@@ -4,7 +4,8 @@
 ITEMS.BaseItem = {};
 ITEMS.BaseItem.Properties = [
     "name", "sprite", "quantity", "stackSize", "durability",
-    "description", "durabilityMax", "getCrop", "tags", "use"
+    "description", "durabilityMax", "getCrop", "tags", "use",
+    "update", "needsUpdate"
 ];
 function BaseItem(){
     this.type = ITEMS.Types.Base;

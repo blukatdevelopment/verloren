@@ -55,9 +55,10 @@ UTILITY.closeDialogue = function(){
 };
 
 UTILITY.Interaction = {};
-UTILITY.Interaction.new = function(initiator){
+UTILITY.Interaction.new = function(initiator, target){
     let interaction = {
-        initiator: initiator
+        initiator: initiator,
+        target: target // entity being interacted with
     };
     return interaction;
 };

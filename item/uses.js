@@ -78,10 +78,14 @@ ITEMS.Uses.startBuild = function(item, actor){
 		return;
 	}
 	let structure = actor.blueprint.constructor();
-	if(ITEMS.Uses.placeEntity(actor, structure)){
+	let buildSite = ENTITYFACTORY.BuildSite();
+	buildSite.blueprint = actor.blueprint;
+	buildSite.lootTable = ITEMS.Inventory.new(actor.blueprint.materials.length);
+	buildSite.inventory = buildSite.lootTable;
+	buildSite.inventory.ignoreStackSize = true;
+	if(ITEMS.Uses.placeEntity(actor, buildSite)){
 		console.log("Successfully placed " + actor.blueprint.name);
 	}
-	
 };
 
 // Secondary Use

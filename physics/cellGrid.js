@@ -42,7 +42,9 @@ PHYSICS.CellGrid.new = function(colliders, size){
         let coordsList = center.getAdjacencyGrid();
         for(let coords of coordsList){
             let index = grid.coordsToIndex(coords);
-            grid.cells[index] = grid.cells[index].filter((col) => col.parent.entityId != collider.parent.entityId);
+            if(grid.cells[index]){
+                grid.cells[index] = grid.cells[index].filter((col) => col.parent.entityId != collider.parent.entityId);
+            }
         }
     };
     grid.addCollider = function(collider){

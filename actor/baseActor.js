@@ -270,7 +270,7 @@ ACTOR.new = function(){
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
     for(let cl of colliders){
-      cl.parent.onInteract(UTILITY.Interaction.new(atr));
+      cl.parent.onInteract(UTILITY.Interaction.new(atr, cl.parent));
     }
   };
   atr.interactAtPoint = function(point){
@@ -280,7 +280,7 @@ ACTOR.new = function(){
 
     let colliders = atr.collider.controller.rectHitScan([atr.getEntityId()], rect);
     for(let cl of colliders){
-      cl.parent.onInteract(UTILITY.Interaction.new(atr));
+      cl.parent.onInteract(UTILITY.Interaction.new(atr, cl.parent));
     }
   };
   atr.onCollide = function(collision){};

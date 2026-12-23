@@ -1,11 +1,11 @@
 BUILDING.Blueprint = {};
-BUILDING.Blueprint.new = function(name, materials, constructor){
+BUILDING.Blueprint.new = function(name, materials, buildingConstructor){
     let b = {
         name: name,
         materials: materials,
-        constructor: constructor
+        buildingConstructor: buildingConstructor
     };
-    b.instance = constructor();
+    b.instance = buildingConstructor();
     b.sprite = b.instance.renderer.sprite;
     b.toString = function(){
         let str = b.name + " materials(";
@@ -14,6 +14,17 @@ BUILDING.Blueprint.new = function(name, materials, constructor){
         }
         str += ")";
         return str;
+    };
+    b.materialsNeeded = function(inventory){
+        let ret = [];
+        for(let material of b.materials){
+            let quantNeeded = material.quantity;
+            quantNeeded -= inventory.queryItemQuantity(material.itemName);
+            if(quantNeeded > 0){
+                ret.push(CRAFTING.Ingredient.new(material.itemName, quantNeeded));
+            }
+        }
+        return ret;
     };
     return b;
 };

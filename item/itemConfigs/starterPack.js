@@ -47,7 +47,7 @@ ITEMS.Config.starterPack = function(){
             name: ITEMS.Names.Rock,
             description: "Has some heft to it",
             sprite: SPRITES.static.items.Rock,
-            stackSize: 8
+            stackSize: 1
     });
 
     ITEMS.Names.Resin = "Resin";

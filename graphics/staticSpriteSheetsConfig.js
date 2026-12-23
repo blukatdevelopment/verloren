@@ -114,7 +114,7 @@ SETTINGS.staticSheetList.push({
     sprites: [
         "tree", "bush", "berryBush",
         "boulder", "slimepit", "hovel",
-        "campfire", "caveEntrance"
+        "campfire", "caveEntrance", "buildSite"
     ]
 });
 SETTINGS.staticSheetList.push({

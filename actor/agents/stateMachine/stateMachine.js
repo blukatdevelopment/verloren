@@ -17,7 +17,9 @@ let StateMachinePrototype = {
     update(){
         if(this.activeState){
             let mappedState = this.statesMap[this.activeState];
-            this[mappedState](this.actor);
+            if(this[mappedState]){
+                this[mappedState](this.actor);
+            }            
         }
     },
     setActiveState(state){

@@ -181,3 +181,41 @@ ENTITYFACTORY.Hovel = function(){
     ent.entityName = ENTITY.ENTITIES.Hovel;
     return ent;
 };
+
+ENTITY.ENTITIES.BuildSite = "BuildSite";
+ENTITYFACTORY.BuildSite = function(){
+    let ent = new BaseEntity();
+    ent.renderer.sprite = SPRITES.static.scenery64.buildSite;
+    ent.collider.rect = new Rect(
+        new Vector2(0,0),
+        new Vector2(64,64)
+    );
+    ent.collider.rigid = true;
+
+
+    ent.onInteract = ENTITY.Interactions.buildSite;
+    ent.getLabel = function(){
+        if(ent.blueprint == null || ent.inventory == null){
+            return "";
+        }
+
+        let needed = ent.blueprint.materialsNeeded(ent.inventory);
+        if(needed.length < 1){
+            return "Completed!";
+        }
+        let ret = ent.blueprint.name;
+        ret += "(needs " + needed[0].quantity + " " + needed[0].itemName + ")";
+        return ret;
+    };
+
+    ent.breakable = true;
+    ent.requiresBreakableTag = false;
+    ent.durability = 12;
+    ent.breakableTags = [];
+    
+    ent.isUpdateNeeded = false;
+
+    ent.name = ENTITY.ENTITIES.Hovel;
+    ent.entityName = ENTITY.ENTITIES.Hovel;
+    return ent;
+};

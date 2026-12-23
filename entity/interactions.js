@@ -17,3 +17,38 @@ ENTITY.Interactions.sleep = function(interaction){
     TIME.advanceToDawn();
     UTILITY.notification("You wake at dawn feeling well-rested.");
 };
+
+ENTITY.Interactions.buildSite = function(interaction){
+    if(interaction.initiator == null){
+        // Only players get to accelerate time
+        return;
+    }
+    let actor = interaction.initiator;
+
+    if(interaction.target == null){
+        return;
+    }
+    let site = interaction.target;
+    if(site.blueprint == null || site.inventory == null){
+        return;
+    }
+    let blueprint = site.blueprint;
+    let inventory = site.inventory;
+    let needed = blueprint.materialsNeeded(inventory);
+    for(let materialNeeded of needed){
+        let quant = actor.queryItemQuantity(materialNeeded.itemName);
+        if(quant > 0){
+            actor.removeItemQuantity(materialNeeded.itemName, quant);
+            inventory.pickUp(ITEMS.create(materialNeeded.itemName, quant, 0));
+        }
+    }
+    if(blueprint.materialsNeeded(inventory).length > 0){
+        return;
+    }
+    console.log("Construction complete");
+    let building = blueprint.buildingConstructor();
+    building.position = site.position;
+    SCENE.createEntity(building);
+    site.lootTable = null;
+    site.destroy();
+};

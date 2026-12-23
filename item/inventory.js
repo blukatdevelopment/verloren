@@ -7,6 +7,7 @@ ITEMS.Inventory.new = function(size){
         slots: [],
         size: size,
         activeSlot: 0,
+        ignoreStackSize: false
     };
     for(let i = 0; i < size; i++){
         inv.slots.push(null);
@@ -77,7 +78,14 @@ ITEMS.Inventory.new = function(size){
         let quantityLeft = _item.quantity;
         for(let i = 0; i< inv.slots.length; i++){
             if(inv.slots[i] && _item.name == inv.slots[i].name){
-                quantityLeft = inv.slots[i].stack(quantityLeft);
+                if(inv.ignoreStackSize){
+                    inv.slots[i].quantity += quantityLeft;
+                    quantityLeft = 0;
+                }
+                else{
+                    quantityLeft = inv.slots[i].stack(quantityLeft);    
+                }
+                
             }
             if(quantityLeft == 0){
                 return 0;
@@ -144,6 +152,35 @@ ITEMS.Inventory.new = function(size){
             }
         }
         return quantityLeft;
+    };
+    // Empties inventory
+    inv.getLoot = function(){
+        let ret = [];
+        for(let i = 0; i < inv.slots.length; i++){
+            let slot = inv.slots[i];
+            if(slot){
+                if(inv.ignoreStackSize){
+                    ret.push(...inv.breakIntoStacks(slot));
+                }
+                else{
+                    ret.push(slot);    
+                }
+                
+            }
+            inv.slots[i] = null;
+        }
+        return ret;
+    };
+    inv.breakIntoStacks = function(item){
+        let ret = [];
+        for(let i = 0; i < Math.trunc(item.quantity/item.stackSize); i++){
+            ret.push(ITEMS.create(item.name, item.quantity, 0));
+        }
+        let remainder = item.quantity % item.stackSize;
+        if(remainder > 0){
+            ret.push(Items.create(item.name, remainder, 0));
+        }
+        return ret;
     };
     return inv;
 };

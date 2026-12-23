@@ -163,10 +163,11 @@ LEVEL.Renderer.new = function(){
     };
     lr.addEntity = function(entity){
         if(entity == null){
+            console.log("Entity was null");
             return;
         }
         lr.entities.push(entity);
-        lr.physics.registerCollider(entity.getCollider());
+        lr.physics.registerCollider(entity.collider);
         if(entity.updateNeeded()){
             lr.updateList.push(entity);
         }

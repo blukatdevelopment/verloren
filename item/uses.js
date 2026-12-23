@@ -60,7 +60,7 @@ ITEMS.Uses.placeEntity = function(actor, entity){
 		cursor,
 		entity.collider.rect.size
 	);
-	let colliders = actor.collider.controller.rectHitScan([actor.getEntityId()], rect);
+	let colliders = actor.collider.controller.rectHitScan([], rect);
 	for(let collider of colliders){
 		if(collider.rigid){
 			return false;
@@ -72,10 +72,20 @@ ITEMS.Uses.placeEntity = function(actor, entity){
 	return true;
 };
 
-ITEMS.Uses.startBuild = function(){
-	console.log("Starting build");
+// Primary use
+ITEMS.Uses.startBuild = function(item, actor){
+	if(actor == null || actor.activeBuild == null){
+		return;
+	}
+	if(ITEMS.Uses.placeEntity(actor, actor.activeBuild)){
+		console.log("Successfully placed " + actor.activeBuild.entityName);
+	}
+	
 };
 
-ITEMS.Uses.openBuildMenu = function(){
-	console.log("Opening build menu");
+// Secondary Use
+ITEMS.Uses.openBuildMenu = function(item, actor){
+	
+	actor.activeBuild = ENTITYFACTORY.Hovel();
+	console.log("Setting activeBuild to " + actor.activeBuild.entityName);
 };

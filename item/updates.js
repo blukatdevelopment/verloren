@@ -4,6 +4,9 @@
 ITEMS.Updates = {};
 
 ITEMS.Updates.ShowBuildPlacement = function(actor){
-	console.log("Showing build placement");
-	// Draw it on the screen
+    if(actor.activeBuild == null){
+        //console.log("No build selected");
+        return;
+    }
+    console.log("Showing placement of " + actor.activeBuild.entityName);
 };

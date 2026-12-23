@@ -9,6 +9,10 @@ PHYSICS.Controller.new = function(){
     ctl.registerCollider = function(collider){
         ctl.colliders.push(collider);
         collider.controller = ctl;
+        if(ctl.collisionGrid){
+            ctl.collisionGrid.addCollider(collider);
+        }
+        
     };
     ctl.unregisterCollider = function(collider){
         ctl.colliders = ctl.colliders.filter((cl) => cl !== collider);
@@ -68,7 +72,6 @@ PHYSICS.Controller.new = function(){
         }
         return cols;
     };
-    // Call this each frame before collision checks are made
     ctl.update = function(){
         if(ctl.levelData == null || ctl.levelData.levelRect == null){
             console.log("No level rect for physics calculations");

@@ -157,3 +157,27 @@ ENTITYFACTORY.GrassBed = function(){
     ent.entityName = ENTITY.ENTITIES.GrassBed;
     return ent;
 };
+
+ENTITY.ENTITIES.Hovel = "Hovel";
+ENTITYFACTORY.Hovel = function(){
+    let ent = new BaseEntity();
+    ent.renderer.sprite = SPRITES.static.scenery64.hovel;
+    ent.collider.rect = new Rect(
+        new Vector2(0,0),
+        new Vector2(64,48)
+    );
+    ent.collider.rigid = true;
+
+    ent.breakable = true;
+    ent.requiresBreakableTag = false;
+    ent.durability = 240;
+    ent.breakableTags = [];
+    ent.lootTable = ITEMS.LootTable.new();
+    ent.lootTable.addItem(ITEMS.getByName(ITEMS.Names.Rock), 1, 40);
+    ent.isUpdateNeeded = false;
+
+
+    ent.name = ENTITY.ENTITIES.Hovel;
+    ent.entityName = ENTITY.ENTITIES.Hovel;
+    return ent;
+};

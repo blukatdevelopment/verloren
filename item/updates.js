@@ -4,9 +4,9 @@
 ITEMS.Updates = {};
 
 ITEMS.Updates.ShowBuildPlacement = function(actor){
-    if(actor.activeBuild == null){
+    if(actor.blueprint == null){
         //console.log("No build selected");
         return;
     }
-    console.log("Showing placement of " + actor.activeBuild.entityName);
+    console.log("Showing placement of " + actor.blueprint.toString());
 };

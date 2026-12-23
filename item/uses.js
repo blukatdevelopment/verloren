@@ -74,18 +74,18 @@ ITEMS.Uses.placeEntity = function(actor, entity){
 
 // Primary use
 ITEMS.Uses.startBuild = function(item, actor){
-	if(actor == null || actor.activeBuild == null){
+	if(actor == null || actor.blueprint == null){
 		return;
 	}
-	if(ITEMS.Uses.placeEntity(actor, actor.activeBuild)){
-		console.log("Successfully placed " + actor.activeBuild.entityName);
+	let structure = actor.blueprint.constructor();
+	if(ITEMS.Uses.placeEntity(actor, structure)){
+		console.log("Successfully placed " + actor.blueprint.name);
 	}
 	
 };
 
 // Secondary Use
 ITEMS.Uses.openBuildMenu = function(item, actor){
-	
-	actor.activeBuild = ENTITYFACTORY.Hovel();
-	console.log("Setting activeBuild to " + actor.activeBuild.entityName);
+	actor.blueprint = BUILDING.GetByName(BUILDING.BlueprintNames.Hovel);
+	console.log("Setting activeBuild to " + actor.blueprint.name);
 };

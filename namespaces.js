@@ -58,3 +58,6 @@ WORLD.Cell = {};
 let SESSION = {};
 let DIALOGUE = {};
 let GENERATE = {};
+let BUILDING = {};
+BUILDING.Config = {};
+BUILDING.BlueprintNames = {}

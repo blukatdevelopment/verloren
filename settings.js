@@ -107,4 +107,5 @@ SETTINGS.init = function(){
 	}
 	ITEMS.init();
     CRAFTING.Config.init();
+    BUILDING.Config.init();
 };

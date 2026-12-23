@@ -48,6 +48,7 @@ MENUS.None = "None";
 MENUS.Equip = "Equip";
 MENUS.Craft = "Craft";
 MENUS.Dialogue = "Dialogue";
+MENUS.Build = "Build";
 
 // Graphics
 SETTINGS.viewportMin = 0;

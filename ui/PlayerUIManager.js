@@ -17,6 +17,7 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
     cm.dragged = null;
     cm.activeMenu = MENUS.None;
     cm.dialogue = UI.COMPONENTS.DialogueUIManager.new(cm);
+    cm.build = UI.COMPONENTS.BuildMenu.new(cm);
 
     cm.update = function(){
         // Always update notifications
@@ -36,6 +37,10 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
             else if(cm.activeMenu == MENUS.Craft){
                 cm.setActiveMenu(MENUS.Equip);
             }
+            else if(cm.activeMenu == MENUS.Build){
+                cm.setActiveMenu(MENUS.None);
+                SCENE.setGameState(GAMESTATES.play);
+            }
         }
 
         if(SCENE.getGameState() == GAMESTATES.play){
@@ -51,6 +56,9 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
         }
         if(cm.activeMenu == MENUS.Dialogue){
             cm.dialogue.update();
+        }
+        if(cm.activeMenu == MENUS.Build){
+            cm.build.update();
         }
     };
 
@@ -163,7 +171,12 @@ UI.COMPONENTS.PlayerUIManager.new = function(){
         else if(cm.activeMenu == MENUS.Dialogue){
             cm.dialogue.draw();
         }
-        
+        else if(cm.activeMenu == MENUS.Build){
+            cm.build.draw();
+            cm.hotbar.draw();
+            cm.inventory.draw();
+        }
+
         if(cm.dragged == null){
             return;
         }

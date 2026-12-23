@@ -90,6 +90,7 @@ ITEMS.Uses.startBuild = function(item, actor){
 
 // Secondary Use
 ITEMS.Uses.openBuildMenu = function(item, actor){
-	actor.blueprint = BUILDING.GetByName(BUILDING.BlueprintNames.Hovel);
-	console.log("Setting activeBuild to " + actor.blueprint.name);
+	UI.openMenu(MENUS.Build);
+	//actor.blueprint = BUILDING.GetByName(BUILDING.BlueprintNames.Hovel);
+	//console.log("Setting activeBuild to " + actor.blueprint.name);
 };

@@ -1,5 +1,5 @@
 /*##############################################################################
-# Base for other UI components
+# Craft menu
 ##############################################################################*/
 UI.COMPONENTS.CraftingMenu = {}; 
 UI.COMPONENTS.CraftingMenu.new = function(manager){

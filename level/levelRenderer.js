@@ -11,7 +11,8 @@ LEVEL.Renderer.new = function(){
         ui: null,
         lighting: GRAPHICS.LightingController.new(),
         levelRect: null,
-        data: null
+        data: null,
+        drawTasks: []
     };
     lr.init = function(){
         GRAPHICS.setDisplayMode(DISPLAY_MODES.camera);
@@ -131,6 +132,12 @@ LEVEL.Renderer.new = function(){
             ent.draw();
         }
         lr.lighting.draw();
+        if(lr.drawTasks){
+            for(let task of lr.drawTasks){
+                task();
+            }
+            lr.drawTasks = [];
+        }
         if(lr.ui){
             lr.ui.draw();    
         }
@@ -270,6 +277,9 @@ LEVEL.Renderer.new = function(){
         let cam = GRAPHICS.getCamera();
         GRAPHICS.centerCamera(new Vector2(lr.player.position.x, lr.player.position.y), true);
         cam.rect.position = lr.moveInBounds(cam.rect);
+    };
+    lr.queueDrawTask = function(func){
+        lr.drawTasks.push(func);
     };
     return lr;
 };

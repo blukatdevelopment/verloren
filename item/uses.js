@@ -53,7 +53,7 @@ ITEMS.Uses.placeEntity = function(actor, entity){
 	if(cursor == null){
 		return false;
 	}
-	cursor = cursor.snapToGrid(entity.collider.rect.size.x);
+	cursor = cursor.snapToGrid(16);
 	
 	// Do a hitscan for placement
 	let rect = new Rect(

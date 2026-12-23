@@ -5,8 +5,8 @@ BUILDING.Blueprint.new = function(name, materials, constructor){
         materials: materials,
         constructor: constructor
     };
-    let product = constructor();
-    b.sprite = product.renderer.sprite;
+    b.instance = constructor();
+    b.sprite = b.instance.renderer.sprite;
     b.toString = function(){
         let str = b.name + " materials(";
         for(let material of b.materials){

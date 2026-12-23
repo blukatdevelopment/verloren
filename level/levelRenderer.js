@@ -180,7 +180,8 @@ LEVEL.Renderer.new = function(){
       UTILITY.delayExecute(0, () => { lr.removeEntity(entity); });
     };
     lr.removeEntity = function(entity){
-      lr.entities = lr.entities.filter((ent) => ent !== entity);
+      lr.updateList = lr.updateList.filter((ent) => ent.entityId !== entity.entityId);
+      lr.entities = lr.entities.filter((ent) => ent.entityId !== entity.entityId);
       lr.physics.unregisterCollider(entity.getCollider());
     };
     lr.notification = function(message){

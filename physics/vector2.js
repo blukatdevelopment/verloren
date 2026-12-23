@@ -140,6 +140,18 @@ const Vector2Prototype = {
             ret.y = -1;
         }
         return ret;
+    },
+    // Returns 3x3 grid including these coords.
+    getAdjacencyGrid(){
+        let center = this.normalize();
+        let ret = [];
+        for(let i = -1; i < 2; i++){
+            for(let j = -1; j < 2; j++){
+                let offset = new Vector2(i, j);
+                ret.push(center.add(offset));
+            }
+        }
+        return ret;
     }
 };
 

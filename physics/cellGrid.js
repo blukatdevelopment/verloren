@@ -35,9 +35,15 @@ PHYSICS.CellGrid.new = function(colliders, size){
         return new Vector2(x, y);
     };
     grid.removeCollider = function(collider){
+        // Removes from a 3x3 grid of collision cells, to account
+        // for an entity laying across multiple
         let pos = collider.absoluteRect().position;
-        let index = grid.posToCellIndex(pos);
-        grid.cells[index] = grid.cells[index].filter((col) => col.parent.entityId !== collider.parent.entityId);
+        let center = grid.getCellCoords(pos);
+        let coordsList = center.getAdjacencyGrid();
+        for(let coords of coordsList){
+            let index = grid.coordsToIndex(coords);
+            grid.cells[index] = grid.cells[index].filter((col) => col.parent.entityId != collider.parent.entityId);
+        }
     };
     grid.addCollider = function(collider){
         let pos = collider.absoluteRect().position;

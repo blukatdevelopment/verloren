@@ -69,3 +69,10 @@ SESSION.GetDarkness = function(){
     }
     return 0;
 }
+SESSION.linkInternalDoor = function(door){
+    if(SESSION.INSTANCE == null || SESSION.INSTANCE.activeLevel == null){
+        console.log("Session or activelevel are null");
+        return;
+    }
+    SESSION.INSTANCE.linkDoorToCell(door, SESSION.INSTANCE.activeLevel);
+};

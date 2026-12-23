@@ -160,7 +160,7 @@ ENTITYFACTORY.GrassBed = function(){
 
 ENTITY.ENTITIES.Hovel = "Hovel";
 ENTITYFACTORY.Hovel = function(){
-    let ent = new BaseEntity();
+    let ent = ENTITY.Door.new("Cave", true, DIRECTIONS.south);
     ent.renderer.sprite = SPRITES.static.scenery64.hovel;
     ent.collider.rect = new Rect(
         new Vector2(0,0),

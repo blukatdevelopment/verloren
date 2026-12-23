@@ -50,7 +50,12 @@ PHYSICS.CellGrid.new = function(colliders, size){
     grid.addCollider = function(collider){
         let pos = collider.absoluteRect().position;
         let index = grid.posToCellIndex(pos);
-        grid.cells[index].push(collider);
+        if(grid.cells[index]){
+            grid.cells[index].push(collider);
+        }
+        else{
+            console.log("Invalid position " + pos);
+        } 
     };
     grid.getCollidersByIndex = function(index){
         return grid.cells[index];

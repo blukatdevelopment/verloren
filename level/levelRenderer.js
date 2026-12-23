@@ -47,7 +47,9 @@ LEVEL.Renderer.new = function(){
 
         console.log("Loading level " + data.name);
         lr.data = data;
+        lr.physics.clear();
         lr.physics.levelData = data;
+        lr.physics.refreshCollisionGrid();
         lr.scenery = [];
         lr.unlinkEntities();
         lr.linkPlayer(SESSION.GetPlayer());
@@ -57,13 +59,14 @@ LEVEL.Renderer.new = function(){
         if(lr.data.darkness != 0){
             lr.lighting.setDarkness(lr.data.darkness);
         }
+        
         for(let entity of data.entities){
             lr.addEntity(entity);
         }
         if(data.playerPosition){
             lr.placeEntityNear(data.playerPosition, lr.player);
         }
-        lr.physics.update();
+        lr.physics.refreshRigidCollidersList();         
     };
     lr.getData = function(){
         let data = lr.data;
@@ -86,7 +89,6 @@ LEVEL.Renderer.new = function(){
             lr.lighting.setDarkness(SESSION.GetDarkness());    
         }
         
-        //lr.physics.update();
         if(SCENE.getGameState() === GAMESTATES.play){
             for(let entity of lr.updateList){
                 if(entity){

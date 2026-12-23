@@ -72,14 +72,6 @@ PHYSICS.Controller.new = function(){
         }
         return cols;
     };
-    ctl.update = function(){
-        if(ctl.levelData == null || ctl.levelData.levelRect == null){
-            console.log("No level rect for physics calculations");
-            return;
-        }
-        ctl.refreshRigidCollidersList();
-        ctl.refreshCollisionGrid();
-    };
     ctl.refreshRigidCollidersList = function(){
         ctl.rigidColliders = [];
         for(let collider of ctl.colliders){
@@ -96,6 +88,9 @@ PHYSICS.Controller.new = function(){
     ctl.refresh = function(){
         ctl.refreshRigidCollidersList();
         ctl.refreshCollisionGrid();
+    };
+    ctl.clear = function(){
+        ctl.colliders = [];
     }
     return ctl;
 };

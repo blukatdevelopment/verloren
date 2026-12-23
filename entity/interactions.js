@@ -45,10 +45,17 @@ ENTITY.Interactions.buildSite = function(interaction){
     if(blueprint.materialsNeeded(inventory).length > 0){
         return;
     }
+    let levelRenderer = SCENE.getLevelRenderer();
+    if(levelRenderer == null){
+        return;
+    }
     console.log("Construction complete");
     let building = blueprint.buildingConstructor();
     building.position = site.position;
     SCENE.createEntity(building);
+    if(building.hasTag("door")){
+        SESSION.linkInternalDoor(building);
+    }
     site.lootTable = null;
     site.destroy();
 };
